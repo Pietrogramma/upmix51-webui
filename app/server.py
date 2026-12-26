@@ -37,7 +37,7 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, urlparse
 
-VERSION = "1.4.2"
+VERSION = "1.4.3"
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(HERE, "static")
 PORT = int(os.environ.get("PORT", "8765"))
@@ -314,6 +314,8 @@ def build_filter(p):
         f += f",volume={master:.2f}dB"
     if p.get("limiter", True):
         f += ",alimiter=limit=0.891:attack=5:release=50:level=false"
+    # surround ritarda l'audio di mezza finestra (win_size/2 = 2048 campioni, 43 ms): lo rimette a tempo
+    f += ",atrim=start_sample=2048,asetpts=PTS-2048/SR/TB"
     return f
 
 

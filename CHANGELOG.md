@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.3
+- Fixed: the 5.1 track was about 47 ms late compared with the video, because FFmpeg's `surround` filter delays the audio by half of its analysis window. The delay is now compensated, both in conversions and in previews.
+- Files converted with earlier versions keep the delay. It can be removed without re-encoding, e.g. in MKVToolNix by setting a delay of -47 ms on the "Dolby Digital 5.1 (upmix)" track.
+
 ## 1.4.2
 - Copy and move operations now share the same queue as conversions: only one heavy operation runs at a time, in the order requested, to keep the server responsive. Instant moves on the same disk are still immediate.
 
