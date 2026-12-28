@@ -7,6 +7,7 @@ One program for every system: Windows (installer and portable), Linux (.deb and 
 - "Save as…" everywhere: choose the name and folder of each new file; existing files are replaced only if you confirm.
 - Docker: files and folders are chosen in a simple window inside the page. New settings `HOSTS` and `WORK`.
 - **Docker, changed:** folders in `ROOTS` are read-only for the program unless marked `:out`. The unlock switches, the file menu (rename, copy, move, delete), `THREADS` and `BACKUP_NAME` were removed. The image is larger (about 1 GB) because it contains the photo model and a full FFmpeg.
+- Illustrated user guide in PDF, in Italian, English, French, Spanish and German (`docs/manual`).
 - The previous version stays available with the tag `v1.4.3`.
 
 ## 1.4.3

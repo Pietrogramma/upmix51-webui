@@ -27,6 +27,8 @@
 
 All files are in [Releases](https://github.com/Pietrogramma/upmix51-webui/releases/latest).
 
+📘 **User guide (PDF):** [Upmix51-Guide-EN.pdf](docs/manual/Upmix51-Guide-EN.pdf)
+
 Windows may show "Windows protected your PC", because the program does not have a paid signature: choose *More info*, then *Run anyway*. You can check the file first: every release lists the SHA-256 fingerprints.
 
 ### What it does
@@ -88,6 +90,8 @@ Upmix51 is [MIT](LICENSE). The packages also contain FFmpeg (GPL v3), Qt on Linu
 | NAS o server | Docker | Vedi [Docker](#docker-it) qui sotto |
 
 Tutti i file sono in [Releases](https://github.com/Pietrogramma/upmix51-webui/releases/latest).
+
+📘 **Manuale d'uso (PDF):** [Upmix51-Manuale-IT.pdf](docs/manual/Upmix51-Manuale-IT.pdf)
 
 Windows può mostrare «PC protetto da Windows», perché il programma non ha una firma a pagamento: scegli *Ulteriori informazioni*, poi *Esegui comunque*. Prima puoi controllare il file: ogni versione riporta le impronte SHA-256.
 
@@ -151,6 +155,8 @@ Upmix51 è [MIT](LICENSE). I pacchetti contengono anche FFmpeg (GPL v3), Qt su L
 
 Tous les fichiers sont dans [Releases](https://github.com/Pietrogramma/upmix51-webui/releases/latest).
 
+📘 **Mode d'emploi (PDF) :** [Upmix51-Mode-d-emploi-FR.pdf](docs/manual/Upmix51-Mode-d-emploi-FR.pdf)
+
 Windows peut afficher « Windows a protégé votre ordinateur », car le programme n'a pas de signature payante : choisissez *Informations complémentaires*, puis *Exécuter quand même*. Vous pouvez d'abord vérifier le fichier : chaque version indique les empreintes SHA-256.
 
 ### Fonctions
@@ -213,6 +219,8 @@ Upmix51 est sous licence [MIT](LICENSE). Les paquets contiennent aussi FFmpeg (G
 
 Todos los archivos están en [Releases](https://github.com/Pietrogramma/upmix51-webui/releases/latest).
 
+📘 **Manual de uso (PDF):** [Upmix51-Manual-ES.pdf](docs/manual/Upmix51-Manual-ES.pdf)
+
 Windows puede mostrar «Windows protegió su PC», porque el programa no tiene una firma de pago: elige *Más información* y luego *Ejecutar de todas formas*. Antes puedes comprobar el archivo: cada versión incluye las huellas SHA-256.
 
 ### Qué hace
@@ -274,6 +282,8 @@ Upmix51 es [MIT](LICENSE). Los paquetes incluyen también FFmpeg (GPL v3), Qt en
 | NAS oder Server | Docker | Siehe [Docker](#docker-de) unten |
 
 Alle Dateien findest du unter [Releases](https://github.com/Pietrogramma/upmix51-webui/releases/latest).
+
+📘 **Bedienungsanleitung (PDF):** [Upmix51-Anleitung-DE.pdf](docs/manual/Upmix51-Anleitung-DE.pdf)
 
 Windows zeigt eventuell „Der Computer wurde durch Windows geschützt“, weil das Programm keine kostenpflichtige Signatur hat: Wähle *Weitere Informationen* und dann *Trotzdem ausführen*. Vorher kannst du die Datei prüfen: Jede Version nennt die SHA-256-Prüfsummen.
 
