@@ -7,10 +7,10 @@
 ### No warranty
 Upmix51 is free software released under the [MIT licence](LICENSE). It is provided **"as is", without warranty of any kind**. The authors are not liable for any damage or data loss resulting from its use.
 
-Upmix51 can write, replace and move files. Before using it on a media library:
+Upmix51 can write files and, if you confirm, replace them. Before using it on a media library:
 - keep a **backup** of your files;
-- mount your library **read-only** (`:ro`) unless you really need in-place overwriting;
-- leave the "keep original audio track" and "backup" options enabled.
+- with Docker, mount your library **read-only** (`:ro`);
+- save results to a different folder and leave the "keep original audio track" option enabled.
 
 ### Trademarks
 Dolby, Dolby Digital and the double-D symbol are trademarks of Dolby Laboratories. Upmix51 is an independent project and is **not affiliated with, endorsed or certified by Dolby Laboratories**. The program produces audio in the AC-3 format (commonly known as Dolby Digital) using the open-source encoder included in FFmpeg; the AC-3 patents have expired.
@@ -37,7 +37,9 @@ MusicBrainz asks every application to identify itself: set `UA_CONTACT` to your 
 When the optional TMDB key is used: *This product uses the TMDB API but is not endorsed or certified by TMDB.*
 
 ### Third-party software
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). In particular, the Docker image you build contains a **GPL-licensed** build of FFmpeg: if you **redistribute a built image** (e.g. on Docker Hub) you must comply with the GPL.
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). In particular, the packages and the Docker image you build contain a **GPL-licensed** build of FFmpeg: if you **redistribute** them you must comply with the GPL.
+
+In some countries the H.265/HEVC video formats are covered by patents. Protected DVDs are not supported.
 
 This document is general information and not legal advice.
 
@@ -48,10 +50,10 @@ This document is general information and not legal advice.
 ### Nessuna garanzia
 Upmix51 è software libero rilasciato con [licenza MIT](LICENSE). È fornito **"così com'è", senza alcuna garanzia**. Gli autori non sono responsabili di danni o perdite di dati derivanti dal suo uso.
 
-Upmix51 può scrivere, sostituire e spostare file. Prima di usarlo su una libreria multimediale:
+Upmix51 può scrivere file e, se lo confermi, sostituirli. Prima di usarlo su una libreria multimediale:
 - tieni una **copia di backup** dei tuoi file;
-- monta la libreria in **sola lettura** (`:ro`), a meno che tu non abbia davvero bisogno della sovrascrittura;
-- lascia attive le opzioni "conserva la traccia audio originale" e "backup".
+- con Docker, monta la libreria in **sola lettura** (`:ro`);
+- salva i risultati in un'altra cartella e lascia attiva l'opzione "conserva la traccia audio originale".
 
 ### Marchi
 Dolby, Dolby Digital e il simbolo della doppia D sono marchi di Dolby Laboratories. Upmix51 è un progetto indipendente e **non è affiliato, approvato o certificato da Dolby Laboratories**. Il programma produce audio nel formato AC-3 (noto come Dolby Digital) con l'encoder open source incluso in FFmpeg; i brevetti AC-3 sono scaduti.
@@ -68,6 +70,8 @@ iTunes e Apple sono marchi di Apple Inc. Deezer è un marchio di Deezer SA. Musi
 Le richieste partono direttamente dalla tua installazione verso i servizi elencati nella tabella in inglese: rispettane i termini d'uso. MusicBrainz chiede che ogni applicazione si identifichi: imposta `UA_CONTACT` con l'URL del progetto o un'e-mail.
 
 ### Software di terze parti
-Vedi [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). In particolare, l'immagine Docker che costruisci contiene una versione di FFmpeg con licenza **GPL**: se **ridistribuisci un'immagine già costruita** (per esempio su Docker Hub) devi rispettare la GPL.
+Vedi [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). In particolare, i pacchetti e l'immagine Docker che costruisci contengono una versione di FFmpeg con licenza **GPL**: se li **ridistribuisci** devi rispettare la GPL.
+
+In alcuni paesi i formati video H.265/HEVC sono coperti da brevetti. I DVD protetti non sono supportati.
 
 Questo documento è un'informazione generale e non una consulenza legale.

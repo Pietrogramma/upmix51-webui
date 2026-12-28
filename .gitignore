@@ -41,3 +41,9 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# local builds
+costruzione/venv/
+costruzione/dist/
+costruzione/lavoro/
+costruzione/uscita/

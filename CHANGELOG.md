@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.10.0
+One program for every system: Windows (installer and portable), Linux (.deb and portable) and Docker.
+- New sections: **H.265 video**, **Chapters** and **Photos** (2x/4x enlargement with an AI model that runs locally, or reduction).
+- Windows and Linux versions have their own window: no browser and no Docker needed.
+- "Save as…" everywhere: choose the name and folder of each new file; existing files are replaced only if you confirm.
+- Docker: files and folders are chosen in a simple window inside the page. New settings `HOSTS` and `WORK`.
+- **Docker, changed:** folders in `ROOTS` are read-only for the program unless marked `:out`. The unlock switches, the file menu (rename, copy, move, delete), `THREADS` and `BACKUP_NAME` were removed. The image is larger (about 1 GB) because it contains the photo model and a full FFmpeg.
+- The previous version stays available with the tag `v1.4.3`.
+
 ## 1.4.3
 - Fixed: the 5.1 track was about 47 ms late compared with the video, because FFmpeg's `surround` filter delays the audio by half of its analysis window. The delay is now compensated, both in conversions and in previews.
 - Files converted with earlier versions keep the delay. It can be removed without re-encoding, e.g. in MKVToolNix by setting a delay of -47 ms on the "Dolby Digital 5.1 (upmix)" track.

@@ -11,29 +11,27 @@ services:
       - 8765:8765
     environment:
       - TZ=Europe/Rome
-      # Folders shown in the web interface: Name=/path/inside/container[:ro|:out];...
-      #   (no suffix) library folder: LOCKED by default, can be unlocked one by one in
-      #               the settings (protection managed by the program)
-      #   :ro         read-only, cannot be unlocked (use it together with a ":ro" volume
-      #               for protection enforced by the operating system)
-      #   :out        output folder: always writable, the only one with rename/copy/move/delete
+      # Folders shown in the program: Name=/path/inside/container;...
+      #   (no suffix)  library folder: files can be read, never changed
+      #   :out         folder where new files can be saved (and, if you ask for it, replaced)
       - ROOTS=MOVIES=/mnt/movies;CONCERTS=/mnt/concerts;OUTPUT=/mnt/output:out
-      # ffmpeg threads used by conversions
-      - THREADS=2
-      # Optional password for the web interface (any user name). STRONGLY recommended
+      # Optional password for the web page (any user name). STRONGLY recommended
       # if other people use your network. Never expose Upmix51 directly to the internet.
       - PASSWORD=
       # Optional: your free themoviedb.org API key, to also search film posters
       - TMDB_API_KEY=
     volumes:
-      # Library folders. Mount each one separately so you can unlock them one by one.
-      # Add ":ro" at the end of a line (and of its ROOTS entry) to make it read-only at system level.
-      - /path/to/your/movies:/mnt/movies
-      - /path/to/your/concerts:/mnt/concerts
-      # Output folder: converted files are saved here.
+      # Library folders, read-only (":ro") also for the operating system
+      - /path/to/your/movies:/mnt/movies:ro
+      - /path/to/your/concerts:/mnt/concerts:ro
+      # Converted files are saved here
       - /path/to/upmix51/output:/mnt/output
-      # Settings, presets, log and temporary files
+      # Settings, log and temporary files: needs free space, about as much as the largest file you convert
       - /path/to/upmix51/config:/config
+    # How much of the computer Upmix51 may use: lower these on a small NAS.
+    # Enlarging photos needs about 5 GB of memory; everything else works with 2 GB.
+    cpus: 2
+    mem_limit: 6g
     # lower CPU priority than media servers (Plex, Emby, Jellyfin...)
     cpu_shares: 256
     restart: unless-stopped

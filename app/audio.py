@@ -1,18 +1,4 @@
-#!/usr/bin/env python3
-"""Upmix 5.1 - interfaccia web per l'upmix stereo -> Dolby Digital 5.1 con ffmpeg.
-
-Solo libreria standard di Python. Configurazione tramite variabili d'ambiente:
-  ROOTS        cartelle esplorabili: "Nome=/percorso[:ro|:out];..."
-               ":out" = cartella di uscita, ":ro" = sola lettura imposta,
-               nessun suffisso = cartella della libreria, bloccata finche' non
-               viene sbloccata nelle impostazioni
-  PORT         porta HTTP (predefinita 8765)
-  DATA         cartella per impostazioni, preset, anteprime, copertine e log (/config)
-  THREADS      thread ffmpeg per le conversioni (predefinito 2)
-  PASSWORD     se impostata, richiede l'accesso (utente qualsiasi, questa password)
-  BACKUP_NAME  nome della cartella di backup creata nella radice scrivibile
-  TMDB_API_KEY facoltativa: aggiunge le locandine di The Movie Database alla ricerca
-  UA_CONTACT   facoltativo: URL o e-mail di contatto inviato a MusicBrainz nell'User-Agent
+"""Upmix 5.1, sezione audio: stereo -> Dolby Digital 5.1 con ffmpeg. Versione per PC.
 
 Licenza MIT - vedi il file LICENSE. Dolby e Dolby Digital sono marchi di Dolby
 Laboratories; questo progetto non e' affiliato a Dolby.
@@ -21,12 +7,12 @@ Gli errori verso il browser sono codici ("error": "readonly", "params": {...})
 che l'interfaccia traduce nella lingua scelta.
 """
 import base64
+import hmac
 import json
 import math
 import os
 import re
 import shutil
-import subprocess
 import threading
 import time
 import urllib.error
@@ -34,24 +20,19 @@ import urllib.request
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from http import HTTPStatus
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from urllib.parse import parse_qs, quote, urlparse
 
-VERSION = "1.4.3"
-HERE = os.path.dirname(os.path.abspath(__file__))
-STATIC = os.path.join(HERE, "static")
-PORT = int(os.environ.get("PORT", "8765"))
-DATA = os.environ.get("DATA", "/config")
-THREADS = os.environ.get("THREADS", "2")
+import comune
+from comune import FFMPEG, FFPROBE, sp
+
+VERSION = comune.VERSIONE
+STATIC = str(comune.APP / "static")
+DATA = str(comune.DATI)
+THREADS = os.environ.get("THREADS", "0")
 PASSWORD = os.environ.get("PASSWORD", "")
-BACKUP_NAME = os.environ.get("BACKUP_NAME", "upmix_originali")
 TMDB_KEY = os.environ.get("TMDB_API_KEY", "").strip()
-FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
-FFPROBE = os.environ.get("FFPROBE", "ffprobe")
-PREVIEW_DIR = os.path.join(DATA, "anteprime")
-COVER_DIR = os.path.join(DATA, "copertine")
 PRESETS_FILE = os.path.join(DATA, "preset.json")
-SETTINGS_FILE = os.path.join(DATA, "impostazioni.json")
 LOG_FILE = os.path.join(DATA, "upmix.log")
 # MusicBrainz chiede che ogni applicazione si identifichi con nome, versione e un
 # contatto (es. l'URL del progetto): https://musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting
@@ -59,8 +40,11 @@ CONTACT = os.environ.get("UA_CONTACT", "").strip() or "https://github.com/Pietro
 UA = f"Upmix51/{VERSION} ( {CONTACT} )" if CONTACT else f"Upmix51/{VERSION} (self-hosted audio upmix tool)"
 MAX_IMAGE = 20 * 1024 * 1024
 UPMIX_TITLE = "Dolby Digital 5.1 (upmix)"
-for d in (PREVIEW_DIR, COVER_DIR):
-    os.makedirs(d, exist_ok=True)
+
+
+def sessione(nome):
+    """Anteprime, copertine e fotogrammi del file aperto: stanno nella cartella di lavoro e si tolgono con lui."""
+    return str(comune.temp("sessione", nome))
 
 
 class ApiError(Exception):
@@ -70,62 +54,19 @@ class ApiError(Exception):
         self.params = params
 
 
-def fwd(p):
-    """Percorsi sempre con '/' verso il browser (serve solo provando su Windows)."""
-    return p.replace(os.sep, "/") if p else p
-
-
 def log(msg):
     line = time.strftime("[%Y-%m-%d %H:%M:%S] ") + msg
-    print(line, flush=True)
+    # il registro non deve mai fermare un lavoro: nei nomi dei file può esserci qualsiasi carattere (es. «AC⁄DC»)
     try:
-        with open(LOG_FILE, "a", encoding="utf-8") as f:
+        print(line, flush=True)
+    except (OSError, ValueError):
+        pass
+    try:
+        with open(LOG_FILE, "a", encoding="utf-8", errors="backslashreplace") as f:
             f.write(line + "\n")
     except OSError:
         pass
 
-
-# ================================================================ cartelle
-def _parse_roots():
-    """ROOTS="Nome=/percorso[:ro|:out];...".
-      :out  cartella di uscita (es. CONVERTITI): sempre scrivibile, l'unica con le
-            azioni rinomina/copia/sposta/cancella
-      :ro   sola lettura imposta: non si puo' sbloccare dalle impostazioni
-      (nulla) cartella della libreria: BLOCCATA di default, sbloccabile nelle
-            impostazioni (protezione gestita dal programma)
-    """
-    raw = os.environ.get("ROOTS", "LIBRARY=/mnt/library;OUTPUT=/mnt/output:out")
-    roots = []
-    for part in raw.split(";"):
-        if "=" in part:
-            name, path = part.split("=", 1)
-            path, kind = path.strip(), "lib"
-            for flag in (":ro", ":out"):
-                if path.lower().endswith(flag):
-                    path, kind = path[:-len(flag)], flag[1:]
-            path = os.path.realpath(path)
-            if os.path.isdir(path):
-                # access(2) restituisce EROFS sui montaggi :ro di Docker; nessun file viene creato
-                sys_w = kind != "ro" and os.access(path, os.W_OK)
-                roots.append({"name": name.strip(), "path": path, "kind": kind,
-                              "sys_writable": sys_w, "writable": False})
-    return roots
-
-
-ROOTS = _parse_roots()
-
-
-def apply_locks(settings=None):
-    """Calcola quali cartelle sono scrivibili: l'uscita sempre, la libreria solo se
-    sbloccata nelle impostazioni, mai quelle in sola lettura."""
-    unlocked = set((settings or load_settings()).get("unlocked", []))
-    for r in ROOTS:
-        r["writable"] = r["sys_writable"] and (r["kind"] == "out" or (r["kind"] == "lib" and r["name"] in unlocked))
-
-
-def public_root(r):
-    return {"name": r["name"], "path": fwd(r["path"]), "kind": r["kind"],
-            "sys_writable": r["sys_writable"], "writable": r["writable"]}
 
 VIDEO_EXT = {"mkv", "mp4", "m4v", "mov", "avi", "ts", "m2ts", "mts", "mpg", "mpeg", "vob", "wmv", "webm"}
 AUDIO_EXT = {"flac", "wav", "mp3", "m4a", "aac", "ogg", "opus", "wma", "ac3", "dts", "mka", "aiff", "aif"}
@@ -136,82 +77,21 @@ OUT_FORMATS = {
 }
 
 
-def safe_path(path, must_exist=True):
-    """Percorso reale, solo se si trova dentro una delle radici."""
-    if not path:
-        raise ApiError("path_missing")
-    real = os.path.realpath(path)
-    for r in ROOTS:
-        if real == r["path"] or real.startswith(r["path"] + os.sep):
-            if must_exist and not os.path.exists(real):
-                raise ApiError("path_not_found")
-            return real
-    raise ApiError("path_forbidden")
-
-
-def root_info(path):
-    for r in sorted(ROOTS, key=lambda r: -len(r["path"])):
-        if path == r["path"] or path.startswith(r["path"] + os.sep):
-            return r
-    return None
-
-
-def assert_writable(path):
-    """Ultima barriera: nessuna scrittura fuori dalle cartelle scrivibili."""
-    r = root_info(os.path.realpath(path))
-    if not r or not r["writable"]:
-        raise ApiError("readonly")
-
-
-def assert_output(path):
-    """Rinomina, cancellazione e origine degli spostamenti: solo nella cartella di uscita."""
-    r = root_info(os.path.realpath(path))
-    if not r or r["kind"] != "out" or not r["writable"]:
-        raise ApiError("not_output")
+def safe_path(path):
+    """Solo un file scelto dall'utente nella finestra di Windows."""
+    p = comune.scelto(path)
+    if not p.is_file():
+        raise ApiError("not_file")
+    return str(p)
 
 
 def ext_of(name):
     return name.rsplit(".", 1)[-1].lower() if "." in name else ""
 
 
-# ================================================================ impostazioni
-SETTINGS_DEFAULT = {"allow_overwrite": False, "unlocked": []}
-
-
-def load_settings():
-    s = dict(SETTINGS_DEFAULT)
-    try:
-        with open(SETTINGS_FILE, encoding="utf-8") as f:
-            s.update({k: v for k, v in json.load(f).items() if k in SETTINGS_DEFAULT})
-    except (OSError, ValueError):
-        pass
-    return s
-
-
-def save_settings(new):
-    s = load_settings()
-    if "allow_overwrite" in new:
-        s["allow_overwrite"] = bool(new["allow_overwrite"])
-        log(f"Impostazioni: sostituzione file {'ATTIVATA' if s['allow_overwrite'] else 'disattivata'}")
-    if "unlock" in new:                     # {"unlock": "nome cartella", "value": true/false}
-        name = str(new.get("unlock"))
-        lib = {r["name"] for r in ROOTS if r["kind"] == "lib" and r["sys_writable"]}
-        if name not in lib:
-            raise ApiError("bad_dir")
-        u = [x for x in s.get("unlocked", []) if x in lib and x != name]
-        if new.get("value"):
-            u.append(name)
-        s["unlocked"] = sorted(u)
-        log(f"Impostazioni: cartella {name} {'SBLOCCATA' if new.get('value') else 'bloccata'}")
-    with open(SETTINGS_FILE, "w", encoding="utf-8") as f:
-        json.dump(s, f, indent=2)
-    apply_locks(s)
-    return s
-
-
 # ================================================================ ffprobe
 def probe(path):
-    out = subprocess.run(
+    out = sp.run(
         [FFPROBE, "-v", "error", "-show_format", "-show_streams", "-of", "json", path],
         capture_output=True, text=True, timeout=60)
     if out.returncode != 0:
@@ -322,15 +202,16 @@ def build_filter(p):
 # ================================================================ anteprima
 def make_preview(src, track, params, start, length=30):
     pid = uuid.uuid4().hex[:12]
-    out = os.path.join(PREVIEW_DIR, pid + ".flac")
+    cartella = sessione("anteprime")
+    out = os.path.join(cartella, pid + ".flac")
     cmd = [FFMPEG, "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
            "-ss", str(max(0.0, float(start))), "-t", str(length), "-i", src,
            "-map", f"0:a:{int(track)}", "-af", build_filter(params), "-c:a", "flac", out]
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+    r = sp.run(cmd, capture_output=True, text=True, timeout=600)
     if r.returncode != 0:
         raise ApiError("preview_failed", detail=r.stderr.strip()[-300:])
     levels = channel_levels(out)
-    _keep_latest(PREVIEW_DIR, 20)
+    _keep_latest(cartella, 5)
     return {"id": pid, "url": f"/api/preview/{pid}.flac", "levels": levels}
 
 
@@ -344,7 +225,7 @@ def _keep_latest(folder, n):
 
 
 def channel_levels(path):
-    r = subprocess.run(
+    r = sp.run(
         [FFMPEG, "-hide_banner", "-nostdin", "-i", path, "-af",
          "astats=measure_overall=none:measure_perchannel=RMS_level+Peak_level", "-f", "null", "-"],
         capture_output=True, text=True, timeout=300)
@@ -360,17 +241,14 @@ def channel_levels(path):
 
 
 # ================================================================ fotogramma per la TV
-THUMB_DIR = os.path.join(DATA, "fotogrammi")
-os.makedirs(THUMB_DIR, exist_ok=True)
-
-
 def thumbnail(src, at):
     """JPEG 480 px del fotogramma al secondo `at` (o della copertina, per i file
     solo audio). Messo in cache: stesso file e stesso secondo = stessa immagine."""
     st = os.stat(src)
     at = max(0, int(float(at or 0)))
     key = uuid.uuid5(uuid.NAMESPACE_URL, f"{src}|{st.st_mtime_ns}|{st.st_size}|{at}").hex[:16]
-    out = os.path.join(THUMB_DIR, key + ".jpg")
+    cartella = sessione("fotogrammi")
+    out = os.path.join(cartella, key + ".jpg")
     if os.path.isfile(out):
         return out
     # corregge i pixel non quadrati (DVD anamorfici) prima di ridimensionare
@@ -378,10 +256,10 @@ def thumbnail(src, at):
     attempts = [["-ss", str(at), "-i", src, "-map", "0:V:0"],   # fotogramma del video
                 ["-i", src, "-map", "0:v:0"]]                    # copertina / prima immagine
     for a in attempts:
-        r = subprocess.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-nostdin", "-y", *a,
+        r = sp.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-nostdin", "-y", *a,
                             "-frames:v", "1", "-vf", vf, "-q:v", "4", out], capture_output=True, timeout=60)
         if r.returncode == 0 and os.path.isfile(out) and os.path.getsize(out) > 0:
-            _keep_latest(THUMB_DIR, 200)
+            _keep_latest(cartella, 100)
             return out
         _rm(out)
     raise ApiError("not_found")
@@ -520,32 +398,32 @@ def _image_kind(head):
 
 
 def store_cover(data):
-    """Salva un'immagine come JPEG in COVER_DIR e restituisce le sue informazioni."""
+    """Salva un'immagine come JPEG e restituisce le sue informazioni."""
+    cartella = sessione("copertine")
     kind = _image_kind(data[:16])
     if not kind:
         raise ApiError("cover_not_image")
     cid = uuid.uuid4().hex[:12]
-    dst = os.path.join(COVER_DIR, cid + ".jpg")
+    dst = os.path.join(cartella, cid + ".jpg")
     if kind == "jpg":
         with open(dst, "wb") as f:
             f.write(data)
     else:
-        tmp = os.path.join(COVER_DIR, cid + ".src")
+        tmp = os.path.join(cartella, cid + ".src")
         with open(tmp, "wb") as f:
             f.write(data)
-        r = subprocess.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", tmp,
+        r = sp.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", tmp,
                             "-frames:v", "1", "-q:v", "2", dst], capture_output=True, timeout=60)
         os.remove(tmp)
         if r.returncode != 0:
             raise ApiError("cover_not_image")
     w = h = 0
-    pr = subprocess.run([FFPROBE, "-v", "error", "-select_streams", "v:0", "-show_entries",
+    pr = sp.run([FFPROBE, "-v", "error", "-select_streams", "v:0", "-show_entries",
                          "stream=width,height", "-of", "csv=p=0", dst], capture_output=True, text=True, timeout=30)
     try:
         w, h = (int(x) for x in pr.stdout.strip().split(",")[:2])
     except ValueError:
         pass
-    _keep_latest(COVER_DIR, 50)
     return {"cover_id": cid, "url": f"/api/cover/img/{cid}.jpg", "width": w, "height": h}
 
 
@@ -570,7 +448,7 @@ def cover_path(cid):
         return None
     if not re.fullmatch(r"[0-9a-f]{12}", str(cid)):
         raise ApiError("cover_not_found")
-    p = os.path.join(COVER_DIR, cid + ".jpg")
+    p = os.path.join(sessione("copertine"), cid + ".jpg")
     if not os.path.isfile(p):
         raise ApiError("cover_not_found")
     return p
@@ -584,21 +462,24 @@ JOB_EVENT = threading.Event()
 
 
 def new_job(spec):
-    jid = uuid.uuid4().hex[:10]
-    job = dict(spec, id=jid, state="queued", progress=0.0, msgs=[], error=None, created=time.time(), proc=None)
+    job = dict(spec, state="queued", progress=0.0, msgs=[], error=None, created=time.time(), proc=None, phase="")
     with JOB_LOCK:
-        JOBS[jid] = job
-        JOB_ORDER.append(jid)
+        JOBS[job["id"]] = job
+        JOB_ORDER.append(job["id"])
     JOB_EVENT.set()
     return job
 
 
+def in_uso(ident):
+    with JOB_LOCK:
+        return [j["src"] for j in JOBS.values() if j["id"] != ident and j["state"] in ("queued", "running")]
+
+
+comune.sorgenti_in_uso.append(in_uso)
+
+
 def public_job(j):
-    out = {k: v for k, v in j.items() if k not in ("proc", "params", "info", "cover")}
-    for k in ("src", "dst", "backup_path"):
-        if out.get(k):
-            out[k] = fwd(out[k])
-    return out
+    return {k: v for k, v in j.items() if k not in ("proc", "params", "info", "cover")}
 
 
 def worker():
@@ -612,14 +493,13 @@ def worker():
             job = pending[0]
             job["state"] = "running"
         try:
-            # una sola operazione pesante alla volta: conversioni, copie e spostamenti
-            if job.get("kind") in ("copy", "move"):
-                _copy_worker(job, job["kind"] == "move")
-            else:
-                run_job(job)
-        except ApiError as e:
-            job["state"], job["error"] = "error", {"code": e.code, "params": e.params}
-            log(f"ERRORE {job['src']}: {e.code} {e.params}")
+            job["state"] = run_job(job)
+        except comune.Annullato:
+            job["state"] = "cancelled"
+        except (ApiError, comune.ErrorePC) as e:
+            codice, valori = (e.code, e.params) if isinstance(e, ApiError) else (e.codice, e.valori)
+            job["state"], job["error"] = "error", {"code": codice, "params": valori}
+            log(f"ERRORE {job['src']}: {codice} {valori}")
         except Exception as e:  # noqa: BLE001
             job["state"], job["error"] = "error", {"code": "internal", "params": {"detail": str(e)}}
             log(f"ERRORE {job['src']}: {e}")
@@ -683,7 +563,7 @@ def ffmpeg_cmd(job, dst, fmt, sub_mode):
 
 def run_ffmpeg(job, cmd):
     duration = job["info"]["duration"] or 0
-    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1)
+    proc = sp.Popen(cmd, stdout=sp.PIPE, stderr=sp.PIPE, text=True, bufsize=1)
     job["proc"] = proc
     err_lines = []
 
@@ -724,40 +604,52 @@ def verify(job, path):
 
 
 def run_job(job):
-    src, dst, fmt = job["src"], job["dst"], job["fmt"]
-    tmp = dst + ".upmixtmp"
-    assert_writable(dst)
-    log(f"Avvio: {src} -> {dst}")
-    if job.get("cover") and fmt not in ("matroska", "mp4", "mov"):
-        job["msgs"].append("cover_skipped")
-        job["cover"] = None
-    # nessuna copertina nuova: conserva quella gia' presente nel file
-    kept = None
-    cs = job["info"].get("cover_stream")
-    if not job.get("cover") and cs and fmt in ("matroska", "mp4", "mov"):
-        kept = os.path.join(COVER_DIR, f"keep_{job['id']}.jpg")
-        enc = ["-c:v", "copy"] if cs["codec"] == "mjpeg" else ["-q:v", "2"]
-        r = subprocess.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", src,
-                            "-map", f"0:v:{cs['index']}", "-frames:v", "1", *enc, "-f", "image2", kept],
-                           capture_output=True, timeout=60)
-        if r.returncode == 0 and os.path.getsize(kept) > 0:
-            job["cover"] = kept
-        else:
-            _rm(kept)
-            kept = None
+    """Converte e verifica nella cartella di lavoro, consegna nella destinazione e toglie i file temporanei."""
+    src, fmt = job["src"], job["fmt"]
+    stem, ext = os.path.splitext(job["outname"])
     try:
-        _run_and_replace(job, src, dst, fmt, tmp)
+        if shutil.disk_usage(comune.cartella_lavoro()).free < job["info"]["size"] * 1.3 + 1024 ** 3:
+            raise comune.ErrorePC("lavoro_spazio", "Nella cartella di lavoro non c'è abbastanza spazio.")
+        cartella = comune.temp(job["id"])
+        tmp = str(cartella / ("lavoro" + ext))
+        log(f"Avvio: {src} -> {job['dst']}")
+        if job.get("cover") and fmt not in ("matroska", "mp4", "mov"):
+            job["msgs"].append("cover_skipped")
+            job["cover"] = None
+        # nessuna copertina nuova: conserva quella gia' presente nel file
+        cs = job["info"].get("cover_stream")
+        if not job.get("cover") and cs and fmt in ("matroska", "mp4", "mov"):
+            kept = str(cartella / "copertina_originale.jpg")
+            enc = ["-c:v", "copy"] if cs["codec"] == "mjpeg" else ["-q:v", "2"]
+            r = sp.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", src,
+                        "-map", f"0:v:{cs['index']}", "-frames:v", "1", *enc, "-f", "image2", kept], capture_output=True, timeout=60)
+            if r.returncode == 0 and os.path.getsize(kept) > 0:
+                job["cover"] = kept
+        _converti(job, tmp, fmt)
+        job.update(phase="copy", progress=0.0, speed="")
+        try:
+            finale, _ = comune.consegna(tmp, job["dst"], stem, job["id"], lambda x: job.update(progress=min(99.0, 100 * x)),
+                                        lambda: job.get("cancel"), job.get("sostituisci"))
+        except (comune.ErrorePC, OSError) as e:
+            salvato = comune.salva_risultato(tmp, stem)  # il lavoro fatto non si butta
+            motivo = {"error": e.codice, "params": e.valori} if isinstance(e, comune.ErrorePC) else str(e.strerror or e)
+            raise ApiError("delivery", motivo=motivo, path=str(salvato))
+        job["dst"] = str(finale)
+        job["progress"] = 100.0
+        log(f"Completato: {finale}")
+        return "done"
     finally:
-        if kept:
-            _rm(kept)
+        comune.pulisci(job["id"])
+        if not comune.stato_sessione["attiva"]:
+            comune.pulisci("sessione")
 
 
-def _run_and_replace(job, src, dst, fmt, tmp):
+def _converti(job, tmp, fmt):
     attempts = ["copy", "srt", "none"] if fmt == "matroska" else ["copy", "none"]
     rc, err = 1, ""
     for sub_mode in attempts:
         if job.get("cancel"):
-            break
+            raise comune.Annullato
         rc, err = run_ffmpeg(job, ffmpeg_cmd(job, tmp, fmt, sub_mode))
         if rc == 0:
             if sub_mode == "srt":
@@ -766,37 +658,18 @@ def _run_and_replace(job, src, dst, fmt, tmp):
                 job["msgs"].append("subs_dropped")
             break
     if job.get("cancel"):
-        _rm(tmp)
-        job["state"] = "cancelled"
-        log(f"Annullato: {src}")
-        return
+        raise comune.Annullato
     if rc != 0:
-        _rm(tmp)
         raise ApiError("ffmpeg", detail=(err or "?")[-400:])
     problem = verify(job, tmp)
+    if not problem and job.get("sostituisci"):  # prima di sostituire un file, il 5.1 nuovo si ascolta tutto
+        r = run_ffmpeg(job, [FFMPEG, "-hide_banner", "-loglevel", "error", "-nostdin", "-nostats", "-progress", "pipe:1",
+                             "-i", tmp, "-map", "0:a:0", "-f", "null", "-"])
+        if job.get("cancel"):
+            raise comune.Annullato
+        problem = "unreadable" if r[0] or r[1] else None
     if problem:
-        _rm(tmp)
         raise ApiError("verify", reason=problem)
-    try:  # stessi proprietario e permessi dell'originale
-        st = os.stat(src)
-        os.chmod(tmp, st.st_mode & 0o7777)
-        if hasattr(os, "chown"):
-            os.chown(tmp, st.st_uid, st.st_gid)
-    except OSError:
-        pass
-    if os.path.exists(dst):
-        # sovrascrittura: ricontrolla che sia ancora consentita
-        if not (load_settings()["allow_overwrite"] and job.get("overwrite")):
-            _rm(tmp)
-            raise ApiError("overwrite_disabled")
-        if job.get("backup", True):
-            bk = backup_path(dst)
-            shutil.move(dst, bk)
-            job["backup_path"] = bk
-    os.replace(tmp, dst)
-    job["progress"] = 100.0
-    job["state"] = "done"
-    log(f"Completato: {dst}" + (f" (originale in {job['backup_path']})" if job.get("backup_path") else ""))
 
 
 def _rm(p):
@@ -806,171 +679,12 @@ def _rm(p):
         pass
 
 
-def backup_path(dst):
-    """Dove salvare un file prima di sostituirlo: nella cartella di uscita
-    (<uscita>/upmix_originali/<cartella>/<percorso>), cosi' i server multimediali
-    non vedono doppioni nella libreria. Senza cartella di uscita: nella radice."""
-    dst = os.path.realpath(dst)
-    r = root_info(dst)
-    outs = [x for x in ROOTS if x["kind"] == "out" and x["writable"]]
-    base = os.path.join(outs[0]["path"], BACKUP_NAME, r["name"]) if outs else os.path.join(r["path"], BACKUP_NAME)
-    bk = os.path.join(base, os.path.relpath(dst, r["path"]))
-    if os.path.exists(bk):
-        stem, ext = os.path.splitext(bk)
-        bk = f"{stem}.{time.strftime('%Y%m%d-%H%M%S')}{ext}"
-    os.makedirs(os.path.dirname(bk), exist_ok=True)
-    return bk
-
-
-# ================================================================ operazioni sui file
-# Rinomina, cancellazione e origine degli spostamenti: solo nella cartella di uscita.
-# Copia e spostamento possono sostituire un file esistente solo con l'impostazione
-# attiva e la conferma dell'utente; il file sostituito va sempre nel backup.
-# I file usati da un lavoro in corso sono bloccati.
-
 def _valid_name(name):
     name = (name or "").strip()
     if not name or name in (".", "..") or "/" in name or "\\" in name or name.startswith(".") \
-            or name.endswith(".upmixtmp") or len(name) > 255 or any(ord(c) < 32 for c in name):
+            or len(name) > 200 or comune.NOME_VIETATO.search(name):
         raise ApiError("bad_name")
     return name
-
-
-def _file_in_use(*paths):
-    with JOB_LOCK:
-        for j in JOBS.values():
-            if j["state"] in ("queued", "running"):
-                for p in paths:
-                    if p in (j.get("src"), j.get("dst")):
-                        return True
-    return False
-
-
-def _source_file(path, need_output):
-    src = safe_path(path)
-    if not os.path.isfile(src):
-        raise ApiError("not_file")
-    if need_output:
-        assert_output(src)
-    if _file_in_use(src):
-        raise ApiError("busy")
-    return src
-
-
-def _target(destdir, name, overwrite=False):
-    d = safe_path(destdir)
-    if not os.path.isdir(d):
-        raise ApiError("bad_dir")
-    assert_writable(d)
-    dst = safe_path(os.path.join(d, _valid_name(name)), must_exist=False)
-    if os.path.exists(dst):
-        if not os.path.isfile(dst):
-            raise ApiError("bad_name")
-        if not load_settings()["allow_overwrite"]:
-            raise ApiError("dest_exists", can_overwrite=False)
-        if not overwrite:                   # serve la conferma esplicita dell'utente
-            raise ApiError("dest_exists", can_overwrite=True)
-    if _file_in_use(dst):
-        raise ApiError("busy")
-    return dst
-
-
-def file_rename(path, newname):
-    src = _source_file(path, True)
-    dst = _target(os.path.dirname(src), newname)
-    os.rename(src, dst)
-    log(f"Rinominato: {src} -> {os.path.basename(dst)}")
-    return {"ok": True, "path": fwd(dst)}
-
-
-def file_delete(path):
-    src = _source_file(path, True)
-    os.remove(src)
-    log(f"Cancellato: {src}")
-    return {"ok": True}
-
-
-def file_copy_move(path, destdir, newname, move, overwrite=False):
-    src = _source_file(path, move)          # la copia puo' partire da qualsiasi cartella (sola lettura)
-    dst = _target(destdir, newname or os.path.basename(src), overwrite)
-    if os.path.realpath(dst) == os.path.realpath(src):
-        raise ApiError("dest_exists", can_overwrite=False)
-    replace = os.path.exists(dst)
-    if move and not replace:
-        try:                                # stesso disco: istantaneo
-            os.rename(src, dst)
-            log(f"Spostato: {src} -> {dst}")
-            return {"ok": True, "instant": True, "path": fwd(dst)}
-        except OSError:
-            pass                            # dischi diversi: copia e poi cancella
-    jid = uuid.uuid4().hex[:10]
-    job = {"id": jid, "kind": "move" if move else "copy", "state": "queued", "progress": 0.0,
-           "msgs": [], "error": None, "created": time.time(), "proc": None,
-           "src": src, "dst": dst, "name": os.path.basename(src), "outname": os.path.basename(dst),
-           "replace": replace}
-    with JOB_LOCK:
-        JOBS[jid] = job
-        JOB_ORDER.append(jid)
-    JOB_EVENT.set()                         # entra nella coda unica (vedi worker)
-    return {"ok": True, "job": public_job(job)}
-
-
-def _copy_worker(job, move):
-    src, dst = job["src"], job["dst"]
-    tmp = dst + ".upmixtmp"
-    same_disk = move and os.stat(src).st_dev == os.stat(os.path.dirname(dst)).st_dev
-    try:
-        if not same_disk:
-            _copy_to_tmp(job, src, tmp)
-        if os.path.exists(dst):
-            # sostituzione: ricontrolla l'impostazione e salva il file esistente
-            if not (job.get("replace") and load_settings()["allow_overwrite"]):
-                raise ApiError("dest_exists", can_overwrite=False)
-            bk = backup_path(dst)
-            shutil.move(dst, bk)
-            job["backup_path"] = bk
-        if same_disk:
-            os.rename(src, dst)
-        else:
-            os.replace(tmp, dst)
-            if move:
-                os.remove(src)
-        job["progress"], job["state"] = 100.0, "done"
-        log(f"{'Spostato' if move else 'Copiato'}: {src} -> {dst}"
-            + (f" (precedente in {job['backup_path']})" if job.get("backup_path") else ""))
-    except InterruptedError:
-        _rm(tmp)
-        job["state"] = "cancelled"
-    except ApiError as e:
-        _rm(tmp)
-        job["state"], job["error"] = "error", {"code": e.code, "params": e.params}
-    except OSError as e:
-        _rm(tmp)
-        job["state"], job["error"] = "error", {"code": "internal", "params": {"detail": str(e)}}
-
-
-def _copy_to_tmp(job, src, tmp):
-    total = os.path.getsize(src) or 1
-    done = 0
-    with open(src, "rb") as fi, open(tmp, "wb") as fo:
-        while True:
-            if job.get("cancel"):
-                raise InterruptedError
-            chunk = fi.read(8 * 1024 * 1024)
-            if not chunk:
-                break
-            fo.write(chunk)
-            done += len(chunk)
-            job["progress"] = min(99.0, done / total * 100)
-    if os.path.getsize(tmp) != os.path.getsize(src):
-        raise ApiError("verify", reason="size")
-    shutil.copystat(src, tmp)
-    try:
-        st = os.stat(src)
-        if hasattr(os, "chown"):
-            os.chown(tmp, st.st_uid, st.st_gid)
-    except OSError:
-        pass
 
 
 # ================================================================ preset
@@ -1008,7 +722,7 @@ class Handler(BaseHTTPRequestHandler):
         if h.startswith("Basic "):
             try:
                 _, pw = base64.b64decode(h[6:]).decode("utf-8").split(":", 1)
-                if pw == PASSWORD:
+                if hmac.compare_digest(pw.encode(), PASSWORD.encode()):
                     return True
             except (ValueError, UnicodeDecodeError):
                 pass
@@ -1079,23 +793,24 @@ class Handler(BaseHTTPRequestHandler):
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         try:
             if u.path in ("/", "/index.html"):
+                if comune.DOCKER:  # la pagina deve sapere che le finestre per scegliere i file sono sue
+                    with open(os.path.join(STATIC, "index.html"), encoding="utf-8") as f:
+                        return self.rispondi(200, f.read().replace("<head>", "<head><script>window.DOCKER=1</script>", 1).encode(), "text/html; charset=utf-8")
                 return self._file(os.path.join(STATIC, "index.html"), "text/html; charset=utf-8")
-            if u.path == "/api/roots":
-                return self._json([public_root(r) for r in ROOTS])
-            if u.path == "/api/list":
-                return self._json(self.list_dir(q.get("path", ""), q.get("dirs") == "1"))
+            if u.path == "/api/cartella":
+                return self._json(comune.file_in(comune.scelto(q.get("path")), {"." + e for e in VIDEO_EXT | AUDIO_EXT}))
             if u.path == "/api/info":
                 return self._json(probe(safe_path(q.get("path"))))
             if u.path.startswith("/api/preview/"):
                 name = os.path.basename(u.path)
                 if not re.fullmatch(r"[0-9a-f]{12}\.flac", name):
                     return self._err("not_found", status=404)
-                return self._file(os.path.join(PREVIEW_DIR, name), "audio/flac")
+                return self._file(os.path.join(sessione("anteprime"), name), "audio/flac")
             if u.path.startswith("/api/cover/img/"):
                 name = os.path.basename(u.path)
                 if not re.fullmatch(r"[0-9a-f]{12}\.jpg", name):
                     return self._err("not_found", status=404)
-                return self._file(os.path.join(COVER_DIR, name), "image/jpeg")
+                return self._file(os.path.join(sessione("copertine"), name), "image/jpeg")
             if u.path == "/api/thumb":
                 return self._file(thumbnail(safe_path(q.get("path")), q.get("t", 0)), "image/jpeg")
             if u.path == "/api/cover/search":
@@ -1106,40 +821,12 @@ class Handler(BaseHTTPRequestHandler):
             if u.path == "/api/presets":
                 return self._json(load_presets())
             if u.path == "/api/settings":
-                return self._json(dict(load_settings(), version=VERSION, tmdb=bool(TMDB_KEY)))
+                return self._json({"version": VERSION})
             return self._err("not_found", status=404)
         except ApiError as e:
             return self._err(e.code, e.params)
-
-    def list_dir(self, path, dirs_only):
-        if not path:
-            return {"path": "", "parent": None, "writable": False,
-                    "entries": [dict(public_root(r), type="dir")
-                                for r in ROOTS if r["writable"] or not dirs_only]}
-        p = safe_path(path)
-        if dirs_only and not root_info(p)["writable"]:
-            raise ApiError("readonly")
-        entries = []
-        with os.scandir(p) as it:
-            for e in it:
-                if e.name.startswith(".") or e.name.endswith(".upmixtmp"):
-                    continue
-                try:
-                    if e.is_dir():
-                        entries.append({"name": e.name, "path": fwd(e.path), "type": "dir"})
-                    elif not dirs_only:
-                        x = ext_of(e.name)
-                        if x in VIDEO_EXT or x in AUDIO_EXT:
-                            entries.append({"name": e.name, "path": fwd(e.path),
-                                            "type": "video" if x in VIDEO_EXT else "audio",
-                                            "size": e.stat().st_size})
-                except OSError:
-                    continue
-        entries.sort(key=lambda e: (e["type"] != "dir", e["name"].lower()))
-        parent = "" if any(p == r["path"] for r in ROOTS) else fwd(os.path.dirname(p))
-        ri = root_info(p)
-        return {"path": fwd(p), "parent": parent, "entries": entries, "writable": ri["writable"],
-                "output": ri["kind"] == "out" and ri["writable"]}
+        except comune.ErrorePC as e:
+            return self._err(e.codice, e.valori)
 
     # ---------------- POST
     def do_POST(self):
@@ -1156,14 +843,8 @@ class Handler(BaseHTTPRequestHandler):
             if u.path == "/api/cover/select":
                 return self._json(cover_fetch(b.get("id", "")))
             if u.path == "/api/jobs":
-                return self._json(public_job(self.create_job(b)))
-            if u.path == "/api/file/rename":
-                return self._json(file_rename(b.get("path"), b.get("name")))
-            if u.path == "/api/file/delete":
-                return self._json(file_delete(b.get("path")))
-            if u.path in ("/api/file/copy", "/api/file/move"):
-                return self._json(file_copy_move(b.get("path"), b.get("destdir"), b.get("name"),
-                                                 u.path.endswith("move"), bool(b.get("overwrite"))))
+                j = self.create_job(b)
+                return self._json(j if "esiste" in j else public_job(j))
             m = re.fullmatch(r"/api/jobs/([0-9a-f]+)/(cancel|remove)", u.path)
             if m:
                 with JOB_LOCK:
@@ -1174,6 +855,7 @@ class Handler(BaseHTTPRequestHandler):
                         job["cancel"] = True
                         if job["state"] == "queued":
                             job["state"] = "cancelled"
+                            comune.pulisci(job["id"])
                         elif job.get("proc"):
                             job["proc"].terminate()
                     elif job["state"] != "running":
@@ -1186,11 +868,11 @@ class Handler(BaseHTTPRequestHandler):
                     raise ApiError("preset_name")
                 save_preset(name, b.get("params"))
                 return self._json(load_presets())
-            if u.path == "/api/settings":
-                return self._json(dict(save_settings(b), version=VERSION, tmdb=bool(TMDB_KEY)))
             return self._err("not_found", status=404)
         except ApiError as e:
             return self._err(e.code, e.params)
+        except comune.ErrorePC as e:
+            return self._err(e.codice, e.valori)
         except ValueError:
             return self._err("bad_request")
 
@@ -1202,50 +884,43 @@ class Handler(BaseHTTPRequestHandler):
             raise ApiError("bad_track")
         if info["audio"][track]["channels"] != 2:
             raise ApiError("not_stereo")
-        outdir = safe_path(b.get("outdir"))
-        if not os.path.isdir(outdir):
-            raise ApiError("bad_dir")
-        assert_writable(outdir)
-        name = (b.get("outname") or "").strip()
-        if not name or "/" in name or "\\" in name or name.startswith("."):
-            raise ApiError("bad_name")
+        comune.cartella_lavoro()
+        outdir = str(comune.scelta_dest(b.get("outdir")))
+        name = _valid_name(b.get("outname"))
         x = ext_of(name)
         if x not in OUT_FORMATS:
             raise ApiError("bad_ext", exts=", ".join(sorted(OUT_FORMATS)))
         fmt = OUT_FORMATS[x]
         if not info["video"] and fmt not in ("matroska", "ac3"):
             raise ApiError("audio_only_ext")
-        dst = safe_path(os.path.join(outdir, name), must_exist=False)
-        exists = os.path.exists(dst)
-        if exists:
-            if not load_settings()["allow_overwrite"]:
-                raise ApiError("overwrite_disabled")
-            if not b.get("overwrite"):
-                raise ApiError("dest_exists")
+        domanda, sostituisci = comune.se_esiste(b, comune.Path(outdir), name, src)
+        if domanda:
+            return domanda
+        jid = uuid.uuid4().hex[:10]
         cover = cover_path(b.get("cover_id"))
-        with JOB_LOCK:
-            for j in JOBS.values():
-                if j["dst"] == dst and j["state"] in ("queued", "running"):
-                    raise ApiError("job_running")
-        spec = {
-            "src": src, "dst": dst, "fmt": fmt, "track": track, "info": info,
-            "params": b.get("params", {}), "replace": os.path.realpath(dst) == os.path.realpath(src),
-            "overwrite": bool(exists and b.get("overwrite")), "backup": bool(b.get("backup", True)),
-            "keep_original": bool(b.get("keep_original", True)), "cover": cover,
-            "has_cover": bool(cover), "name": os.path.basename(src), "outname": name,
-        }
-        return new_job(spec)
+        if cover:
+            cover = shutil.copy(cover, comune.temp(jid) / "copertina.jpg")
+        job = new_job({
+            "id": jid, "src": src, "dst": outdir, "fmt": fmt, "track": track, "info": info,
+            "params": b.get("params", {}), "keep_original": bool(b.get("keep_original", True)), "cover": cover and str(cover),
+            "has_cover": bool(cover), "name": os.path.basename(src), "outname": name, "sostituisci": sostituisci,
+        })
+        comune.stato_sessione["attiva"] = False  # la pagina torna alla scelta del file: anteprime e copertine non servono più
+        comune.pulisci("sessione")
+        return job
 
 
-def main():
-    if not ROOTS:
-        raise SystemExit("Nessuna cartella valida in ROOTS")
-    apply_locks()
+def chiusura():
+    with JOB_LOCK:
+        for j in JOBS.values():
+            if j["state"] in ("queued", "running"):
+                j["cancel"] = True
+                if j["state"] == "queued":
+                    j["state"] = "cancelled"
+                if j.get("proc"):
+                    j["proc"].terminate()
+
+
+def avvia():
     threading.Thread(target=worker, daemon=True).start()
-    log(f"Upmix 5.1 v{VERSION} in ascolto sulla porta {PORT} - cartelle: "
-        + ", ".join(f"{r['name']}={r['path']} [{r['kind']}{', scrivibile' if r['writable'] else ', bloccata'}]" for r in ROOTS))
-    ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
-
-
-if __name__ == "__main__":
-    main()
+    log(f"Upmix51 {VERSION} - cartella di lavoro: {comune.CFG['lavoro'] or 'da scegliere'}")

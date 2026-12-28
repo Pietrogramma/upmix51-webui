@@ -1,0 +1,15 @@
+﻿UPMIX51 PORTABLE
+
+ITALIANO
+1. Estrai tutto lo zip: tasto destro, «Estrai tutto...». Non aprire il programma da dentro lo zip.
+2. Apri la cartella Upmix51 e avvia Upmix51.exe. Non si installa nulla.
+Le impostazioni stanno nella cartella «Dati», qui accanto: puoi spostare tutta la cartella, anche su una chiavetta.
+Per toglierlo basta cancellare la cartella Upmix51.
+Parte usando solo il processore: puoi cambiare questa scelta dalle Impostazioni.
+
+ENGLISH
+1. Extract the whole zip (right-click, "Extract All..."). Do not run the program from inside the zip.
+2. Open the Upmix51 folder and start Upmix51.exe. Nothing is installed.
+Settings are kept in the "Dati" folder next to the program: you can move the whole folder, even to a USB drive.
+To remove it, delete the Upmix51 folder.
+It starts using the processor only: you can change this in Settings.

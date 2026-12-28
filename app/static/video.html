@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upmix51 - Video</title>
+<script>{const q=new URLSearchParams(location.search),r=document.documentElement;if(["dark","light"].includes(q.get("tema")))r.dataset.tema=q.get("tema");if(q.get("dentro"))r.classList.add("dentro");if(q.get("app"))r.classList.add("app");if(q.get("sezione")==="capitoli")r.classList.add("solocap")}</script>
+<style>
+:root{
+  --bg:#f4f1ec;--panel:#fff;--panel2:#faf8f4;--ink:#1d1a16;--muted:#6f685e;--line:#e3ddd3;
+  --accent:#a8660a;--accent-ink:#fff;--accent-soft:#f6e7cf;--ok:#2f7d4f;--warn:#b4541b;--err:#b42d2d;--track:#ece7de;color-scheme:light
+}
+@media (prefers-color-scheme:dark){:root:not([data-tema=light]){
+  --bg:#15130f;--panel:#1e1b16;--panel2:#24201a;--ink:#efe9df;--muted:#a59c8e;--line:#352f27;
+  --accent:#e8a33d;--accent-ink:#181410;--accent-soft:#3a2d17;--ok:#5fbf85;--warn:#e58b4a;--err:#ef6b6b;--track:#2c2720;color-scheme:dark
+}}
+:root[data-tema=dark]{
+  --bg:#15130f;--panel:#1e1b16;--panel2:#24201a;--ink:#efe9df;--muted:#a59c8e;--line:#352f27;
+  --accent:#e8a33d;--accent-ink:#181410;--accent-soft:#3a2d17;--ok:#5fbf85;--warn:#e58b4a;--err:#ef6b6b;--track:#2c2720;color-scheme:dark
+}
+.dentro header>div:first-child{display:none}.dentro header{padding:8px 20px}.dentro #dest{margin-left:0;text-align:left}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);max-width:420px;padding:20px}dialog::backdrop{background:rgba(0,0,0,.45)}dialog p{margin:0 0 16px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+h1{font-size:18px;margin:0}
+.sub,.note{color:var(--muted);font-size:13px}
+.note{margin:6px 0 0}
+#dest{margin-left:auto;text-align:right;overflow-wrap:anywhere}
+main{display:grid;grid-template-columns:minmax(280px,400px) minmax(0,1fr);gap:16px;padding:16px 20px;max-width:1400px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden}
+.card h2{font-size:15px;margin:0;padding:12px 16px;border-bottom:1px solid var(--line)}
+.body{padding:14px 16px}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+.titolo{font-weight:600;overflow-wrap:anywhere;margin-bottom:8px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin:0}
+dt{color:var(--muted)}dd{margin:0}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:12px;background:var(--panel2);font-size:14px}
+.box.si{border-color:var(--ok)}.box.poco,.box.no{border-color:var(--warn)}.box.errore{border-color:var(--err)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
+legend,.lab{font-weight:600;font-size:14px;padding:0;margin-bottom:6px;display:block}
+select,input[type=search]{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent);margin-top:4px}
+.estremi{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.traccia{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;padding:6px 0;font-size:14px}
+.traccia select{grid-column:2}
+input[type=text]{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2)}
+.traccia label{overflow-wrap:anywhere}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);padding:9px 16px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.sm{padding:5px 11px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.job{padding:12px 16px;border-bottom:1px solid var(--line)}
+.job:last-child{border-bottom:0}
+.job .testa{display:flex;gap:12px;align-items:flex-start}
+.job .nm{flex:1;min-width:0;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.job .st{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:3px}
+.job progress{width:100%;height:8px;margin-top:8px;appearance:none;border:0;border-radius:4px;overflow:hidden;background:var(--track)}
+progress::-webkit-progress-bar{background:var(--track)}
+progress::-webkit-progress-value{background:var(--accent)}
+progress::-moz-progress-bar{background:var(--accent)}
+.ok{color:var(--ok)!important}.warn{color:var(--warn)!important}.err{color:var(--err)!important}
+@media (max-width:900px){main{grid-template-columns:1fr;padding:12px}.list{max-height:340px}.cols{grid-template-columns:1fr;gap:0}#dest{margin-left:0;text-align:left}}
+/* nel programma: pannelli con scorrimento proprio */
+.app,.app body{height:100%;overflow:hidden}
+.app body{display:flex;flex-direction:column;user-select:none;cursor:default}
+.app button,.app select,.app label,.app input[type=range],.app input[type=checkbox]{cursor:default}
+.app input[type=text],.app input[type=search]{user-select:text}
+.app main{flex:1;min-height:0;max-width:none;width:100%;margin:0}
+.app .card{border-radius:8px}.app .btn,.app input,.app select{border-radius:6px}
+.app ::-webkit-scrollbar{width:12px;height:12px}.app ::-webkit-scrollbar-thumb{background:var(--line);border:3px solid transparent;background-clip:content-box;border-radius:6px}
+.app ::-webkit-scrollbar-thumb:hover{background-color:var(--muted)}
+.app main{display:block;overflow:auto;padding:0}
+.app main>section{max-width:1040px;margin:0 auto;padding:20px}
+.scegli{padding:44px 20px;text-align:center}.scegli .note{max-width:460px;margin:14px auto 0}
+.due{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.btn.grande{font-size:16px;padding:13px 28px}
+.testaF{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}.testaF .titolo{flex:1;margin:0}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:18px 0}
+.seg button{flex:1;border:0;background:var(--panel2);padding:10px;color:var(--ink)}.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.canali{grid-column:2;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 16px;padding:8px 0;font-size:13px}
+.canali b{float:right;font-weight:600;font-variant-numeric:tabular-nums}.canali input{width:100%}
+.solocap #giudizio,.solocap .noncap,html:not(.solocap) .solo-in-cap{display:none!important}
+dialog.largo{max-width:1000px;width:calc(100vw - 40px);max-height:calc(100vh - 32px);padding:0;flex-direction:column}dialog.largo[open]{display:flex}
+dialog.largo>h2{font-size:16px;margin:0;padding:14px 20px;border-bottom:1px solid var(--line)}
+dialog.largo>div{padding:16px 20px;overflow:auto;flex:1}
+dialog.largo>footer{display:flex;gap:10px;justify-content:flex-end;padding:12px 20px;border-top:1px solid var(--line)}
+.attrezzi{display:flex;flex-wrap:wrap;gap:8px}.attrezzi .on{border-color:var(--accent);background:var(--accent-soft)}
+textarea,input[type=number]{font:inherit;color:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2)}
+textarea{width:100%;min-height:150px;resize:vertical;user-select:text}
+.capG{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,300px);gap:16px;margin-top:16px;align-items:start}
+.lettore{position:sticky;top:0}.lettore video,.lettore .buio{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;display:block;border:0;color:#fff;font-size:14px}.lettore [hidden]{display:none}
+.lettore .row{gap:6px;margin-top:8px}.lettore .ora{font-weight:600;font-variant-numeric:tabular-nums;margin-left:auto}
+.riga{display:grid;grid-template-columns:18px 88px minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:4px 6px;border-radius:8px;border:1px solid transparent}
+.riga.sel{background:var(--accent-soft);border-color:var(--accent)}.riga .n{color:var(--muted);font-size:12px;text-align:right}
+.riga input{padding:6px 8px}.riga input.male{border-color:var(--err)}.riga .btn{padding:5px 9px}
+.riga .dub{grid-column:2/-1;justify-self:start;border:0;background:none;color:var(--warn);font-size:12px;padding:0 0 4px}
+#capRighe{max-height:46vh;overflow:auto}.ris{display:block;width:100%;text-align:left;margin-top:6px}
+.ris small{display:block;color:var(--muted)}#capRis{max-height:260px;overflow:auto}
+@media (max-width:760px){.capG{grid-template-columns:1fr}.lettore{position:static;order:-1;max-width:420px}}
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="card" id="vuoto"><div class="scegli"><div class="due"><button class="btn pri grande" id="scegliB">Scegli il file…</button><button class="btn grande" id="scegliC">Scegli una cartella…</button></div><p class="note solo-in-cap">Un video a cui aggiungere o correggere i capitoli, oppure una cartella che ne contiene. Audio e video non vengono riconvertiti e l'originale resta com'è.</p><p class="note noncap">Un video, oppure una cartella, per esempio la VIDEO_TS di un DVD: da questo PC, da un disco esterno o dalla rete, per esempio un NAS.</p><p class="note err" id="vuotoErr" role="alert"></p></div></div>
+    <div class="card" id="scheda" hidden>
+      <div class="testaF"><div class="titolo" id="nome"></div><button class="btn sm" id="cambiaB">Altro file…</button><button class="btn sm" id="cambiaC">Altra cartella…</button></div>
+      <div class="body" id="fileBox" hidden><label class="lab" for="fileS">File della cartella</label><select id="fileS"></select></div>
+      <div class="body" id="titoloBox" hidden><label class="lab" for="titoloS">Titolo del DVD</label><select id="titoloS"></select></div>
+      <div class="empty" id="leggo"></div>
+      <div class="body" id="panel" hidden>
+        <dl id="info"></dl>
+        <div class="box noncap" id="giudizio"></div>
+        <div id="avvisi"></div>
+        <div class="seg noncap" id="modo"><button data-v="rec">Consigliate</button><button data-v="mie">Personalizzate</button></div>
+        <div id="recBox" class="noncap">
+          <fieldset>
+            <label class="lab" for="recA">Audio</label>
+            <select id="recA"></select>
+            <div id="recU"><label class="lab" for="recT" style="margin-top:12px">Che cosa contiene il file?</label>
+              <select id="recT"><option value="stalls">Musica o concerto</option><option value="film">Film o serie</option></select>
+              <label class="row" style="margin-top:8px;font-size:14px;flex-wrap:nowrap"><input type="checkbox" id="recK" style="margin-top:0"> <span>Conserva anche la traccia originale</span></label></div>
+          </fieldset>
+          <p class="note" id="recN" style="margin-bottom:16px"></p>
+        </div>
+        <div class="cols noncap" id="mieBox">
+          <div>
+            <fieldset>
+              <span class="lab">Converti con</span>
+              <div id="motoreV" style="font-size:14px"></div>
+              <p class="note" id="motoreN"></p>
+              <button class="btn sm" id="motoreB" style="margin-top:8px">Cambia nelle Impostazioni…</button>
+            </fieldset>
+            <fieldset id="modoVBox">
+              <label class="lab" for="modoV">Video</label>
+              <select id="modoV"><option value="h265">Converti in H.265</option><option value="copia">Originale, senza conversione</option></select>
+              <p class="note" id="modoVN"></p>
+            </fieldset>
+            <fieldset id="cqBox">
+              <label class="lab" for="cq">Qualità: <span id="cqs"></span> <span id="cqv"></span></label>
+              <input type="range" id="cq" min="16" max="36" step="1">
+              <div class="estremi"><span>Migliore, file grande</span><span>Peggiore, file piccolo</span></div>
+              <p class="note" id="cqn"></p>
+            </fieldset>
+            <fieldset id="deintBox">
+              <label class="lab" for="deint">Deinterlacciamento</label>
+              <select id="deint"><option value="auto">Automatico</option><option value="si">Sempre</option><option value="no">Mai</option></select>
+            </fieldset>
+          </div>
+          <div>
+            <fieldset><legend>Audio</legend><div id="audio"></div></fieldset>
+            <fieldset id="subf"><legend>Sottotitoli</legend><div id="subs"></div></fieldset>
+          </div>
+        </div>
+        <fieldset class="noncap"><span class="lab">Capitoli</span>
+          <div class="row"><span id="capNota" style="font-size:14px"></span><button class="btn sm" id="capApri">Modifica i capitoli…</button></div></fieldset>
+        <div id="capQui" style="margin:18px 0"><div id="capEd">
+          <div class="attrezzi" id="capAttr">
+            <button class="btn sm" data-p="incolla">Incolla una scaletta</button><button class="btn sm" id="capFile">Apri un file TXT o XML…</button>
+            <button class="btn sm" data-p="internet">Cerca su internet</button><button class="btn sm" data-p="regolari">A intervalli regolari</button><button class="btn sm" data-p="sposta">Sposta i tempi</button>
+            <button class="btn sm" id="capIndietro" disabled>Annulla l'ultima modifica</button>
+          </div>
+          <div class="box" id="p_incolla" hidden>
+            <label class="lab" for="capTesto">Un capitolo per riga, con il tempo prima o dopo il titolo</label>
+            <textarea id="capTesto" spellcheck="false" placeholder="0:01:01 Titolo del primo brano"></textarea>
+            <div class="row" style="margin-top:8px"><label for="capTempi" style="font-size:14px">I tempi sono</label>
+              <select id="capTempi" style="width:auto"><option value="auto">Da riconoscere</option><option value="inizi">L'inizio dei brani</option><option value="durate">La durata dei brani</option></select>
+              <button class="btn pri sm" id="capUsa">Riempi la tabella</button></div>
+          </div>
+          <div class="box poco" id="p_internet" hidden>
+            <p style="margin:0 0 10px"><b>Attenzione:</b> <span>i capitoli creati da internet possono essere sbagliati, oppure non trovarsi. Di solito si trovano i titoli e la durata dei brani, non i tempi del tuo video: applausi, parlato e tagli li spostano. Controllali prima di salvare.</span></p>
+            <label class="lab" for="capCerca">Artista e titolo</label>
+            <div class="row" style="flex-wrap:nowrap"><input type="text" id="capCerca" maxlength="120"><button class="btn pri" id="capVai">Cerca</button></div>
+            <p class="note">Il testo qui sopra viene inviato a MusicBrainz, un archivio musicale libero. Nient'altro lascia il PC.</p>
+            <div id="capRis"></div>
+          </div>
+          <div class="box" id="p_regolari" hidden><div class="row"><label for="capOgni" style="font-size:14px">Un capitolo ogni</label><input type="number" id="capOgni" min="1" max="120" value="10" style="width:80px"><span style="font-size:14px">minuti</span><button class="btn pri sm" id="capFai">Riempi la tabella</button></div></div>
+          <div class="box" id="p_sposta" hidden><div class="row"><label for="capSec" style="font-size:14px">Secondi (con il meno si torna indietro)</label><input type="number" id="capSec" step="0.1" value="0" style="width:100px"><button class="btn sm" id="capTutti">Sposta tutti</button><button class="btn sm" id="capDaQui">Dalla riga scelta in poi</button></div>
+            <div class="row" style="margin-top:8px"><button class="btn sm" id="capPrimo">Porta la riga scelta al punto del lettore e sposta anche le altre</button></div></div>
+          <p class="note" id="capMsg" role="status"></p>
+          <div class="capG">
+            <div><div id="capRighe"></div>
+              <div class="row" style="margin-top:8px"><button class="btn sm" id="capAgg">Aggiungi una riga</button><button class="btn sm" id="capVuota">Togli tutti</button></div>
+              <p class="note err" id="capErr" role="alert"></p></div>
+            <div class="lettore">
+              <button class="buio" id="capBuio">▶ <span>Guarda il video da qui</span></button><video id="capV" controls hidden></video>
+              <input type="range" id="capPos" min="0" step="1" value="0" style="margin-top:8px" aria-label="Posizione nel video">
+              <div class="row"><button class="btn sm" data-s="-10">−10 s</button><button class="btn sm" data-s="-1">−1 s</button><button class="btn sm" data-s="1">+1 s</button><button class="btn sm" data-s="10">+10 s</button><span class="ora" id="capOra">0:00:00</span></div>
+              <div class="row"><button class="btn pri sm" id="capSegna">Usa questo tempo nella riga scelta</button><button class="btn sm" id="capNuovo">Aggiungi un capitolo qui</button></div>
+              <p class="note" id="capLN"></p>
+            </div>
+          </div>
+        </div></div>
+        <fieldset><p id="destP" style="overflow-wrap:anywhere;margin:0"></p></fieldset>
+        <p class="note solo-in-cap" id="formatoN" style="margin:0 0 16px"></p>
+        <label class="row noncap" id="confBox" hidden><input type="checkbox" id="conf"> Ho controllato i capitoli: converti lo stesso</label>
+        <div class="row">
+          <button class="btn" id="destB">Salva con nome…</button><button class="btn pri" id="vai"><span class="noncap">Converti</span><span class="solo-in-cap">Crea il file</span></button>
+          <button class="btn noncap" id="stima">Stima dimensione</button>
+        </div>
+        <div class="box" id="esito" role="status" hidden></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2><span class="noncap">Coda</span><span class="solo-in-cap">Lavori sui capitoli</span></h2>
+      <div class="err" id="codaErr" role="alert" style="padding:0 16px"></div>
+      <div id="coda"></div>
+    </div>
+  </section>
+</main>
+<dialog id="capD" class="largo"><h2>Capitoli</h2><div id="capDC"></div><footer><button class="btn" id="capNo">Annulla</button><button class="btn pri" id="capSi">Fatto</button></footer></dialog>
+<dialog id="dubD"><p id="dubT"></p><div class="row"><button class="btn" id="dubNo">Torno a controllare</button><button class="btn pri" id="dubSi">Vai avanti lo stesso</button></div></dialog>
+<dialog id="dlg"><p id="dlgT"></p><div class="row"><button class="btn" id="dlgNo">Continua la conversione</button><button class="btn pri" id="dlgSi">Annulla la conversione</button></div></dialog>
+<script src="lingue.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+let file=null,info=null,codaPrec="";
+
+/* lingua: la stessa scelta nelle impostazioni della parte audio. Il testo italiano fa da chiave. */
+const SOLOCAP=document.documentElement.classList.contains("solocap");
+const LINGUE=["en","fr","es","de"];
+let LANG="";try{LANG=JSON.parse(localStorage.getItem("upmix.lang"))}catch{}
+LANG=LANG||(navigator.language||"it").slice(0,2);if(!LINGUE.includes(LANG))LANG="it";
+const valore=v=>Array.isArray(v)?dir(v):v&&v.elenco?v.elenco.map(dir).join("; "):v;
+const T=(s,p={})=>((DIZ[s]||[])[LINGUE.indexOf(LANG)]||s).replace(/\{(\w+)\}/g,(k,n)=>n in p?valore(p[n]):k);
+const dir=m=>Array.isArray(m)?m.map(([s,p])=>T(s,p)).join(" "):m||"";
+function traduciPagina(){
+  document.documentElement.lang=LANG;document.title=T("Upmix51 - Video");
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,n=>n.parentElement.tagName==="SCRIPT"?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT);
+  for(let n;n=w.nextNode();){const s=n.data.trim();if(s)n.data=n.data.replace(s,()=>T(s))}
+  for(const e of document.querySelectorAll("[placeholder],[aria-label]"))for(const a of["placeholder","aria-label"])if(e.hasAttribute(a))e.setAttribute(a,T(e.getAttribute(a)));
+}
+traduciPagina();
+if(window.parent.DOCKER){const n=document.querySelector("#vuoto .noncap");n.textContent=n.textContent.replace(/\s*:.*$/,".")}   // senza «da questo PC…»: si vedono le cartelle del server
+else if(document.documentElement.classList.contains("app")){for(const ev of["dragover","drop"])addEventListener(ev,e=>e.preventDefault());addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault()},{passive:false})}
+
+function el(tag,props={},...figli){const e=document.createElement(tag);Object.assign(e,props);e.append(...figli);return e}
+async function api(u,corpo){
+  let r;
+  try{r=await fetch(u,corpo?{method:"POST",headers:{"Content-Type":"application/json","X-Converti":"1"},body:JSON.stringify(corpo)}:undefined)}
+  catch{throw new Error(T("Il programma non risponde: controlla che Upmix51 sia aperto."))}
+  const d=await r.json();if(!r.ok)throw new Error(dir(d.errore)||T("Errore"));return d}
+const num=(n,d=2)=>n.toLocaleString(LANG,{minimumFractionDigits:d,maximumFractionDigits:d});
+const gb=b=>b>=2**30?num(b/2**30)+" GB":num(b/2**20,0)+" MB";
+function tempo(s){s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h} h ${m} min`:m?`${m} min ${s%60} s`:`${s} s`}
+
+const conTitolo=(nome,n)=>n?T("{nome} (DVD, titolo {n})",{nome,n}):nome;
+/* le finestre di Windows le apre la pagina principale, che traduce anche gli errori */
+const chiediPC=(...a)=>window.parent.chiediPC(...a);
+const nomeDi=p=>p.split(/[\\/]/).filter(Boolean).pop();
+async function scegli(cartella){
+  let p;try{p=await(cartella?chiediPC("cartella","video"):chiediPC("file","video",T("Video"),T("Tutti i file")))}catch(e){const d=info?$("codaErr"):$("vuotoErr");d.textContent=e.message;return}
+  if(!p)return;
+  azzera();$("vuoto").hidden=true;$("scheda").hidden=false;$("nome").textContent=nomeDi(p);
+  attesa(T("Leggo il file…"));const mio=file={percorso:p};
+  try{const r=await api("api/apri?percorso="+encodeURIComponent(p));if(file!==mio)return;
+    $("titoloBox").hidden=!r.titoli.length;
+    $("titoloS").replaceChildren(...r.titoli.map(t=>el("option",{value:t.titolo,textContent:(t.principale?T("Titolo {n} (principale), {t}",{n:t.titolo,t:tempo(t.durata)}):T("Titolo {n}, {t}",{n:t.titolo,t:tempo(t.durata)}))})));
+    $("fileBox").hidden=!r.file.length;$("fileS").replaceChildren(...r.file.map(f=>el("option",{value:f,textContent:nomeDi(f)})));
+    if(SOLOCAP&&r.titoli.length)return attesa(T("I capitoli di un DVD si cambiano nella sezione Video, prima di convertirlo."),true);
+    await leggi(r.file[0]||p,r.titoli.length?+$("titoloS").value:undefined)}
+  catch(e){if(file===mio)attesa(e.message,true)}
+}
+$("scegliB").onclick=$("cambiaB").onclick=()=>scegli(false);$("scegliC").onclick=$("cambiaC").onclick=()=>scegli(true);$("fileS").onchange=()=>leggi($("fileS").value);$("titoloS").onchange=()=>leggi(file.percorso,+$("titoloS").value);
+function attesa(t,err){$("panel").hidden=true;$("leggo").hidden=!t;$("leggo").className="empty"+(err?" err":"");$("leggo").textContent=t}
+function azzera(){fermaLettore();file=info=null;$("scheda").hidden=$("panel").hidden=$("titoloBox").hidden=$("fileBox").hidden=true;$("vuoto").hidden=false;$("vuotoErr").textContent=""}
+
+const MODI={copia:T("Copia senza modifiche"),core:T("Copia solo il core DTS"),ac3:T("Converti in AC3"),upmix:T("Converti in AC3 5.1 (upmix)")};
+const nomeModo=(m,a)=>m!=="ac3"?MODI[m]:a.canali>=6?T("Converti in AC3 5.1"):a.canali===2?T("Converti in AC3 stereo"):MODI.ac3;
+let presetUpmix=[];
+async function caricaUpmix(){try{presetUpmix=await api("api/upmix")}catch{}}
+const nomeAudio=a=>[a.profilo&&a.profilo!=="unknown"&&a.codec==="dts"?a.profilo:a.codec.toUpperCase(),
+  a.canali===6?"5.1":a.canali===8?"7.1":a.canali===2?"stereo":T("{n} canali",{n:a.canali}),a.kbps?a.kbps+" kbps":"",a.lingua==="und"?"":a.lingua,a.titolo].filter(Boolean).join(", ");
+async function leggi(p,titolo){
+  fermaLettore();const mio=file={percorso:p,titolo};info=null;attesa(T("Leggo il file…"));
+  try{const[d]=await Promise.all([api(`api/analizza?percorso=${encodeURIComponent(p)}${titolo?"&titolo="+titolo:""}`),caricaUpmix()]);if(file!==mio)return;info=d;mostra()}
+  catch(e){if(file===mio)attesa(e.message,true)}
+}
+/* impostazioni consigliate, in base al file e a quello che si vuole ottenere per l'audio */
+let modo="rec";
+const stereo=()=>info.audio.find(a=>a.indice===info.audio_preferito&&a.canali===2)||info.audio.find(a=>a.canali===2);
+const core=()=>info.audio.find(a=>a.indice===info.audio_preferito&&a.modi.includes("core"));
+function preparaConsigli(){
+  const v=[["orig",T("Come l'originale, tutte le tracce")]];
+  if(core())v.push(["core",T("Solo la traccia principale, in core DTS per l'amplificatore")]);
+  if(stereo())v.push(["upmix",T("Crea il 5.1 dalla traccia stereo (upmix)")]);
+  $("recA").replaceChildren(...v.map(([value,textContent])=>el("option",{value,textContent})));$("recA").disabled=!info.audio.length;
+  $("recT").value=info.sottotitoli.length&&!info.dvd?"film":"stalls";$("recK").checked=false;cambiaModo("rec");
+}
+function cambiaModo(m){modo=m;$("recBox").hidden=m!=="rec";$("mieBox").hidden=m==="rec";
+  for(const b of document.querySelectorAll("#modo button"))b.classList.toggle("on",b.dataset.v===m);notaConsigli();pulisci();
+  $("stima").hidden=m!=="rec"&&$("modoV").value==="copia"}
+for(const b of document.querySelectorAll("#modo button"))b.onclick=()=>cambiaModo(b.dataset.v);
+function notaConsigli(){if(!info)return;$("recU").hidden=$("recA").value!=="upmix";
+  $("recN").textContent=[T("Video in H.265 con la qualità consigliata per questa risoluzione ({n}), usando: {motore}.",{n:SIGLA[effettivo()]+" "+consigliato(),motore:nomeMotore(effettivo())}),
+    info.interlacciato?T("Il video è interlacciato: viene deinterlacciato."):"",info.sottotitoli.length?T("I sottotitoli restano tutti."):"",info.capitoli&&!capMod?T("I capitoli restano."):""].filter(Boolean).join(" ")}
+$("recA").onchange=()=>{notaConsigli();pulisci()};$("recT").onchange=$("recK").onchange=()=>pulisci();
+function audioConsigliato(){
+  const m=$("recA").value,copia=a=>({indice:a.indice,modo:a.modi.includes("copia")?"copia":"ac3"});
+  if(m==="core")return[{indice:core().indice,modo:"core"}];
+  if(m==="upmix"){const a=stereo();return[{indice:a.indice,modo:"upmix",preset:$("recT").value},...($("recK").checked?[copia(a)]:[])]}
+  return info.audio.map(copia)}
+/* volumi dei canali per l'upmix personalizzato */
+const CANALI=[["fl",T("Frontale sinistro")],["fr",T("Frontale destro")],["fc",T("Centrale")],["lfe",T("Subwoofer")],["sl",T("Surround sinistro")],["sr",T("Surround destro")],["master",T("Volume generale")]];
+let volumi={};
+function cursori(a,box,preset){
+  const v=volumi[a.indice]={...(presetUpmix.find(x=>x.id===preset)||{}).valori};
+  const db=x=>(x>0?"+":x<0?"−":"")+num(Math.abs(x),1)+" dB";
+  box.replaceChildren(...CANALI.map(([k,t])=>{const b=el("b",{textContent:db(v[k])}),r=el("input",{type:"range",min:k==="master"?-12:-24,max:k==="master"?12:6,step:.5,value:v[k]});
+    r.oninput=()=>{v[k]=+r.value;b.textContent=db(v[k]);pulisci()};return el("label",{},t,b,r)}));
+}
+function mostra(){
+  $("leggo").hidden=true;$("panel").hidden=false;$("esito").hidden=true;$("nome").textContent=conTitolo(info.nome,info.dvd&&info.dvd.titolo);
+  $("modoVBox").hidden=!info.dvd;$("modoV").value="h265";uscita=null;mostraDest();preparaCapitoli();modoVideo();
+  $("info").replaceChildren(...[[T("Dimensione"),gb(info.byte)],[T("Durata"),tempo(info.durata)],
+    ["Video",`${info.codec.toUpperCase()}, ${info.larghezza}x${info.altezza}, ${num(info.fps,info.fps%1?2:0)} fps, ${num(info.kbps/1000,1)} Mbps${info.hdr?", "+info.hdr:""}`],
+    [T("Capitoli"),info.capitoli||T("nessuno")]].flatMap(([a,b])=>[el("dt",{textContent:a}),el("dd",{textContent:b})]));
+  $("giudizio").className="box "+info.giudizio.tipo;$("giudizio").textContent=dir(info.giudizio.testo);
+  $("avvisi").replaceChildren(...info.avvisi.map(t=>el("p",{className:"note warn",textContent:dir(t)})));
+  motoreCambiato();$("deint").value="auto";$("conf").checked=false;confermaCap();
+  $("audio").replaceChildren(...(info.audio.length?info.audio.map(a=>{
+    const id="a"+a.indice,s=el("select",{id:id+"m"},...a.modi.map(m=>el("option",{value:m,textContent:nomeModo(m,a)})));
+    const c=el("div",{className:"canali",hidden:true}),u=el("select",{id:id+"u",hidden:true,onchange:()=>{cursori(a,c,u.value);pulisci()}});u.setAttribute("aria-label",T("Preset upmix"));
+    for(const[mio,t]of[[false,T("Preset")],[true,T("I miei preset")]]){const v=presetUpmix.filter(x=>x.mio===mio);if(v.length)u.append(el("optgroup",{label:t},...v.map(x=>el("option",{value:x.id,textContent:x.mio?x.nome:T(x.nome)}))))}
+    s.setAttribute("aria-label",T("Come trattare questa traccia"));s.onchange=()=>{u.hidden=c.hidden=s.value!=="upmix";if(!c.hidden)cursori(a,c,u.value);pulisci()};
+    return el("div",{className:"traccia"},el("input",{type:"checkbox",id,checked:a.indice===info.audio_preferito,onchange:pulisci}),el("label",{htmlFor:id,textContent:nomeAudio(a)}),s,u,c)
+  }):[el("p",{className:"note",textContent:T("Nessuna traccia audio.")})]));
+  $("subf").hidden=!info.sottotitoli.length;
+  $("subs").replaceChildren(...info.sottotitoli.map(s=>{const id="s"+s.indice;
+    return el("div",{className:"traccia"},el("input",{type:"checkbox",id,checked:true}),el("label",{htmlFor:id,textContent:[s.lingua||T("lingua non indicata"),s.titolo].filter(Boolean).join(", ")}))}));
+  preparaConsigli();
+}
+/* «Salva con nome»: nome e cartella del nuovo file, scelti nella finestra di Windows */
+let uscita=null;
+function estUscita(){const e=(/\.[^.]+$/.exec(info.nome)||[""])[0].slice(1).toLowerCase();return SOLOCAP&&["mkv","webm","mp4","m4v","mov"].includes(e)?e:"mkv"}
+function nomeProposto(){return(info.dvd?info.nome:info.nome.replace(/\.[^.]+$/,""))+(SOLOCAP||(modo!=="rec"&&$("modoV").value==="copia")?"":"_H265")+"."+estUscita()}
+function mostraDest(){$("destP").className=uscita?"":"note";
+  $("destP").textContent=uscita?T("Il nuovo file sarà: {file}",{file:window.parent.unisci(uscita.dest,uscita.nome)}):T("Con «Salva con nome…» scegli il nome del nuovo file e la cartella.")}
+async function salvaConNome(){const mio=file,p=await chiediPC("salva",uscita?uscita.nome:nomeProposto(),[estUscita()]);if(!p||file!==mio)return false;uscita=p;mostraDest();return true}
+$("destB").onclick=async()=>{try{await salvaConNome()}catch(e){esito(e.message,"errore")}};
+function modoVideo(){const c=$("modoV").value==="copia";$("cqBox").hidden=$("deintBox").hidden=$("stima").hidden=c;
+  $("modoVN").textContent=c?T("Stessa qualità del DVD, circa {dim}. Resta interlacciato, se lo è il disco.",{dim:gb(info.byte)}):T("Occupa meno spazio, con una piccola perdita di qualità.")}
+$("modoV").onchange=()=>{modoVideo();pulisci()};
+function pulisci(){$("esito").hidden=true}
+let hw={schede:[],auto:"processore"},hwPrec="",motore="processore";
+const SIGLA={processore:"CRF",nvenc:"CQ",qsv:"ICQ",amf:"QP"};
+const effettivo=()=>motore==="auto"?hw.auto:motore;
+const nomeMotore=m=>m==="processore"?T("processore"):(hw.schede.find(s=>s.motore===m)||{}).nome||T("scheda video");
+const consigliato=()=>info.qualita[effettivo()];
+/* la scelta si fa nelle Impostazioni della pagina principale: qui si segue quella salvata */
+function mostraHw(s){
+  const t=JSON.stringify([s.hardware,s.motore]);if(t===hwPrec)return;hwPrec=t;
+  const eff=effettivo();hw=s.hardware;
+  motore=s.motore==="auto"||hw.schede.some(x=>x.motore===s.motore&&x.stato==="ok")?s.motore:"processore";
+  if(info){if(eff!==effettivo()){motoreCambiato();pulisci()}else{notaMotore();notaConsigli()}}
+}
+$("motoreB").onclick=()=>window.parent.document.getElementById("gearBtn").click();
+function notaMotore(){const n=effettivo()==="processore"?T("Processore ({nome})",{nome:hw.processore}):nomeMotore(effettivo());$("motoreV").textContent=motore==="auto"?T("Automatico: {motore}",{motore:n}):n;$("motoreN").textContent=effettivo()==="processore"?T("Più lento, ma non usa la scheda video."):T("Più veloce. Se la scheda dà errore, si ricomincia da solo con il processore. La verifica finale usa sempre il processore.")}
+function motoreCambiato(){$("cqs").textContent=SIGLA[effettivo()];
+  notaMotore();$("cq").value=consigliato();notaCq();notaConsigli()}
+function notaCq(){const v=+$("cq").value;$("cqv").textContent=v;
+  $("cqn").textContent=v===consigliato()?T("Valore consigliato per questa risoluzione."):T("Consigliato per questa risoluzione: {n}.",{n:consigliato()})}
+$("cq").oninput=()=>{notaCq();pulisci()};$("deint").onchange=pulisci;
+function scelte(){const c=modo==="rec";return{...file,...(capMod||SOLOCAP?{capitoli:cap}:{}),lingua:LANG,confermato:$("conf").checked,motore,motore_cq:effettivo(),
+  cq:c?consigliato():+$("cq").value,deint:c?"auto":$("deint").value,video:c?"h265":$("modoV").value,
+  audio:c?audioConsigliato():info.audio.filter(a=>$("a"+a.indice).checked).map(a=>({indice:a.indice,modo:$("a"+a.indice+"m").value,preset:$("a"+a.indice+"u").value||"stalls",valori:volumi[a.indice]})),
+  sottotitoli:info.sottotitoli.filter(s=>c||$("s"+s.indice).checked).map(s=>s.indice)}}
+function esito(t,c){const e=$("esito");e.hidden=false;e.className="box "+c;e.textContent=t}
+$("stima").onclick=async()=>{
+  const mio=file,b=$("stima");b.disabled=true;esito(effettivo()==="processore"?T("Provo tre spezzoni da 20 secondi con il processore: può servire qualche minuto…"):T("Provo tre spezzoni da 20 secondi…"),"");
+  try{const r=await api("api/stima",scelte());if(file!==mio)return;
+    const p={dim:gb(r.byte),n:r.risparmio};
+    esito(r.risparmio>0?T("Dimensione prevista: circa {dim}, il {n}% in meno.",p)+(r.risparmio<25?" "+T("Risparmi poco: forse conviene tenere l'originale."):"")
+      :T("Dimensione prevista: circa {dim}. Non risparmi nulla: tieni l'originale o alza il valore della qualità.",p),r.risparmio>=25?"si":"poco")}
+  catch(e){if(file===mio)esito(e.message,"errore")}finally{b.disabled=false}
+};
+$("vai").onclick=async()=>{const b=$("vai");b.disabled=true;
+  try{if(SOLOCAP||capMod){const m=erroreCap();if(m)throw new Error(m);if(cap.some(c=>c.dubbio)&&!await vaBeneDubbi())return}
+    const s=SOLOCAP?{...file,lingua:LANG,solo_capitoli:true,capitoli:cap}:scelte();s.capitoli_confermati=true;if(!uscita&&!await salvaConNome())return;s.dest=uscita.dest;s.nome_file=uscita.nome;const r=await api("api/coda",s);if(r.esiste){s.se_esiste=await window.parent.chiediEsiste(r);if(!s.se_esiste)return;await api("api/coda",s)}azzera();await aggiorna()}catch(e){esito(e.message,"errore")}finally{b.disabled=false}};
+
+/* ---------------------------------------------------------------- capitoli */
+let cap=[],capSel=-1,capMod=false,capStoria=[],capPrima=null;
+const orario=(t,fine)=>{let ms=Math.round(t*1000);const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1000);ms%=1000;
+  return`${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`+(fine&&ms?"."+String(ms).padStart(3,"0").replace(/0+$/,""):"")};
+function leggiOra(v){const m=/^\s*(?:(\d{1,2}):)?(\d{1,3}):([0-5]?\d)(?:[.,](\d{1,3}))?\s*$/.exec(v);return m?(+m[1]||0)*3600+ +m[2]*60+ +m[3]+(m[4]?+("0."+m[4]):0):null}
+function preparaCapitoli(){
+  cap=info.segni.map((c,n)=>({t:c.t,titolo:c.titolo||(info.dvd?T("Capitolo {n}",{n:n+1}):""),dubbio:false}));capSel=cap.length?0:-1;capMod=false;capStoria=[];
+  $("capCerca").value=info.nome.replace(/\.[a-z0-9]{2,4}$/i,"").replace(/[._]+/g," ").replace(/\b(1080p|720p|2160p|4k|x26[45]|h ?26[45]|hevc|blu-?ray|bdrip|dvd(rip)?|web-?dl|remux|dts(-hd)?|ac3|flac|\d\.\d)\b.*$/i,"").replace(/[()[\]]/g," ").replace(/\s+/g," ").trim();
+  $("capRis").replaceChildren();$("capTesto").value="";$("capMsg").textContent="";$("capPos").max=Math.floor(info.durata);$("capPos").value=0;$("capOra").textContent=orario(0);
+  const est=(/\.[^.]+$/.exec(info.nome)||[""])[0].toLowerCase();
+  $("formatoN").textContent=[".mp4",".m4v",".mov"].includes(est)?T("Negli MP4 il primo capitolo parte sempre da zero: se il tuo parte dopo, se ne aggiunge uno chiamato «Inizio»."):[".mkv",".webm"].includes(est)?"":T("Questo formato non può contenere capitoli: il nuovo file sarà un MKV, con gli stessi audio e video.");
+  pannello("");disegna();
+}
+function confermaCap(){$("confBox").hidden=!info.conferma||(capMod&&!info.dvd)}
+function cambia(nuovi,sel){capStoria.push([cap,capSel,capMod]);if(capStoria.length>50)capStoria.shift();cap=nuovi;capMod=true;capSel=Math.min(sel??capSel,cap.length-1);if(capSel<0&&cap.length)capSel=0;disegna()}
+const copia=()=>cap.map(c=>({...c}));
+$("capIndietro").onclick=()=>{[cap,capSel,capMod]=capStoria.pop();disegna()};
+function erroreCap(){let prima=-1;
+  for(const[i,c]of cap.entries()){if(c.t==null)return T("Riga {n}: manca il tempo.",{n:i+1});if(c.t>=info.durata||c.t<0)return T("Riga {n}: il tempo è oltre la fine del video.",{n:i+1});
+    if(c.t<=prima)return T("Riga {n}: il tempo deve venire dopo quello della riga precedente.",{n:i+1});prima=c.t}
+  return""}
+function segnaErrori(){let prima=-1;const r=$("capRighe").children;
+  cap.forEach((c,i)=>{const e=r[i]?.querySelector(".tempo");if(e)e.classList.toggle("male",c.t==null||c.t<=prima||c.t>=info.durata);if(c.t!=null)prima=c.t});
+  const m=erroreCap(),d=cap.filter(c=>c.dubbio).length;$("capErr").textContent=m;$("capIndietro").disabled=!capStoria.length;
+  $("capNota").textContent=(cap.length?T("{n} capitoli",{n:cap.length}):T("nessuno"))+(capMod?", "+T("modificati"):"")+(d?", "+T("{n} da controllare",{n:d}):"");
+  confermaCap();notaConsigli()}
+function scegliRiga(i){capSel=i;[...$("capRighe").children].forEach((r,n)=>r.classList.toggle("sel",n===i))}
+function disegna(){
+  $("capRighe").replaceChildren(...(cap.length?cap.map((c,i)=>{
+    const t=el("input",{type:"text",className:"tempo",value:c.t==null?"":orario(c.t,true),placeholder:"0:00:00"}),n=el("input",{type:"text",value:c.titolo,maxLength:300,placeholder:T("Capitolo {n}",{n:i+1})});
+    t.setAttribute("aria-label",T("Tempo del capitolo {n}",{n:i+1}));n.setAttribute("aria-label",T("Titolo del capitolo {n}",{n:i+1}));
+    t.onchange=()=>{const x=copia();x[i].t=leggiOra(t.value);x[i].dubbio=false;cambia(x,i)};
+    n.onchange=()=>{const x=copia();x[i].titolo=n.value;cambia(x,i)};
+    const v=el("button",{className:"btn sm",textContent:"▶",title:T("Guarda da qui"),disabled:c.t==null,onclick:()=>{scegliRiga(i);vai(c.t,true)}}),x=el("button",{className:"btn sm",textContent:"✕",title:T("Togli questo capitolo"),onclick:()=>cambia(cap.filter((_,k)=>k!==i),Math.max(0,i-1))});
+    v.setAttribute("aria-label",v.title);x.setAttribute("aria-label",x.title);
+    const r=el("div",{className:"riga"+(i===capSel?" sel":"")},el("span",{className:"n",textContent:i+1}),t,n,v,x);r.addEventListener("focusin",()=>scegliRiga(i));r.addEventListener("mousedown",()=>scegliRiga(i));
+    if(c.dubbio)r.append(el("button",{className:"dub",textContent:T("Da controllare: premi qui se il tempo è giusto"),onclick:()=>{const y=copia();y[i].dubbio=false;cambia(y,i)}}));
+    return r}):[el("div",{className:"empty",textContent:T("Nessun capitolo: aggiungili a mano o usa i pulsanti qui sopra.")})]));
+  segnaErrori()}
+$("capAgg").onclick=()=>{const x=copia(),k=capSel<0?x.length:capSel+1;x.splice(k,0,{t:null,titolo:"",dubbio:false});cambia(x,k);$("capRighe").children[k]?.querySelector("input").focus()};
+$("capVuota").onclick=()=>{if(cap.length)cambia([],-1)};
+/* strumenti */
+function pannello(p){for(const x of["incolla","internet","regolari","sposta"])$("p_"+x).hidden=x!==p;for(const b of document.querySelectorAll("#capAttr [data-p]"))b.classList.toggle("on",b.dataset.p===p)}
+for(const b of document.querySelectorAll("#capAttr [data-p]"))b.onclick=()=>pannello(b.classList.contains("on")?"":b.dataset.p);
+const dice=(t,male)=>{$("capMsg").textContent=t;$("capMsg").classList.toggle("err",!!male)};
+function riempi(r){cambia(r.capitoli,0);pannello("");dice([T("{n} capitoli",{n:r.capitoli.length})+".",dir(r.note)].filter(Boolean).join(" "))}
+$("capUsa").onclick=async()=>{try{riempi(await api("api/capitoli/testo",{testo:$("capTesto").value,tempi:$("capTempi").value}))}catch(e){dice(e.message,true)}};
+$("capFile").onclick=async()=>{const mio=file;try{const p=await chiediPC("scaletta",T("Scaletta"),T("Tutti i file"));if(!p)return;const r=await api("api/capitoli/file",{percorso:p});if(file!==mio)return;$("capTesto").value=r.testo;riempi(r)}catch(e){dice(e.message,true)}};
+$("capFai").onclick=()=>{const m=+$("capOgni").value;if(!(m>=1))return;const x=[];for(let t=0;t<info.durata-5;t+=m*60)x.push({t,titolo:T("Capitolo {n}",{n:x.length+1}),dubbio:false});cambia(x,0);pannello("")};
+function sposta(s,da){cambia(cap.map((c,i)=>i<da||c.t==null?{...c}:{...c,t:Math.round((c.t+s)*1000)/1000}))}
+$("capTutti").onclick=()=>sposta(+$("capSec").value||0,0);$("capDaQui").onclick=()=>sposta(+$("capSec").value||0,Math.max(0,capSel));
+$("capPrimo").onclick=()=>{const c=cap[capSel];if(!c||c.t==null)return dice(T("Scegli prima una riga con un tempo."),true);const s=posizione()-c.t;sposta(s,0)};
+/* internet */
+$("capCerca").onkeydown=e=>{if(e.key==="Enter")$("capVai").click()};
+$("capVai").onclick=async()=>{const b=$("capVai"),mio=file,q=$("capCerca").value;b.disabled=true;$("capRis").replaceChildren(el("p",{className:"note",textContent:T("Cerco…")}));
+  try{const r=await api("api/capitoli/cerca",{testo:q});if(file!==mio)return;
+    $("capRis").replaceChildren(...(r.length?r.map(x=>el("button",{className:"btn ris",onclick:()=>edizione(x)},`${x.artista}: ${x.titolo}`,el("small",{textContent:[x.anno,x.paese,x.formati,T("{n} brani",{n:x.brani})].filter(Boolean).join(", ")}))):[el("p",{className:"note",textContent:T("Non ho trovato nulla: prova con meno parole, per esempio solo artista e titolo.")})]))}
+  catch(e){$("capRis").replaceChildren(el("p",{className:"note err",textContent:e.message}))}finally{b.disabled=false}};
+async function edizione(x){const mio=file;$("capRis").replaceChildren(el("p",{className:"note",textContent:T("Leggo i brani…")}));
+  try{const d=await api("api/capitoli/brani",{id:x.id});if(file!==mio)return;
+    const somma=k=>k.brani.reduce((a,b)=>a+(b.durata||0),0),vicino=[...d].sort((a,b)=>Math.abs(somma(a)-info.durata)-Math.abs(somma(b)-info.durata))[0];
+    const s=el("select",{},...d.map((k,i)=>el("option",{value:i,textContent:[T("Disco {n}",{n:k.numero})+(k.formato?` (${k.formato})`:""),k.titolo,T("{n} brani",{n:k.brani.length}),somma(k)?tempo(somma(k)):T("senza durate")].filter(Boolean).join(", ")})),...(d.length>1?[el("option",{value:-1,textContent:T("Tutti i dischi, uno dopo l'altro")})]:[]));
+    s.value=d.indexOf(vicino);const n=el("p",{className:"note"}),l=el("ol",{style:"font-size:13px;margin:8px 0;padding-left:26px"});
+    const quali=()=>+s.value<0?d.flatMap(k=>k.brani):d[+s.value].brani;
+    s.onchange=()=>{const b=quali(),tot=b.reduce((a,k)=>a+(k.durata||0),0),manca=b.some(k=>!k.durata);l.replaceChildren(...b.map(k=>el("li",{textContent:k.titolo+(k.durata?`, ${orario(k.durata).replace(/^0:/,"")}`:"")})));
+      n.className="note"+(manca||Math.abs(tot-info.durata)>30?" warn":"");n.textContent=manca?T("Mancano alcune durate: da lì in poi i tempi li metti tu."):T("I brani durano in tutto {a}, il video {b}.",{a:tempo(tot),b:tempo(info.durata)})+(Math.abs(tot-info.durata)>30?" "+T("Non coincidono: i tempi saranno quasi certamente da spostare."):"")};
+    s.onchange();s.setAttribute("aria-label",T("Disco"));
+    $("capRis").replaceChildren(el("p",{className:"titolo",style:"margin:12px 0 6px",textContent:`${x.artista}: ${x.titolo}`}),s,n,l,el("button",{className:"btn pri sm",textContent:T("Riempi la tabella"),onclick:()=>{
+      let t=0;const v=quali().map(k=>{const c={t:t==null?null:Math.round(t*1000)/1000,titolo:k.titolo,dubbio:t!=null};t=t==null||!k.durata?null:t+k.durata;return c});
+      cambia(v,0);pannello("");dice(T("Tempi calcolati dalle durate dei brani: controllali con il lettore. Se sono tutti spostati allo stesso modo, usa «Sposta i tempi»."))}}))}
+  catch(e){$("capRis").replaceChildren(el("p",{className:"note err",textContent:e.message}))}}
+/* lettore: il programma prepara mezzo minuto alla volta */
+let pezzo=null,giroV=0;const V=$("capV");
+const posizione=()=>pezzo?Math.round((pezzo.da+V.currentTime)*1000)/1000:+$("capPos").value;
+function fermaLettore(){giroV++;V.pause();if(pezzo)URL.revokeObjectURL(pezzo.url);pezzo=null;V.removeAttribute("src");V.load();V.hidden=true;$("capBuio").hidden=false;$("capLN").textContent=""}
+function mostraOra(){const t=posizione();$("capOra").textContent=orario(t);if(document.activeElement!==$("capPos")||pezzo)$("capPos").value=t}
+async function vai(t,suona){
+  t=Math.max(0,Math.min(t,info.durata-.5));
+  if(pezzo&&t>=pezzo.da&&t<pezzo.da+pezzo.lungo-.2){V.currentTime=t-pezzo.da;if(suona)V.play();return mostraOra()}
+  const mio=++giroV,da=Math.max(0,t-3);V.pause();$("capOra").textContent=orario(t);$("capPos").value=t;$("capLN").className="note";$("capLN").textContent=T("Preparo il filmato…");
+  try{const r=await fetch("api/spezzone",{method:"POST",headers:{"Content-Type":"application/json","X-Converti":"1"},body:JSON.stringify({...file,da})});
+    if(!r.ok)throw new Error(dir((await r.json()).errore));const b=await r.blob();if(mio!==giroV)return;
+    if(pezzo)URL.revokeObjectURL(pezzo.url);pezzo={da,url:URL.createObjectURL(b),lungo:30};V.src=pezzo.url;V.hidden=false;$("capBuio").hidden=true;
+    await new Promise((s,n)=>{V.onloadedmetadata=s;V.onerror=()=>n(new Error(T("Il filmato non si può mostrare qui.")))});if(mio!==giroV)return;
+    pezzo.lungo=V.duration;V.currentTime=t-da;$("capLN").textContent="";if(suona)V.play();mostraOra()}
+  catch(e){if(mio===giroV){$("capLN").className="note err";$("capLN").textContent=e.message}}}
+V.ontimeupdate=()=>{if(pezzo)mostraOra()};V.onended=()=>{if(pezzo&&pezzo.da+pezzo.lungo<info.durata-1)vai(pezzo.da+pezzo.lungo,true)};
+$("capPos").oninput=()=>$("capOra").textContent=orario(+$("capPos").value);$("capPos").onchange=()=>vai(+$("capPos").value,false);
+$("capBuio").onclick=()=>vai(+$("capPos").value,true);
+for(const b of document.querySelectorAll(".lettore [data-s]"))b.onclick=()=>vai(posizione()+ +b.dataset.s,!V.paused&&!!pezzo);
+$("capSegna").onclick=()=>{if(capSel<0)return dice(T("Scegli prima una riga."),true);const x=copia(),i=capSel;x[i].t=posizione();x[i].dubbio=false;cambia(x,x[i+1]&&(x[i+1].t==null||x[i+1].dubbio)?i+1:i);$("capRighe").children[capSel]?.scrollIntoView({block:"nearest"})};
+$("capNuovo").onclick=()=>{const t=posizione(),x=copia();let k=x.findIndex(c=>c.t!=null&&c.t>t);if(k<0)k=x.length;x.splice(k,0,{t,titolo:"",dubbio:false});cambia(x,k);$("capRighe").children[k]?.querySelectorAll("input")[1].focus()};
+/* nella sezione Video gli stessi strumenti si aprono in una finestra */
+if(!SOLOCAP){$("capDC").append($("capEd"));$("capQui").hidden=true}
+$("capApri").onclick=()=>{capPrima=[cap,capSel,capMod,capStoria.slice()];$("capD").showModal()};
+$("capSi").onclick=()=>$("capD").close();$("capNo").onclick=()=>{[cap,capSel,capMod,capStoria]=capPrima;disegna();$("capD").close()};
+$("capD").onclose=()=>{V.pause();pulisci()};
+function vaBeneDubbi(){return new Promise(ok=>{const n=cap.filter(c=>c.dubbio).length;$("dubT").textContent=T("Tempi calcolati e non ancora controllati: {n}. Potrebbero essere sbagliati.",{n});
+  let r=false;$("dubNo").onclick=()=>$("dubD").close();$("dubSi").onclick=()=>{r=true;$("dubD").close()};$("dubD").onclose=()=>ok(r);$("dubD").showModal()})}
+
+const CLASSI={fatto:"ok",controllare:"warn",errore:"err"};
+function testo(l){
+  if(l.stato==="attesa")return T("In attesa");
+  const n=num(l.avanzamento,1),resta=l.resto!=null?{t:tempo(l.resto)}:null;
+  if(l.solo_capitoli&&l.stato==="conversione")return T("Scrivo i capitoli {n}%",{n});
+  if(l.solo_capitoli&&l.stato==="fatto")return T("Capitoli nel nuovo file: {n}.",{n:l.quanti})+" "+dir(l.messaggio);
+  if(l.stato==="conversione")return[T("Conversione {n}%",{n}),nomeMotore(l.motore),l.fps?l.fps+" fps":"",resta?T("mancano {t} più la verifica",resta):""].filter(Boolean).join(", ");
+  if(l.stato==="verifica")return[T("Verifica {n}%",{n}),resta?T("mancano {t}",resta):""].filter(Boolean).join(", ");
+  if(l.stato==="copia")return T("Copia e controllo in {percorso}: {n}%",{percorso:l.dest,n:num(l.avanzamento,0)});
+  if(l.byte_finali){const r=Math.round(100*(1-l.byte_finali/l.byte));
+    return`${gb(l.byte)} → ${gb(l.byte_finali)} (${r>=0?T("{n}% in meno",{n:r}):T("{n}% in più",{n:-r})})${l.finito?", "+T("in {t}",{t:tempo(l.finito-l.iniziato)}):""}. ${dir(l.messaggio)}`}
+  return dir(l.messaggio);
+}
+async function comanda(u,id){try{await api(u,{id});await aggiorna()}catch(e){$("codaErr").textContent=e.message;setTimeout(()=>$("codaErr").textContent="",7000)}}
+let daAnnullare=null;$("dlgNo").onclick=()=>$("dlg").close();$("dlgSi").onclick=()=>{$("dlg").close();comanda("api/annulla",daAnnullare)};
+async function aggiorna(){
+  try{
+    const s=await api("api/stato");
+    mostraHw(s);
+    s.lavori=s.lavori.filter(l=>l.solo_capitoli===SOLOCAP);const nuova=JSON.stringify(s.lavori);if(nuova===codaPrec)return;codaPrec=nuova;
+    const attivo=l=>["attesa","conversione","verifica","copia"].includes(l.stato);
+    const ord=[...s.lavori.filter(attivo),...s.lavori.filter(l=>!attivo(l)).reverse()];
+    const fuoco=document.activeElement?.dataset?.job;
+    $("coda").replaceChildren(...(ord.length?ord.map(l=>{
+      const b=el("button",{className:"btn sm",textContent:attivo(l)?T("Annulla"):T("Togli dall'elenco"),onclick:()=>{
+        if(!attivo(l))return comanda("api/rimuovi",l.id);
+        if(l.stato==="attesa")return comanda("api/annulla",l.id);
+        daAnnullare=l.id;const k=l.stato==="copia";$("dlgT").textContent=k?T("Annullare la copia di «{nome}»? Il file convertito resta nella cartella di lavoro.",{nome:l.nome}):T("Annullare la conversione di «{nome}»? I file temporanei verranno tolti.",{nome:l.nome});$("dlgNo").textContent=k?T("Continua la copia"):T("Continua la conversione");$("dlgSi").textContent=k?T("Annulla la copia"):T("Annulla la conversione");$("dlg").showModal()}});
+      b.dataset.job=l.id;
+      const j=el("div",{className:"job"},el("div",{className:"testa"},el("div",{className:"nm",textContent:conTitolo(l.nome,l.titolo)}),b),
+        el("div",{className:"st "+(CLASSI[l.stato]||""),textContent:testo(l)}));
+      if(l.riprova)j.append(el("button",{className:"btn sm",style:"margin-top:8px",textContent:T("Riprova con il processore"),onclick:()=>comanda("api/riprova",l.id)}));
+      if(l.uscita)j.append(el("div",{className:"st",textContent:l.uscita}));
+      if(["conversione","verifica","copia"].includes(l.stato)){const p=el("progress",{max:100,value:l.avanzamento});p.setAttribute("aria-label",T("Avanzamento"));j.append(p)}
+      return j}):[el("div",{className:"empty",textContent:SOLOCAP?T("Nessun lavoro."):T("Nessuna conversione.")})]));
+    if(fuoco)document.querySelector(`[data-job="${fuoco}"]`)?.focus();
+  }catch(e){$("codaErr").textContent=e.message}
+}
+(async function ciclo(){await aggiorna();setTimeout(ciclo,1500)})();
+</script>
+</body>
+</html>

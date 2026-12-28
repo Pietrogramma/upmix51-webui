@@ -1,0 +1,23 @@
+UPMIX51 PER WINDOWS - LICENZE / LICENCES
+
+Upmix51 e' software libero con licenza MIT (Upmix51_MIT.txt), fornito "cosi' com'e'", senza alcuna garanzia.
+Upmix51 is free software under the MIT licence, provided "as is", without warranty of any kind.
+
+Programmi di altri inclusi / Third-party software included:
+
+- FFmpeg e FFprobe 9.0.2 (full build di www.gyan.dev), programmi separati nella cartella "ffmpeg".
+  Licenza GPL v3 (FFmpeg_GPLv3.txt); versione, componenti e sorgenti in FFmpeg_leggimi.txt.
+  Sorgenti / source code: https://github.com/FFmpeg/FFmpeg/commit/946fcce07b  -  https://www.gyan.dev/ffmpeg/builds/
+- Python 3.14 (Python_PSF.txt).
+- Finestra del programma: pywebview, pythonnet, clr_loader, cffi, pycparser, bottle, proxy_tools, typing_extensions
+  (licenze BSD, MIT e PSF: testi in Componenti_finestra.txt).
+- Microsoft Edge WebView2 SDK (librerie Microsoft.Web.WebView2 e WebView2Loader), (c) Microsoft Corporation:
+  https://www.nuget.org/packages/Microsoft.Web.WebView2
+- Ingrandimento delle foto: modello 4xRealWebPhoto_v4_dat2 di Philip Hofmann, licenza CC BY 4.0, non modificato:
+  https://github.com/Phhofm/models/releases/tag/4xRealWebPhoto_v4_dat2  -  https://creativecommons.org/licenses/by/4.0/
+- ONNX Runtime (MIT, Microsoft), NumPy (BSD), Pillow (MIT-CMU): testi in Componenti_foto.txt.
+- PyInstaller: usato per creare Upmix51.exe (GPL v2 con eccezione che consente qualsiasi licenza al programma creato).
+
+Dolby e Dolby Digital sono marchi di Dolby Laboratories. Questo progetto non e' affiliato a Dolby, NVIDIA, Intel o AMD.
+Usa Upmix51 solo su contenuti che hai il diritto di elaborare. I DVD protetti non sono supportati.
+In alcuni paesi i formati video H.265/HEVC sono coperti da brevetti.

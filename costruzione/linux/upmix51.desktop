@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Upmix51
+Comment=Audio 5.1, H.265 video, chapters and photos
+Comment[it]=Audio 5.1, video H.265, capitoli e foto
+Comment[fr]=Audio 5.1, vidéo H.265, chapitres et photos
+Comment[es]=Audio 5.1, vídeo H.265, capítulos y fotos
+Comment[de]=5.1-Ton, H.265-Video, Kapitel und Fotos
+Exec=/opt/upmix51/Upmix51
+Icon=upmix51
+Terminal=false
+Categories=AudioVideo;Video;Audio;
+StartupWMClass=upmix51

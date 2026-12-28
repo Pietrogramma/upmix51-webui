@@ -1,0 +1,13 @@
+UPMIX51 PORTABLE - LINUX
+
+ITALIANO
+1. Estrai l'archivio: tasto destro, «Estrai qui», oppure: tar -xf Upmix51-Linux-Portable-*.tar.xz
+2. Apri la cartella Upmix51 e avvia «Upmix51» (doppio clic, oppure ./Upmix51 dal terminale). Non si installa nulla.
+Le impostazioni stanno nella cartella «Dati», qui accanto. Per toglierlo basta cancellare la cartella Upmix51.
+Parte usando solo il processore: puoi cambiare questa scelta dalle Impostazioni.
+
+ENGLISH
+1. Extract the archive: right-click, "Extract here", or: tar -xf Upmix51-Linux-Portable-*.tar.xz
+2. Open the Upmix51 folder and start "Upmix51" (double-click, or ./Upmix51 in a terminal). Nothing is installed.
+Settings are kept in the "Dati" folder next to the program. To remove it, delete the Upmix51 folder.
+It starts using the processor only: you can change this in Settings.

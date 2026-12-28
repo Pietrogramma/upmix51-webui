@@ -1,0 +1,1 @@
+Al primo avvio Upmix51 usa solo il processore. Si puo' cambiare dalle Impostazioni.

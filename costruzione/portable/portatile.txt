@@ -1,0 +1,1 @@
+Questo file indica a Upmix51 che e' la versione portable. Non cancellarlo.
