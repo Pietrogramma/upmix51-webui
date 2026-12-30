@@ -328,6 +328,9 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["--foto"]:  # il motore delle foto è questo stesso programma, avviato senza finestra: vedi foto.py
         import foto_motore
         sys.exit(foto_motore.main(sys.argv[2]))
+    if sys.argv[1:2] == ["--voci"]:  # lo stesso per le voci: vedi voci.py
+        import voci_motore
+        sys.exit(voci_motore.main(sys.argv[2]))
     try:
         main()
     except Exception as e:  # senza finestra nera l'errore non si vedrebbe

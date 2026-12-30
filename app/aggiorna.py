@@ -24,13 +24,14 @@ OGNI = 24 * 3600
 A_MANO = comune.PORTATILE or not comune.WINDOWS  # si aggiorna scaricando il nuovo pacchetto
 
 VERSIONE = tuple(int(x) for x in comune.VERSIONE.split("-")[0].split("."))
+BETA = "-" in comune.VERSIONE  # a una beta si propone anche la definitiva con lo stesso numero
 stato = {"fase": "fermo", "nuova": None, "avanzamento": 0, "messaggio": []}
 _trovata, _blocco = {}, threading.Lock()
 da_installare = None  # impostato dalla finestra: si avvia quando il programma si chiude
 
 
 def leggi():
-    return {**stato, "modo": comune.CFG["aggiornamenti"], "versione": ".".join(map(str, VERSIONE)), "progetto": PROGETTO, "portatile": comune.PORTATILE, "a_mano": A_MANO, "docker": comune.DOCKER}
+    return {**stato, "modo": comune.CFG["aggiornamenti"], "versione": comune.VERSIONE, "progetto": PROGETTO, "portatile": comune.PORTATILE, "a_mano": A_MANO, "docker": comune.DOCKER}
 
 
 def modo(valore):
@@ -60,7 +61,7 @@ def cerca():
                 if not m or not impronta or not str(a.get("browser_download_url")).startswith(SCARICO) or not 0 < (a.get("size") or 0) < MASSIMO:
                     continue  # senza impronta non si potrebbe verificare: non si propone
                 v = tuple(map(int, m.groups()))
-                if v > VERSIONE and (not migliore or v > migliore["v"]):
+                if (v > VERSIONE or BETA and v == VERSIONE) and (not migliore or v > migliore["v"]):
                     migliore = {"v": v, "nome": a["name"], "url": a["browser_download_url"], "byte": a["size"], "sha": impronta[1]}
         _trovata.clear()
         if migliore:

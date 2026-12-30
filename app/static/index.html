@@ -36,8 +36,7 @@ header .sp{flex:1}
 .icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
 .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
 .icon-btn svg{width:20px;height:20px}
-main{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:16px;padding:16px 20px;max-width:1400px;margin:0 auto}
-@media (max-width:900px){main{grid-template-columns:1fr;padding:12px 16px}}
+main{padding:16px 20px;max-width:1040px;margin:0 auto}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-bottom:16px}
 .card>h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;min-height:47px}
 .card>h2 .sp{flex:1}
@@ -200,8 +199,8 @@ dialog footer{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;bo
 .app .schede button:hover{background:var(--panel2)}
 .app .schede button[aria-selected=true]{background:var(--accent-soft);font-weight:600}
 .app .schede button::before{font-size:17px;width:20px;text-align:center;color:var(--accent);font-family:"Segoe Fluent Icons","Segoe MDL2 Assets"}
-.app #tabAudio::before{content:"\E8D6"}.app #tabVideo::before{content:"\E714"}.app #tabCap::before{content:"\E8FD"}.app #tabFoto::before{content:"\EB9F"}
-.foto{flex:1;min-height:0;overflow:auto}.foto>div{max-width:1040px;margin:0 auto;padding:20px}
+.app #tabInizio::before{content:"\E80F"}.app #tabLav::before{content:"\E8FD"}
+.foto{flex:1;width:100%;min-height:0;overflow:auto}.foto>div{max-width:1040px;margin:0 auto;padding:20px}
 .quadro{position:relative;display:inline-block;max-width:100%;line-height:0}.quadro img{max-width:100%;max-height:420px;border-radius:8px;display:block}
 .quadro i{position:absolute;border:2px solid #fff;outline:2px solid #000;box-shadow:0 0 0 1px #000 inset;pointer-events:none}
 .duefoto[hidden]{display:none}.duefoto{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.duefoto figure{margin:0;min-width:0}.duefoto figcaption{font-size:13px;color:var(--muted);margin-bottom:4px}
@@ -211,10 +210,8 @@ dialog footer{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;bo
 .app #gearBtn{margin-top:auto}.app #gearBtn::before{content:"\E713"}.app #gearBtn svg{display:none}.app #infoB::before{content:"\E946"}.app #infoB.novita::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:auto}
 /* fuori da Windows non ci sono i caratteri con le icone di Windows */
 .altrove.app .schede button::before{content:"";height:20px;flex:none;background:var(--accent);-webkit-mask:var(--ic) center/20px no-repeat;mask:var(--ic) center/20px no-repeat}
-.altrove.app #tabAudio{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='18' r='2.6'/%3E%3Ccircle cx='17' cy='16' r='2.6'/%3E%3Cpath d='M8.6 18V6l11-2v12'/%3E%3C/svg%3E")}
-.altrove.app #tabVideo{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='6' width='13' height='12' rx='2'/%3E%3Cpath d='M15.5 10.5l6-3v9l-6-3z'/%3E%3C/svg%3E")}
-.altrove.app #tabCap{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 6h12M8.5 12h12M8.5 18h12M3.8 6h.1M3.8 12h.1M3.8 18h.1'/%3E%3C/svg%3E")}
-.altrove.app #tabFoto{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2.5'/%3E%3Ccircle cx='15.5' cy='9' r='1.6'/%3E%3Cpath d='M4 18l6-6.5 7 8'/%3E%3C/svg%3E")}
+.altrove.app #tabInizio{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 11.5L12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20'/%3E%3C/svg%3E")}
+.altrove.app #tabLav{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 6h12M8.5 12h12M8.5 18h12M3.8 6h.1M3.8 12h.1M3.8 18h.1'/%3E%3C/svg%3E")}
 .altrove.app #gearBtn{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Cpath d='M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1'/%3E%3C/svg%3E")}
 .altrove.app #infoB{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5.5M12 7.6h.1'/%3E%3C/svg%3E")}
 .app main,.app .altra{grid-area:1/2/3/3;min-height:0;min-width:0}
@@ -222,7 +219,18 @@ dialog footer{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;bo
 .app main>section{max-width:1040px;margin:0 auto;padding:20px}
 .scegli{padding:44px 20px;text-align:center}.scegli .note{max-width:460px;margin:14px auto 0}
 .due{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.btn.grande{font-size:16px;padding:13px 28px}
-.mode-rec .custom{display:none}.mode-rec #duo{display:block}
+.solo-voci,#panel.voci .solo-stereo{display:none}#panel.voci .solo-voci{display:block}#panel .solo-voci[hidden],#panel .solo-stereo[hidden]{display:none}#vNuova,#vPrima{width:100%}#vCinema{margin-top:14px}#vCinema video{display:block;width:100%;max-height:62vh;background:#000;border-radius:10px;margin-top:10px}#vCinema video[hidden]{display:none}#vCinema .seg{max-width:460px}.mode-rec .custom{display:none}
+/* inizio, tre passi, altre opzioni */
+.testaP{margin:0 0 16px}.testaP h2{font-size:21px;margin:2px 0 0;font-weight:700}.casa{border:0;background:none;color:var(--accent);padding:4px 0;font-size:14px;font-weight:600;cursor:pointer}.casa:hover{text-decoration:underline}
+.altra>.testaP{width:100%;max-width:1040px;margin:0 auto;padding:20px 20px 0}
+.compiti{display:grid;gap:12px;margin-top:18px}
+.compito{display:flex;gap:16px;align-items:center;text-align:left;width:100%;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--ink)}
+.compito:hover,.compito:focus-visible{border-color:var(--accent);background:var(--panel2)}.compito svg{flex:none;color:var(--accent)}
+.compito b{display:block;font-size:16px}.compito span span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.compito em,#audioH em{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;line-height:1.5;border-radius:99px;padding:1px 10px;margin-left:10px;background:var(--err);color:var(--accent-ink);white-space:nowrap;vertical-align:middle}
+.card.passo>h2{font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink)}.passo>h2 i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--ink);display:grid;place-items:center;font-size:14px}
+.altre>summary{padding:14px 16px;cursor:pointer;font-weight:600}.altre>summary small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}.altre h3{font-size:14px;margin:22px 0 8px}.altre>.body>:first-child,.altre>.body>:first-child>h3:first-child{margin-top:0}
+#numLav{margin-left:auto;font-size:12px;background:var(--accent);color:var(--accent-ink);border-radius:99px;padding:1px 8px}#lavFrame{width:100%;border:0;display:block}#lavFrame[hidden]{display:none}#lavTab .card{display:flex;flex-direction:column}#lavTab .card>*{flex:none;margin-top:-1px;border-top:1px solid var(--line)}#lavTab .card>:empty:not(iframe),#lavVuoto[hidden]{display:none}
 .app dialog .body:focus{outline:none}
 .app .card{box-shadow:none;border-radius:8px}
 .app .btn,.app input,.app select{border-radius:6px}
@@ -233,7 +241,7 @@ dialog footer{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;bo
 .web.app body,.web.app body.su-video{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);height:100dvh}
 .web.app header{border-right:0;padding:10px 14px 6px}.web.app header .sub{display:none}.web.app header img,.web.app header svg{width:30px;height:30px}
 .web.app .schede{flex-direction:row;overflow-x:auto;gap:2px;padding:4px 8px 8px;border-right:0;border-bottom:1px solid var(--line)}
-.web.app .schede button{width:auto;flex:none;padding:8px 10px;gap:7px;white-space:nowrap}.web.app #gearBtn{margin-top:0}
+.web.app .schede button{width:auto;flex:none;padding:8px 6px;gap:4px;font-size:13px;white-space:nowrap}.web.app #gearBtn{margin-top:0}
 .web.app main,.web.app .altra{grid-area:3/1}
 .web.app main>section,.web .foto>div{padding:12px}
 .web.app .card h2{flex-wrap:wrap}.duefoto{grid-template-columns:1fr}
@@ -262,27 +270,34 @@ body.su-video .altra.qui{display:flex;flex-direction:column;flex:1;min-height:0}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
   </button>
 </header>
-<nav class="schede" role="tablist">
-  <button role="tab" id="tabAudio" aria-selected="true" data-i18n="tab.audio"></button>
-  <button role="tab" id="tabVideo" aria-selected="false" aria-controls="videoTab" data-i18n="tab.video"></button>
-  <button role="tab" id="tabCap" aria-selected="false" aria-controls="capTab" data-i18n="tab.cap"></button>
-  <button role="tab" id="tabFoto" aria-selected="false" aria-controls="fotoTab" data-tv="Foto"></button>
+<nav class="schede">
+  <button id="tabInizio" data-tv="Inizio"></button>
+  <button id="tabLav"><span data-i18n="sec.jobs"></span><span id="numLav" hidden></span></button>
   <button id="infoB"></button>
 </nav>
-<section id="videoTab" class="altra" role="tabpanel" aria-labelledby="tabVideo"><iframe id="videoFrame" title="Video"></iframe></section>
-<section id="capTab" class="altra" role="tabpanel" aria-labelledby="tabCap"><iframe id="capFrame" title="Capitoli"></iframe></section>
-<section id="fotoTab" class="altra" role="tabpanel" aria-labelledby="tabFoto"><div class="foto"><div>
-  <div class="card" id="fVuoto"><div class="scegli"><div class="due"><button class="btn pri grande" id="fFile" data-tv="Scegli il file…"></button><button class="btn grande" id="fCart" data-tv="Scegli una cartella…"></button></div>
+<section id="inizioTab" class="altra"><div class="foto"><div>
+  <h2 style="font-size:24px;margin:6px 0 4px" data-tv="Cosa vuoi fare?"></h2>
+  <div class="compiti" id="compiti"></div>
+</div></div></section>
+<section id="videoTab" class="altra"><div class="testaP"><button class="casa" data-casa></button><h2 data-tv="Ridurre un video pesante"></h2></div><iframe id="videoFrame" title="Video"></iframe></section>
+<section id="capTab" class="altra"><div class="testaP"><button class="casa" data-casa></button><h2 data-tv="Aggiungere i capitoli"></h2></div><iframe id="capFrame" title="Capitoli"></iframe></section>
+<section id="lavTab" class="altra"><div class="foto"><div>
+  <div class="testaP"><button class="casa" data-casa></button><h2 data-i18n="sec.jobs"></h2></div>
+  <div class="row" style="justify-content:space-between;margin-bottom:12px"><p class="note" style="margin:0;flex:1" data-tv="Tutto quello che il programma sta facendo o ha finito."></p><button class="btn sm" id="clearJobs" data-i18n="jobs.clear"></button></div>
+  <div class="card" style="overflow:hidden"><div class="empty" id="lavVuoto" data-i18n="jobs.empty"></div><div id="vLavori"></div><div id="jobs"></div><div id="fLavori"></div><iframe id="lavFrame" title="Video" hidden></iframe></div>
+</div></div></section>
+<section id="fotoTab" class="altra"><div class="foto"><div>
+  <div class="testaP"><button class="casa" data-casa></button><h2 data-tv="Ingrandire o ridurre una foto"></h2></div>
+  <div class="card passo" id="fVuoto"><h2><i>1</i><span data-tv="Scegli il file"></span></h2><div class="scegli"><div class="due"><button class="btn pri grande" id="fFile" data-tv="Scegli il file…"></button><button class="btn grande" id="fCart" data-tv="Scegli una cartella…"></button></div>
     <p class="note" data-tv="Una foto da ingrandire o ridurre, oppure una cartella che ne contiene. L'originale resta com'è."></p><p class="note err" id="fVuotoE" role="alert"></p></div></div>
   <div id="fPanel" hidden>
-    <div class="card"><h2><span data-tv="Foto"></span><span class="sp"></span><button class="btn sm" id="fFile2" data-tv="Cambia file…"></button><button class="btn sm" id="fCart2" data-tv="Cambia cartella…"></button></h2>
+    <div class="card passo"><h2><i>1</i><span data-tv="Scegli il file"></span><span class="sp"></span><button class="btn sm" id="fFile2" data-tv="Cambia file…"></button><button class="btn sm" id="fCart2" data-tv="Cambia cartella…"></button></h2>
       <div class="body"><div id="fDir" hidden><label class="f" for="fSel" style="margin-top:0" data-i18n="pick.inDir"></label><select id="fSel" style="margin-bottom:14px"></select></div><dl class="kv" id="fInfo" style="margin:0"></dl></div></div>
-    <div class="card"><h2 data-tv="Cosa vuoi fare"></h2><div class="body">
-      <div class="seg" id="fOp"><button data-v="ingrandisci" data-tv="Ingrandire"></button><button data-v="riduci" data-tv="Ridurre"></button></div>
+    <div class="card passo"><h2><i>2</i><span data-tv="Quanto?"></span></h2><div class="body">
+      <div class="seg" id="fOp"><button data-v="2" data-tv="2 volte (consigliato)"></button><button data-v="4" data-tv="4 volte"></button><button data-v="riduci" data-tv="Più piccola"></button></div>
       <div id="fIng">
-        <label class="f" for="fScala" data-tv="Quanto ingrandire"></label><select id="fScala"></select>
-        <label class="f" for="fEff" data-tv="Effetto"></label><select id="fEff"></select>
-        <p class="note" data-tv="I dettagli mancanti vengono ricostruiti, non recuperati: volti piccoli e scritte possono cambiare un po'. Fai prima una prova."></p>
+        <select id="fScala" hidden></select><p id="fNuova" style="margin:12px 0 0"></p>
+                <p class="note" data-tv="I dettagli mancanti vengono ricostruiti, non recuperati: volti piccoli e scritte possono cambiare un po'. Fai prima una prova."></p>
         <p class="f" style="margin:14px 0 6px" data-tv="Fai clic sul punto della foto da provare, meglio un volto."></p>
         <div class="quadro" id="fQuadro"><img id="fImg" alt=""><i id="fPunto"></i></div>
         <div class="row" style="margin-top:10px"><button class="btn" id="fProva" data-tv="Prova questo punto"></button><span class="note" id="fProvaN" role="status" style="margin:0"></span></div>
@@ -295,47 +310,49 @@ body.su-video .altra.qui{display:flex;flex-direction:column;flex:1;min-height:0}
         <p class="note" data-tv="Cambi una misura e l'altra si adatta: le proporzioni restano quelle della foto."></p>
       </div>
     </div></div>
-    <div class="card"><h2 data-i18n="sec.result"></h2><div class="body"><p id="fDest" style="overflow-wrap:anywhere;margin:0"></p>
-      <div class="row" style="margin-top:14px"><button class="btn" id="fSalva" data-tv="Salva con nome…"></button><button class="btn pri" id="fVai"></button><span class="note err" id="fErr" role="alert" style="margin:0"></span></div></div></div>
+    <div class="card passo"><h2><i>3</i><span data-tv="Salva"></span></h2><div class="body"><p id="fDest" style="overflow-wrap:anywhere;margin:0"></p>
+      <div class="row" style="margin-top:14px"><button class="btn" id="fSalva" data-tv="Salva con nome…"></button><button class="btn pri" id="fVai" data-tv="Crea la foto"></button><span class="note err" id="fErr" role="alert" style="margin:0"></span></div></div></div>
+    <details class="card altre" id="fAltre"><summary><span data-tv="Altre opzioni"></span><small data-tv="(effetto)"></small></summary><div class="body"><label class="f" for="fEff" data-tv="Effetto"></label><select id="fEff"></select></div></details>
   </div>
-  <div class="card"><h2><span data-i18n="sec.jobs"></span><span class="sp"></span><button class="btn sm" id="fPulisci" data-i18n="jobs.clear"></button></h2><div class="body" id="fLavori"></div></div>
 </div></div></section>
 
 <main>
   <section id="work">
-    <div class="card" id="noFile"><div class="scegli"><div class="due"><button class="btn pri grande" id="pickBtn" data-i18n="pick.btn"></button><button class="btn grande" id="pickDirBtn" data-i18n="pick.dir"></button></div><p class="note" data-i18n="pick.hint"></p></div></div>
+    <div class="testaP"><button class="casa" data-casa></button><h2 id="audioH"></h2></div>
+    <div class="card passo" id="noFile"><h2><i>1</i><span data-tv="Scegli il file"></span></h2><div class="scegli"><div class="due"><button class="btn pri grande" id="pickBtn" data-i18n="pick.btn"></button><button class="btn grande" id="pickDirBtn" data-i18n="pick.dir"></button></div><p class="note" id="hintS" data-i18n="pick.hint"></p><p class="note" id="hintV" data-tv="Un film con due tracce audio 5.1, per esempio italiano e inglese, oppure una cartella che ne contiene. L'originale resta com'è."></p></div></div>
 
     <div id="panel" hidden>
-      <div class="card">
-        <h2><span data-i18n="sec.file"></span><span class="sp"></span><button class="btn sm" id="changeBtn" data-i18n="pick.change"></button><button class="btn sm" id="changeDirBtn" data-i18n="pick.changeDir"></button></h2>
+      <div class="card passo">
+        <h2><i>1</i><span data-tv="Scegli il file"></span><span class="sp"></span><button class="btn sm" id="changeBtn" data-i18n="pick.change"></button><button class="btn sm" id="changeDirBtn" data-i18n="pick.changeDir"></button></h2>
         <div class="body">
           <div id="inDir" hidden><label class="f" for="inDirSel" style="margin-top:0" data-i18n="pick.inDir"></label><select id="inDirSel" style="margin-bottom:14px"></select></div>
-          <dl class="kv" id="info"></dl>
-          <label class="f" for="track" data-i18n="track.label"></label>
-          <select id="track"></select>
-          <p class="note" id="trackNote"></p>
+          <dl class="kv" id="info" style="margin:0"></dl>
+          <div class="solo-stereo"><div id="trackBox"><label class="f" for="track" data-i18n="track.label"></label><select id="track"></select></div><p class="note" id="trackNote"></p></div>
+          <p class="warn solo-voci" id="vNo" role="status" hidden></p>
         </div>
       </div>
 
-      <div class="card">
-        <h2 data-i18n="sec.settings"></h2>
-        <div class="body">
+      <div class="solo-stereo">
+        <div class="card passo"><h2><i>2</i><span data-i18n="rec.type"></span></h2><div class="body">
+          <div id="recBox"><div class="seg" id="recSeg"><button data-v="stalls" data-i18n="rec.stalls"></button><button data-v="film" data-i18n="rec.film"></button></div><select id="recType" hidden><option value="stalls"></option><option value="film"></option></select><p class="note" id="recNote"></p></div>
+          <p id="cusNote" style="margin:0" data-tv="Stai usando i volumi scelti da te, in «Altre opzioni»."></p>
+          <div class="hs" style="margin-top:16px"><label for="start"><span data-tv="Ascolta 30 secondi a partire da"></span> <b id="startV">0:00</b></label><input type="range" id="start" min="0" max="0" step="1" value="0"></div>
+          <div class="row" style="margin-top:10px"><button class="btn" id="prevBtn" data-tv="Ascolta l'anteprima"></button><span class="note" id="prevNote" style="margin:0"></span></div>
+          <audio id="player" controls preload="none" hidden></audio>
+        </div></div>
+        <div class="card passo"><h2><i>3</i><span data-tv="Salva"></span></h2><div class="body">
+          <input type="hidden" id="outname"><p id="destP" style="overflow-wrap:anywhere;margin:0"></p>
+          <div class="row" style="margin-top:14px"><button class="btn" id="destB"></button><button class="btn pri" id="goBtn" data-tv="Crea il file 5.1"></button><span class="note" id="goNote" style="margin:0"></span></div>
+        </div></div>
+        <details class="card altre" id="sAltre"><summary><span data-tv="Altre opzioni"></span><small data-tv="(traccia originale, volume dei canali, copertina)"></small></summary><div class="body">
+          <label class="chk"><input type="checkbox" id="keepOrig" checked><span data-i18n="dest.keepOrig"></span></label>
+          <h3 data-tv="Volume dei canali"></h3>
           <div class="seg" id="modeSeg"><button data-v="rec" data-i18n="mode.rec"></button><button data-v="custom" data-i18n="mode.custom"></button></div>
-          <div id="recBox">
-            <label class="f" for="recType" data-i18n="rec.type"></label>
-            <select id="recType"><option value="stalls" data-i18n="rec.stalls"></option><option value="film" data-i18n="rec.film"></option></select>
-            <p class="note" id="recNote"></p>
-            <p class="note" data-i18n="rec.more"></p>
+          <div class="grid2" id="duo">
+        <div class="custom"><div class="row" style="margin:14px 0"><span data-i18n="sec.channels"></span><span class="sp"></span>
+            <select id="preset" style="width:auto" aria-label="Preset"></select>
           </div>
-        </div>
-      </div>
-
-      <div class="grid2" id="duo">
-        <div class="card custom">
-          <h2><span data-i18n="sec.channels"></span><span class="sp"></span>
-            <select id="preset" style="width:auto;font-size:13px;padding:4px 8px"></select>
-          </h2>
-          <div class="body">
+          <div>
             <div class="room">
               <div class="stage">▲ <span data-i18n="stage"></span></div>
               <div class="spk-grid" id="spk"></div>
@@ -352,31 +369,10 @@ body.su-video .altra.qui{display:flex;flex-direction:column;flex:1;min-height:0}
           </div>
         </div>
 
-        <div class="card" id="prevCard">
-          <h2 data-i18n="sec.preview"></h2>
-          <div class="body">
-            <div class="hs"><label><span data-i18n="prev.start"></span> <b id="startV">0:00</b></label>
-              <input type="range" id="start" min="0" max="0" step="1" value="0"></div>
-            <div class="row" style="margin-top:10px">
-              <button class="btn" id="prevBtn" data-i18n="prev.btn"></button>
-              <span class="note" id="prevNote"></span>
-            </div>
-            <audio id="player" controls preload="none" hidden></audio>
-            <p class="note" id="prevHint" hidden data-i18n="prev.hint"></p>
-            <div class="meters" id="meters"></div>
-            <div class="room-viz" id="roomViz"></div>
+        <div id="prevCard"><p class="note" id="prevHint" hidden data-i18n="prev.hint"></p><div class="meters" id="meters"></div><div class="room-viz" id="roomViz"></div></div>
           </div>
-        </div>
-      </div>
-
-      <div class="card custom">
-        <h2 data-i18n="sec.advanced"></h2>
-        <div class="body adv" id="adv"></div>
-      </div>
-
-      <div class="card">
-        <h2 data-i18n="sec.cover"></h2>
-        <div class="body">
+          <div class="custom"><h3 data-i18n="sec.advanced"></h3><div class="adv" id="adv"></div></div>
+          <h3 data-i18n="sec.cover"></h3>
           <div class="row">
             <input type="search" id="coverQ" data-i18n-ph="cover.ph">
             <button class="btn" id="coverSearch" data-i18n="cover.search"></button>
@@ -396,27 +392,41 @@ body.su-video .altra.qui{display:flex;flex-direction:column;flex:1;min-height:0}
           </div>
           <div class="note" id="coverStatus"></div>
           <div class="covers" id="covers"></div>
-        </div>
+          <h3 data-tv="Informazioni sul file"></h3><dl class="kv" id="info2" style="margin:0"></dl>
+        </div></details>
       </div>
 
-      <div class="card">
-        <h2 data-i18n="sec.result"></h2>
-        <div class="body">
-          <input type="hidden" id="outname">
-          <label class="chk"><input type="checkbox" id="keepOrig" checked><span data-i18n="dest.keepOrig"></span></label>
-          <p id="destP" style="overflow-wrap:anywhere;margin:14px 0 0"></p>
-          <div class="row" style="margin-top:14px">
-            <button class="btn" id="destB"></button>
-            <button class="btn pri" id="goBtn" data-i18n="dest.go"></button>
-            <span class="note" id="goNote"></span>
+      <div class="solo-voci" id="vPassi">
+        <div class="card passo"><h2><i>2</i><span data-tv="Controlla e ascolta"></span></h2><div class="body">
+          <p id="vFrase" style="margin-top:0"></p><div id="vQui"></div>
+          <p class="note" id="vNota"></p>
+          <div class="row" style="margin-top:14px"><button class="btn pri" id="vConf" data-tv="Allinea le tracce"></button><button class="btn" id="vStop" data-i18n="btn.cancel" hidden></button><span class="note" id="vConfN" role="status" style="margin:0"></span></div>
+          <div class="pb" id="vBarra" style="margin-top:12px" hidden><div></div></div>
+          <div id="vDopo" hidden>
+            <div id="vEsito"></div>
+            <p id="vConsiglio" style="font-weight:600"></p>
+            <div class="hs"><label for="vDa"><span data-tv="Guarda e ascolta 30 secondi a partire da"></span> <b id="vDaV"></b></label><input type="range" id="vDa" min="0" step="1"></div>
+            <div class="row" style="margin-top:12px"><button class="btn" id="vProva" data-tv="Guarda e ascolta l’anteprima"></button><span class="note" id="vProvaN" role="status" style="margin:0"></span></div>
+            <div id="vCinema" hidden><div class="seg" role="group"><button type="button" id="vSeN" data-tv="Traccia nuova"></button><button type="button" id="vSeP" data-tv="Traccia di partenza"></button></div>
+              <video id="vvN" controls playsinline preload="auto"></video><video id="vvP" controls playsinline preload="auto" hidden></video>
+              <p class="note" data-tv="Controlla che le voci vadano a tempo con le labbra. Con i due pulsanti cambi l’audio restando nella stessa scena."></p><p class="note" data-tv="Se una scena è parlata nell’altra lingua, premi «Traccia di partenza»: se lo è anche lì, quella scena non è mai stata doppiata."></p></div>
+            <div id="vSuona" hidden><label class="f" data-tv="Traccia nuova"></label><audio id="vNuova" controls preload="none"></audio><label class="f" data-tv="Traccia di partenza, per confronto"></label><audio id="vPrima" controls preload="none"></audio></div>
+            <div id="vMano" hidden><div class="row" style="margin-top:12px"><button class="btn" id="vCorr"></button><span class="note" id="vCorrN" role="status" style="margin:0"></span></div></div>
+            <div id="vCrit" hidden><p class="note" style="margin:16px 0 8px" data-tv="Punti da controllare: premi un pulsante per vederlo."></p><div class="row" id="vMin" style="gap:6px"></div></div>
+            <details id="vRis" hidden style="margin-top:14px"><summary></summary><div class="row" id="vMinR" style="gap:6px;margin-top:10px"></div></details>
           </div>
-        </div>
+        </div></div>
+        <div class="card passo"><h2><i>3</i><span data-tv="Salva"></span></h2><div class="body">
+          <div id="vTieni" role="group" aria-labelledby="vTieniT" style="margin-bottom:16px"><p id="vTieniT" style="margin:0" data-tv="Tracce audio da mettere nel film nuovo:"></p><div id="vTieniL"></div><p class="note warn" id="vTieniN" hidden data-tv="Le tracce senza spunta non ci saranno nel film nuovo. Conserva il film di partenza finché non hai controllato quello nuovo."></p></div>
+          <p id="vDest" style="overflow-wrap:anywhere;margin:0"></p><p class="note" id="vFormN"></p>
+          <div class="row" style="margin-top:14px"><button class="btn" id="vSalva" data-tv="Salva con nome…"></button><button class="btn pri" id="vVai" data-tv="Crea il film"></button><span class="note err" id="vErr" role="alert" style="margin:0"></span></div>
+        </div></div>
+        <details class="card altre" id="vAltre"><summary><span data-tv="Altre opzioni"></span><small data-tv="(tracce, volume delle voci, formato)"></small></summary><div class="body">
+          <div id="vTracce"><label class="f" for="vVoce" data-tv="Le voci da questa traccia"></label><select id="vVoce"></select><label class="f" for="vBase" data-tv="Musica ed effetti da questa traccia"></label><select id="vBase"></select></div>
+          <label class="f" for="vVol" data-tv="Volume delle voci"></label><select id="vVol"></select>
+          <label class="f" for="vForm" data-tv="Formato della traccia nuova"></label><select id="vForm"></select><p class="note warn" id="vFlac" hidden data-tv="Su molti impianti il FLAC arriva solo in stereo, con le casse posteriori mute: prima provalo sul tuo."></p>
+        </div></details>
       </div>
-    </div>
-
-    <div class="card">
-      <h2><span data-i18n="sec.jobs"></span><span class="sp"></span><button class="btn sm" id="clearJobs" data-i18n="jobs.clear"></button></h2>
-      <div id="jobs"></div>
     </div>
   </section>
 </main>
@@ -512,7 +522,7 @@ body.su-video .altra.qui{display:flex;flex-direction:column;flex:1;min-height:0}
 /* ===================================================== traduzioni */
 const I18N = {
 it: {
- 'set.engine':'Processore o scheda video (sezione Video)',
+ 'set.engine':'Processore o scheda video (per ridurre i video)',
  'err.not_file':'Scegli un file audio o video.',
  'err.cartella_vuota':'In questa cartella non ci sono file da convertire.',
  'pick.hint':'Un file audio o video con una traccia stereo, oppure una cartella che ne contiene: da questo PC, da un disco esterno o dalla rete, per esempio un NAS.',
@@ -684,7 +694,7 @@ it: {
  'err.delivery':'Il file è pronto ma non è stato possibile salvarlo nella destinazione ({motivo}). Lo trovi qui: {path}'
 },
 en: {
- 'set.engine':'Processor or graphics card (Video section)',
+ 'set.engine':'Processor or graphics card (for shrinking videos)',
  'err.not_file':'Choose an audio or video file.',
  'err.cartella_vuota':'There are no files to convert in this folder.',
  'pick.hint':'An audio or video file with a stereo track, or a folder containing some: from this PC, an external drive or the network, such as a NAS.',
@@ -856,7 +866,7 @@ en: {
  'err.delivery':'The file is ready but could not be saved to the destination ({motivo}). You can find it here: {path}'
 },
 fr: {
- 'set.engine':'Processeur ou carte graphique (section Vidéo)',
+ 'set.engine':'Processeur ou carte graphique (pour réduire les vidéos)',
  'err.not_file':'Choisissez un fichier audio ou vidéo.',
  'err.cartella_vuota':'Ce dossier ne contient aucun fichier à convertir.',
  'pick.hint':'Un fichier audio ou vidéo avec une piste stéréo, ou un dossier qui en contient : depuis ce PC, un disque externe ou le réseau, par exemple un NAS.',
@@ -1028,7 +1038,7 @@ fr: {
  'err.delivery':'Le fichier est prêt mais n’a pas pu être enregistré dans la destination ({motivo}). Il se trouve ici : {path}'
 },
 es: {
- 'set.engine':'Procesador o tarjeta gráfica (sección Vídeo)',
+ 'set.engine':'Procesador o tarjeta gráfica (para reducir vídeos)',
  'err.not_file':'Elige un archivo de audio o vídeo.',
  'err.cartella_vuota':'En esta carpeta no hay archivos para convertir.',
  'pick.hint':'Un archivo de audio o vídeo con una pista estéreo, o una carpeta que los contenga: de este PC, de un disco externo o de la red, por ejemplo un NAS.',
@@ -1200,7 +1210,7 @@ es: {
  'err.delivery':'El archivo está listo pero no se ha podido guardar en el destino ({motivo}). Está aquí: {path}'
 },
 de: {
- 'set.engine':'Prozessor oder Grafikkarte (Bereich Video)',
+ 'set.engine':'Prozessor oder Grafikkarte (zum Verkleinern von Videos)',
  'err.not_file':'Wähle eine Audio- oder Videodatei.',
  'err.cartella_vuota':'In diesem Ordner gibt es keine Dateien zum Konvertieren.',
  'pick.hint':'Eine Audio- oder Videodatei mit einer Stereospur oder ein Ordner mit solchen Dateien: von diesem PC, einem externen Laufwerk oder dem Netzwerk, zum Beispiel einem NAS.',
@@ -1394,7 +1404,7 @@ function applyI18n(){
   document.querySelectorAll('[data-i18n-title]').forEach(el => el.title = t(el.dataset.i18nTitle));
   document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
   document.querySelectorAll('[data-tv]').forEach(el => el.textContent = TV(el.dataset.tv));
-  mostraDest(); fotoTesti(); fotoLavori();
+  paginaTesti(); mostraDest(); fotoTesti(); fotoLavori(); vTesti(); vSegui();
 }
 
 /* ===================================================== utilità */
@@ -1562,7 +1572,7 @@ window.chiediEsiste = r => new Promise(fatto => {
   const d = $('#esisteD');
   $('#esisteH').textContent = TV('Questo file c’è già');
   $('#esisteT').textContent = TV('Nella cartella scelta c’è già «{nome}». Vuoi sovrascriverlo o creare un file nuovo, con un numero aggiunto al nome?', {nome: r.esiste});
-  $('#esisteO').textContent = r.originale ? TV('Attenzione: è il file originale da cui parti.') : ''; $('#esisteO').hidden = !r.originale;
+  $('#esisteO').textContent = r.originale ? TV('Attenzione: è il file originale da cui parti.') + (r.perse ? ' ' + TV('Le tracce audio che hai tolto andranno perse per sempre.') : '') : ''; $('#esisteO').hidden = !r.originale;
   $('#esisteN').textContent = TV('Se lo sovrascrivi, il vecchio file viene sostituito solo quando quello nuovo è finito e verificato. Dopo non si può più recuperare.');
   $('#esisteSi').textContent = TV('Sovrascrivi'); $('#esisteNuovo').textContent = TV('Crea un file nuovo');
   $('#esisteNo').onclick = () => d.close(''); $('#esisteSi').onclick = () => d.close('sovrascrivi'); $('#esisteNuovo').onclick = () => d.close('nuovo');
@@ -1634,20 +1644,49 @@ aggiorna(); setTimeout(aggiorna, 20000); setInterval(aggiorna, 3600e3);
 
 /* ===================================================== schede */
 const temaAttuale = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-const FRAME = {video: '#videoFrame', capitoli: '#capFrame'};
+const FRAME = {video: '#videoFrame', capitoli: '#capFrame', lavori: '#lavFrame'};
 function temaVideo(){ if (window.pywebview?.api?.tema) window.pywebview.api.tema(temaAttuale() === 'dark'); for (const f of Object.values(FRAME)) try { $(f).contentDocument.documentElement.dataset.tema = temaAttuale(); } catch(e){} }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', temaVideo);
-const indirizzo = n => '/video/?dentro=1' + (n === 'capitoli' ? '&sezione=capitoli' : '') + (APP ? '&app=1' : '') + '&tema=' + temaAttuale();
+const indirizzo = n => '/video/?dentro=1' + (n === 'video' ? '' : '&sezione=' + n) + (APP ? '&app=1' : '') + '&tema=' + temaAttuale();
 function ricaricaVideo(){ for (const [n, f] of Object.entries(FRAME)) if ($(f).src) $(f).src = indirizzo(n); }
-function scheda(nome){
-  document.body.classList.toggle('su-video', nome in FRAME || nome === 'foto'); $('#fotoTab').classList.toggle('qui', nome === 'foto');
-  $('#videoTab').classList.toggle('qui', nome === 'video'); $('#capTab').classList.toggle('qui', nome === 'capitoli');
-  for (const [n, b] of [['audio', '#tabAudio'], ['video', '#tabVideo'], ['capitoli', '#tabCap'], ['foto', '#tabFoto']]) $(b).setAttribute('aria-selected', n === nome);
-  store.set('scheda', nome);
-  if (FRAME[nome] && !$(FRAME[nome]).src) $(FRAME[nome]).src = indirizzo(nome);
+const COMPITI = [
+  ['stereo', 'M9 18.5V6l11-2v12.5M9 18.5a2.7 2.7 0 1 1-2.7-2.7A2.7 2.7 0 0 1 9 18.5zM20 16.5a2.7 2.7 0 1 1-2.7-2.7 2.7 2.7 0 0 1 2.7 2.7z', () => TV('Trasformare la traccia stereo in traccia 5.1'), () => TV('Un concerto o un film con audio a 2 canali suonerà da tutte le casse.')],
+  ['voci', 'M4 5h16v11h-8l-4.5 4v-4H4zM8 9.2h8M8 12.2h5', () => TV('Mettere le voci italiane sull’audio originale'), () => TV('Il film ha due tracce 5.1: tieni il doppiaggio, con musica ed effetti dell’altra.')],
+  ['video', 'M2.5 6.5h13v11h-13zM15.5 10.5l6-3v9l-6-3z', () => TV('Ridurre un video pesante'), () => TV('Stessa risoluzione, meno spazio su disco. Anche partendo da un DVD.')],
+  ['capitoli', 'M8.5 6h12M8.5 12h12M8.5 18h12M3.8 6h.1M3.8 12h.1M3.8 18h.1', () => TV('Aggiungere i capitoli'), () => TV('Per saltare da un brano all’altro. Il video non cambia.')],
+  ['foto', 'M3 4.5h18v15H3zM4 18l6-6.5 7 8M15.5 7.4a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z', () => TV('Ingrandire o ridurre una foto'), () => TV('Per stamparla più grande o per farla pesare meno.')]];
+const PAGINE = {inizio: '#inizioTab', video: '#videoTab', capitoli: '#capTab', foto: '#fotoTab', lavori: '#lavTab'};
+let compito = 'stereo';
+function paginaTesti(){
+  document.querySelectorAll('[data-casa]').forEach(b => b.textContent = '← ' + TV('Inizio'));
+  $('#audioH').innerHTML = esc(COMPITI.find(c => c[0] === compito)[2]()) + (compito === 'voci' ? `<em>${esc(TV('sperimentale'))}</em>` : ''); $('#hintS').hidden = compito !== 'stereo'; $('#hintV').hidden = compito !== 'voci';
+  $('#compiti').replaceChildren(...COMPITI.map(([n, d, titolo, testo]) => { const b = document.createElement('button'); b.className = 'compito'; b.id = 'c_' + n;
+    b.innerHTML = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg><span><b>${esc(titolo())}${n === 'voci' ? `<em>${esc(TV('sperimentale'))}</em>` : ''}</b><span>${esc(testo())}</span></span>`;
+    b.onclick = () => scheda(n); return b; }));
 }
-$('#tabAudio').onclick = () => scheda('audio'); $('#tabVideo').onclick = () => scheda('video'); $('#tabCap').onclick = () => scheda('capitoli'); $('#tabFoto').onclick = () => { scheda('foto'); fotoLavori(); };
-if (store.get('scheda') in FRAME || store.get('scheda') === 'foto') scheda(store.get('scheda'));
+function scheda(nome){
+  const audio = !(nome in PAGINE);
+  if (audio && nome !== compito){ compito = nome; if (S.file || !$('#panel').hidden){ giro++; resetPanel(); vVuoto(); apiO('ferma', {x: 1}).catch(() => {}); } paginaTesti(); }
+  $('#panel').classList.toggle('voci', compito === 'voci');
+  document.body.classList.toggle('su-video', !audio);
+  for (const [n, s] of Object.entries(PAGINE)) $(s).classList.toggle('qui', n === nome);
+  $('#tabInizio').setAttribute('aria-selected', nome !== 'lavori'); $('#tabLav').setAttribute('aria-selected', nome === 'lavori');
+  if (nome !== 'stereo') $('#player').pause(); if (nome !== 'voci'){ vZitto(); }
+  if (FRAME[nome] && !$(FRAME[nome]).src) $(FRAME[nome]).src = indirizzo(nome);
+  if (nome === 'lavori'){ refreshJobs(); fotoLavori(); vSegui(); }
+}
+window.vaiLavori = testo => { scheda('lavori'); if (testo) toast(testo); };
+document.querySelectorAll('[data-casa]').forEach(b => b.onclick = () => scheda('inizio'));
+$('#tabInizio').onclick = () => scheda('inizio'); $('#tabLav').onclick = () => scheda('lavori');
+/* un solo elenco per tutti i lavori: ogni parte dice quanti ne ha e quanti sono in corso */
+var quantiLav;
+function contaLavori(chi, tutti, vivi){
+  quantiLav = quantiLav || {}; quantiLav[chi] = [tutti, vivi]; const v = Object.values(quantiLav), n = v.reduce((a, x) => a + x[1], 0), tot = v.reduce((a, x) => a + x[0], 0);
+  $({audio: '#jobs', voci: '#vLavori', foto: '#fLavori', video: '#lavFrame'}[chi]).style.order = vivi ? 0 : 1;   // in cima quello che sta lavorando
+  $('#numLav').hidden = !n; $('#numLav').textContent = n; $('#lavVuoto').hidden = tot > 0; $('#clearJobs').hidden = tot === n; $('#lavFrame').hidden = !(quantiLav.video || [0])[0];
+}
+window.lavoriVideo = (tutti, vivi) => contaLavori('video', tutti, vivi);
+window.altoLavori = h => { if (h) $('#lavFrame').style.height = h + 'px'; };
 
 /* ===================================================== nel programma: niente comportamenti da pagina web */
 if (APP){
@@ -1691,7 +1730,7 @@ async function openFile(path){
   renderTracks(first >= 0 ? first : 0);
   updateFrame();
   $('#coverQ').value = guessQuery(S.file.name, info.title);
-  setName('suffix');
+  setName('suffix'); vPrepara(path);
   $('#recType').value = info.video.length && info.subtitles ? 'film' : 'stalls';   // i film di solito hanno i sottotitoli
   setMode('rec');
 }
@@ -1701,7 +1740,7 @@ function resetPanel(){
   $('#prevHint').hidden = true; $('#meters').innerHTML = ''; $('#prevNote').textContent = '';
   $('#covers').innerHTML = ''; $('#coverStatus').textContent = ''; $('#goNote').textContent = '';
   $('#keepOrig').checked = true; renderCoverSel(); updateFrame();
-  $('#panel').hidden = true; $('#noFile').hidden = false;
+  $('#panel').hidden = true; $('#noFile').hidden = false; document.querySelectorAll('.altre').forEach(d => d.open = false);
 }
 
 /* impostazioni consigliate o personalizzate: le personalizzate partono dai valori consigliati */
@@ -1709,19 +1748,21 @@ let mode = 'rec';
 function setMode(m){ mode = m; if (m === 'rec') useRec(); paintMode(); }
 function useRec(){ S.params = presetParams('b:' + $('#recType').value); renderPresetSelect('b:' + $('#recType').value); paint(); }
 function paintMode(){
-  $('#panel').classList.toggle('mode-rec', mode === 'rec'); $('#recBox').hidden = mode !== 'rec';
+  $('#panel').classList.toggle('mode-rec', mode === 'rec'); $('#recBox').hidden = mode !== 'rec'; $('#cusNote').hidden = mode === 'rec';
+  document.querySelectorAll('#recSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === $('#recType').value));
   document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === mode));
   $('#recNote').textContent = t('rec.' + $('#recType').value + 'Note');
 }
 document.querySelectorAll('#modeSeg button').forEach(b => b.onclick = () => setMode(b.dataset.v));
-$('#recType').onchange = () => { useRec(); paintMode(); };
+document.querySelectorAll('#recSeg button').forEach(b => b.onclick = () => { $('#recType').value = b.dataset.v; useRec(); paintMode(); });
 
 /* ===================================================== file scelto */
 function renderInfo(){
   const info = S.info, v = info.video[0];
   $('#info').innerHTML = `
     <dt>${t('info.name')}</dt><dd>${esc(S.file.name)}</dd>
-    <dt>${t('info.duration')}</dt><dd>${fmtTime(info.duration)} · ${fmtSize(info.size)}</dd>
+    <dt>${t('info.duration')}</dt><dd>${fmtTime(info.duration)} · ${fmtSize(info.size)}</dd>`;
+  $('#info2').innerHTML = `
     <dt>${t('info.video')}</dt><dd>${v ? `${esc(v.codec)} ${v.width}×${v.height}` : '—'}</dd>
     <dt>${t('info.subs')}</dt><dd>${info.subtitles || t('info.none')}</dd>
     <dt>${t('info.cover')}</dt><dd>${t(info.has_cover ? 'info.yes' : 'info.no')}</dd>`;
@@ -1733,7 +1774,7 @@ function renderTracks(sel){
     o.textContent = `#${a.index+1} · ${a.codec} · ${t('track.channels',{n:a.channels})}${a.layout?' ('+a.layout+')':''}${a.lang?' · '+a.lang:''}${a.title?' · '+a.title:''}${a.channels!==2?' — '+t('track.notStereo'):''}`;
     T.append(o);
   }
-  T.value = sel; onTrack();
+  T.value = sel; $('#trackBox').hidden = S.info.audio.length < 2; onTrack();
 }
 function onTrack(){
   if (!S.info.audio.length){ $('#trackNote').innerHTML = `<span class="err">${t('track.noAudio')}</span>`; $('#goBtn').disabled = $('#prevBtn').disabled = true; return; }
@@ -1999,7 +2040,7 @@ $('#goBtn').onclick = async () => {
       body.se_esiste = await chiediEsiste(r); if (!body.se_esiste) return;
       await api('/api/jobs', {body});
     }
-    $('#player').pause(); resetPanel(); toast(t('toast.queued')); lastActive = true; refreshJobs();
+    $('#player').pause(); resetPanel(); lastActive = true; vaiLavori(t('toast.queued'));
   } catch(e){ $('#goNote').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
   finally { b.disabled = false; }
 };
@@ -2013,17 +2054,18 @@ async function apiF(u, corpo){
 }
 const durata = s => s < 45 ? TV('meno di un minuto') : s < 90 ? TV('circa un minuto') : s < 5400 ? TV('circa {n} minuti', {n: Math.round(s / 60)}) : TV('circa {n} ore', {n: (s / 3600).toLocaleString(LANG, {maximumFractionDigits: 1})});
 function fotoTesti(){   // tutto ciò che dipende da lingua, foto e scelte
-  $('#fVai').textContent = fOp === 'riduci' ? TV('Riduci') : TV('Ingrandisci');
   $('#fDest').textContent = fUscita ? TV('Il nuovo file sarà: {file}', {file: unisci(fUscita.dest, fUscita.nome)}) : TV('Con «Salva con nome…» scegli il nome del nuovo file e la cartella.');
   $('#fDest').className = fUscita ? '' : 'note';
-  $('#fIng').hidden = fOp !== 'ingrandisci'; $('#fRid').hidden = fOp !== 'riduci';
-  $('#fOp').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === fOp));
+  $('#fIng').hidden = fOp !== 'ingrandisci'; $('#fRid').hidden = fOp !== 'riduci'; $('#fAltre').hidden = fOp === 'riduci';
+  $('#fOp').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === (fOp === 'riduci' ? fOp : $('#fScala').value || '2')));
   if (!foto) return;
   const f = foto, riga = (a, b) => { const x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = a; y.textContent = b; return [x, y]; };
   $('#fInfo').replaceChildren(...riga(TV('Nome'), f.nome), ...riga(TV('Misura'), px(f.larghezza, f.altezza)), ...riga(TV('Dimensione'), (f.byte / 1048576).toLocaleString(LANG, {maximumFractionDigits: 2}) + ' MB, ' + f.formato));
   const s = $('#fScala').value, e = $('#fEff').value, p = $('#fPerc').value;
-  $('#fScala').replaceChildren(...f.scale.map(n => new Option((n === 2 ? TV('2 volte (consigliato)') : TV('4 volte')) + ': ' + px(f.larghezza * n, f.altezza * n), n)));
+  $('#fScala').replaceChildren(...f.scale.map(n => new Option(n, n)));
   if (f.scale.includes(+s)) $('#fScala').value = s;
+  $('#fOp').querySelectorAll('button').forEach(b => { if (b.dataset.v !== 'riduci'){ b.disabled = !f.scale.includes(+b.dataset.v); b.classList.toggle('on', fOp !== 'riduci' && b.dataset.v === $('#fScala').value); } });
+  const n = +$('#fScala').value; $('#fNuova').textContent = n ? TV('La foto nuova sarà di {misura}.', {misura: px(f.larghezza * n, f.altezza * n)}) : '';
   $('#fEff').replaceChildren(new Option(TV('Naturale (consigliato)'), 'naturale'), new Option(TV('Deciso, più nitido ma con più dettagli inventati'), 'deciso')); if (e) $('#fEff').value = e;
   $('#fPerc').replaceChildren(...[75, 50, 25].map(n => new Option(n + '%', n)), new Option(TV('Scrivo la misura'), '')); $('#fPerc').value = p;
   const grande = !f.scale.length; $('#fProva').disabled = grande || fAttesa; $('#fVai').disabled = grande && fOp === 'ingrandisci';
@@ -2054,7 +2096,7 @@ async function scegliFoto(cartella){
 }
 $('#fFile').onclick = $('#fFile2').onclick = () => scegliFoto(false); $('#fCart').onclick = $('#fCart2').onclick = () => scegliFoto(true);
 $('#fSel').onchange = async () => { try { await apriFoto($('#fSel').value); } catch(e){ toast(e.message); $('#fSel').value = foto.percorso; } };
-$('#fOp').querySelectorAll('button').forEach(b => b.onclick = () => { if (fOp !== b.dataset.v){ fOp = b.dataset.v; fUscita = null; fotoTesti(); } });
+$('#fOp').querySelectorAll('button').forEach(b => b.onclick = () => { const v = b.dataset.v, op = v === 'riduci' ? v : 'ingrandisci'; if (op === fOp && (op === 'riduci' || v === $('#fScala').value)) return; fOp = op; fUscita = null; if (op !== 'riduci' && v !== $('#fScala').value){ $('#fScala').value = v; $('#fScala').dispatchEvent(new Event('change')); } fotoTesti(); });
 $('#fScala').onchange = () => { togliProva(); fUscita = null; fotoTesti(); }; $('#fEff').onchange = fotoEffetto;
 $('#fPerc').onchange = percento;
 $('#fW').oninput = () => { $('#fPerc').value = ''; const w = +$('#fW').value; if (w > 0) $('#fH').value = Math.max(1, Math.round(w * foto.altezza / foto.larghezza)); };
@@ -2086,7 +2128,7 @@ $('#fVai').onclick = async () => {
     const c = {percorso: foto.percorso, op: fOp, scala: +$('#fScala').value, effetto: $('#fEff').value, misura: [+$('#fW').value, +$('#fH').value], dest: fUscita.dest, nome_file: fUscita.nome};
     const r = await apiF('coda', c);
     if (r.esiste){ c.se_esiste = await chiediEsiste(r); if (!c.se_esiste) return; await apiF('coda', c); }
-    togliProva(); fUscita = null; toast(TV('Aggiunta ai lavori.')); fotoLavori();
+    togliProva(); fUscita = null; fotoLavori(); vaiLavori(TV('Aggiunta ai lavori.'));
   } catch(e){ $('#fErr').textContent = e.message; }
   finally { b.disabled = false; fotoTesti(); }
 };
@@ -2094,7 +2136,7 @@ let fTimer = 0;
 async function fotoLavori(){
   clearTimeout(fTimer); let v; try { v = (await apiF('stato')).lavori; } catch(e){ fTimer = setTimeout(fotoLavori, 2000); return; }
   const J = $('#fLavori'), S = {attesa: 'queued', corso: 'running', copia: 'running', fatto: 'done', errore: 'error', annullato: 'cancelled'};
-  if (!v.length){ J.innerHTML = `<div class="empty">${t('jobs.empty')}</div>`; return; }
+  contaLavori('foto', v.length, v.filter(l => ['attesa', 'corso', 'copia'].includes(l.stato)).length);
   J.innerHTML = v.map(l => { const s = S[l.stato], vivo = ['queued', 'running'].includes(s);
     return `<div class="job"><div class="t"><span class="nm">${esc(l.nome)}</span><span class="badge ${s}">${t('state.' + (l.stato === 'copia' ? 'copying' : s))}${s === 'running' ? ' · ' + l.avanzamento.toFixed(0) + '%' : ''}</span>
       <button class="btn sm" data-a="${vivo ? 'annulla' : 'rimuovi'}" data-i="${l.id}"${vivo ? '' : ` title="${esc(t('job.remove'))}"`}>${vivo ? t('job.cancel') : '✕'}</button></div>
@@ -2103,14 +2145,163 @@ async function fotoLavori(){
   J.querySelectorAll('[data-a]').forEach(b => b.onclick = async () => { await apiF(b.dataset.a, {id: b.dataset.i}).catch(() => {}); fotoLavori(); });
   if (v.some(l => ['attesa', 'corso', 'copia'].includes(l.stato))) fTimer = setTimeout(fotoLavori, 700);
 }
-$('#fPulisci').onclick = async () => { await apiF('rimuovi', {x: 1}).catch(() => {}); fotoLavori(); };
 fotoLavori();
+
+/* ===================================================== voci su un'altra traccia (sperimentale) */
+let vT = [], vTutte = [], vVia = new Set(), vDurata = 0, vTutti = false, vC = {stato: 'vuoto'}, vUscita = null, vTimer = 0, vGiro = 0, vSuono = false, vVisto = null;
+async function apiO(u, corpo){
+  const r = await fetch('/api/voci/' + u, corpo ? {method:'POST', headers:{'Content-Type':'application/json', 'X-Converti':'1'}, body:JSON.stringify(corpo)} : undefined);
+  const j = await r.json(); if (!r.ok) throw new Error(dirV(j.errore) || errText(j)); return j;
+}
+const vTraccia = s => vT.find(x => x.indice === +$(s).value);
+const V_LETTORI = ['#vNuova', '#vPrima', '#vvN', '#vvP'];
+function vZitto(){ for (const s of V_LETTORI) $(s).pause(); }
+function vSceglie(nuova){   // stesso punto e stesso volume, cambia solo l'audio
+  const a = $(nuova ? '#vvP' : '#vvN'), b = $(nuova ? '#vvN' : '#vvP');
+  $('#vSeN').classList.toggle('on', nuova); $('#vSeP').classList.toggle('on', !nuova); $('#vSeN').setAttribute('aria-pressed', nuova); $('#vSeP').setAttribute('aria-pressed', !nuova);
+  if (!b.hidden) return; const suona = !a.paused;
+  a.pause(); b.currentTime = a.currentTime; b.volume = a.volume; b.muted = a.muted; a.hidden = true; b.hidden = false; if (suona) b.play().catch(() => {});
+}
+function vVuoto(){   // file nuovo o tracce diverse: il confronto di prima non vale più
+  vC = {stato: 'vuoto'}; vUscita = null; vTutti = false; vGiro++; vSuono = false; vVisto = null; $('#vMano').hidden = true; clearTimeout(vTimer); $('#vProva').disabled = false; $('#vProvaN').textContent = $('#vErr').textContent = '';
+  for (const s of V_LETTORI){ $(s).pause(); $(s).removeAttribute('src'); $(s).load(); } $('#vSuona').hidden = $('#vCinema').hidden = true;
+}
+const LINGUE_MIE = {it: ['ita','it'], en: ['eng','en'], fr: ['fre','fra','fr'], es: ['spa','es'], de: ['ger','deu','de']};
+const vLingua = c => { const x = Object.keys(LINGUE_MIE).find(k => LINGUE_MIE[k].includes(c)) || (/^[a-z]{2,3}$/.test(c) && c !== 'und' ? c : ''); try { return x ? new Intl.DisplayNames([LANG], {type: 'language'}).of(x) : ''; } catch(e){ return c; } };
+async function vPrepara(path){
+  const mio = giro; vVuoto(); vT = []; vTutte = []; vVia.clear(); if (compito !== 'voci') return;
+  $('#vPassi').hidden = true; $('#vNo').hidden = false; $('#vNo').className = 'note solo-voci'; $('#vNo').textContent = t('info.analyzing');
+  let r; try { r = await apiO('tracce?percorso=' + encodeURIComponent(path)); } catch(e){ if (mio === giro){ $('#vNo').className = 'err solo-voci'; $('#vNo').textContent = e.message; } return; }
+  if (mio !== giro) return;
+  if (r.tracce.length < 2){ $('#vNo').className = 'warn solo-voci'; $('#vNo').textContent = TV('In questo file non ci sono due tracce 5.1: qui servono un film con il doppiaggio e un’altra lingua, tutti e due in 5.1.'); return; }
+  vT = r.tracce; vTutte = r.tutte; vDurata = r.durata; $('#vNo').hidden = true; $('#vPassi').hidden = false;
+  const mia = vT.find(x => LINGUE_MIE[LANG].includes(x.lingua)), voce = mia || vT[0], altre = vT.filter(x => x !== voce && x.lingua !== voce.lingua).concat(vT.filter(x => x !== voce));
+  for (const s of ['#vVoce', '#vBase']) $(s).replaceChildren(...vT.map(x => new Option('', x.indice)));
+  $('#vVoce').value = voce.indice; $('#vBase').value = (altre.find(x => x.senza_perdita) || altre[0]).indice;
+  if (mia && vT.length === 2) $('#vAltre .body').prepend($('#vTracce')); else $('#vQui').append($('#vTracce'));   // con un dubbio la scelta resta in vista
+  vTesti(true);
+}
+function vTesti(nuovo){
+  $('#vDest').textContent = vUscita ? TV('Il nuovo file sarà: {file}', {file: unisci(vUscita.dest, vUscita.nome)}) : TV('Con «Salva con nome…» scegli il nome del nuovo file e la cartella.'); $('#vDest').className = vUscita ? '' : 'note';
+  if (!vT.length) return;
+  for (const s of ['#vVoce', '#vBase']) for (const o of $(s).options){ const x = vT.find(y => y.indice === +o.value); o.textContent = `#${x.indice + 1} · ${x.lingua || '—'} · ${x.nome} ${x.disposizione.split('(')[0]}${x.senza_perdita ? ', ' + TV('senza perdita') : ''}${x.titolo ? ' · ' + x.titolo : ''}`; }
+  const v = vTraccia('#vVoce'), b = vTraccia('#vBase'), nome = x => [vLingua(x.lingua) || TV('traccia {n}', {n: x.indice + 1}), x.nome + ' ' + x.disposizione.split('(')[0] + (x.senza_perdita ? ', ' + TV('senza perdita') : '')].join(', ');
+  $('#vFrase').textContent = TV('Voci: {voci}. Musica ed effetti: {base}.', {voci: nome(v), base: nome(b)});
+  const uguali = v === b, corso = vC.stato === 'corso', fatto = vC.stato === 'fatto';
+  $('#vNota').textContent = uguali ? TV('Scegli due tracce 5.1 diverse.') : [b.senza_perdita ? '' : TV('Anche la traccia con musica ed effetti è compressa: la differenza potrebbe non sentirsi.'), b.oggetti ? TV('Gli effetti Atmos e DTS:X restano solo nella traccia originale.') : ''].filter(Boolean).join(' ');
+  $('#vConf').disabled = uguali || corso; $('#vConf').hidden = fatto; $('#vStop').hidden = !corso; $('#vVoce').disabled = $('#vBase').disabled = corso; $('#vBarra').hidden = !corso; $('#vBarra').firstElementChild.style.width = (vC.avanzamento || 0) + '%';
+  $('#vConfN').className = 'note' + (vC.stato === 'errore' ? ' err' : fatto ? ' ok' : '');
+  $('#vConfN').textContent = corso ? (vC.fase === 'lettura' ? TV('Leggo le due tracce…') : vC.fase === 'misura' ? TV('Misuro di quanto sono sfasate…') : TV('Cerco i punti da controllare…')) : vC.stato === 'errore' ? dirV(vC.messaggio) : fatto ? TV('Le tracce si possono unire.') : TV('Per un film servono uno o due minuti.');
+  $('#vDopo').hidden = !fatto; $('#vSalva').disabled = $('#vVai').disabled = !fatto;
+  const vol = $('#vVol').value, f = $('#vForm').value;
+  $('#vVol').replaceChildren(...[4, 2, 0, -2, -4].map(x => new Option(x ? (x > 0 ? '+' : '−') + Math.abs(x) + ' dB' : TV('Come nella traccia di partenza'), x))); $('#vVol').value = nuovo || vol === '' ? '0' : vol;
+  $('#vForm').replaceChildren(new Option('Dolby Digital 5.1, 640 kbit/s', 'ac3'), new Option('FLAC ' + b.disposizione.split('(')[0] + ', ' + TV('senza perdita'), 'flac')); $('#vForm').value = nuovo || !f ? 'ac3' : f;
+  const flac = $('#vForm').value === 'flac'; $('#vFlac').hidden = !flac;
+  $('#vFormN').textContent = (fatto ? '' : TV('Prima allinea le tracce, al passo 2.') + ' ') + TV('Il risultato è un film MKV nuovo. Video e sottotitoli restano come sono.');
+  vSpunte(flac ? 'FLAC ' + b.disposizione.split('(')[0] : 'Dolby Digital 5.1');
+  if (!fatto) return;
+  const e = vC.esito, n = e.tratti.length - 1, tutti = e.interi || [], sec = tutti.reduce((q, [a, b]) => q + Math.min(b, e.durata) - a, 0), parte = sec / e.durata;
+  const dubbi = e.critici.filter(c => ['taglio', 'incerto'].includes(c.tipo)), risolti = e.critici.filter(c => !['taglio', 'incerto'].includes(c.tipo));
+  const fatti = [n ? TV('Le due tracce non erano a tempo in tutto il film: le ho riallineate.') : TV('Le due tracce sono a tempo per tutto il film.')];
+  if (tutti.length) fatti.push(TV('Dove l’altra lingua si sarebbe sentita sotto le voci ho messo per intero la traccia con le voci. Punti sistemati: {n}, in tutto {tempo}.', {n: tutti.length, tempo: fmtTime(Math.round(sec))}));
+  $('#vEsito').replaceChildren(...fatti.map(x => { const p = document.createElement('p'); p.textContent = '✓ ' + x; p.style.margin = '6px 0'; return p; }));
+  const poco = parte > .4, male = e.affidabile < 60 && !e.missaggio;
+  $('#vConsiglio').className = poco || male || e.missaggio ? 'warn' : '';
+  $('#vConsiglio').textContent = TV('Consiglio:') + ' ' + (poco ? TV('in quasi metà del film dovrei usare comunque la traccia con le voci così com’è, quindi il miglioramento sarebbe piccolo. Ti conviene tenere quella originale.')
+    : e.missaggio ? TV('le due tracce sono mixate in modo diverso e qualche effetto potrebbe sentirsi doppio. Guarda l’anteprima in più punti: se senti un’eco, tieni la traccia originale.')
+    : male ? TV('il confronto è poco sicuro. Guarda l’anteprima in più punti prima di creare il film.')
+    : dubbi.length ? TV('guarda i punti da controllare qui sotto. Se vanno bene, puoi creare il film.') : TV('non ho trovato altri problemi, puoi creare il film.'));
+  const T = {voci: TV('L’altra lingua usciva anche dalle altre casse: qui c’è solo la traccia con le voci'), taglio: TV('Cambio di ritardo mentre qualcuno parla'), incerto: TV('Allineamento incerto'), diverse: TV('Le due tracce sono diverse: qui c’è solo quella delle voci')};
+  const punto = c => { const q = document.createElement('button'); q.className = 'btn sm'; q.textContent = fmtTime(c.da) + ' · ' + {voci: TV('voci'), taglio: TV('taglio'), incerto: TV('incerto'), diverse: TV('audio diverso')}[c.tipo]; q.title = T[c.tipo]; q.setAttribute('aria-label', fmtTime(c.da) + ', ' + T[c.tipo]); q.onclick = () => { $('#vDa').value = Math.max(0, c.da - 5); vTempo(); vAscolta(); }; return q; };
+  $('#vCrit').hidden = !dubbi.length; $('#vMin').replaceChildren(...(vTutti ? dubbi : dubbi.slice(0, 8)).map(punto));
+  if (!vTutti && dubbi.length > 8){ const q = document.createElement('button'); q.className = 'btn sm'; q.textContent = TV('Mostrali tutti ({n})', {n: dubbi.length}); q.onclick = () => { vTutti = true; vTesti(); }; $('#vMin').append(q); }
+  $('#vRis').hidden = !risolti.length; $('#vRis summary').textContent = TV('Punti già sistemati dal programma ({n})', {n: risolti.length}); $('#vMinR').replaceChildren(...risolti.map(punto));
+  vCorretto();
+}
+function vSpunte(formato){   // la traccia nuova c'è sempre; quelle di partenza le sceglie l'utente
+  const riga = (testo, si, cambia) => { const l = document.createElement('label'), c = document.createElement('input'), s = document.createElement('span'); l.className = 'chk'; c.type = 'checkbox'; c.checked = si; c.disabled = !cambia; if (cambia) c.onchange = () => cambia(c.checked); s.textContent = testo; l.append(c, s); return l; };
+  const avviso = () => { $('#vTieniN').hidden = !vVia.size; };
+  avviso(); const chiave = [LANG, formato, S.file && S.file.path, ...vTutte.map(x => x.indice + (vVia.has(x.indice) ? '-' : '+'))].join('|'); if ($('#vTieniL').dataset.chiave === chiave) return; $('#vTieniL').dataset.chiave = chiave;   // senza motivo non si ridisegna: un clic andrebbe perso
+  $('#vTieniL').replaceChildren(riga(TV('Traccia nuova, {formato} (c’è sempre)', {formato}), true),
+    ...vTutte.map(x => riga([vLingua(x.lingua) || TV('traccia {n}', {n: x.indice + 1}), x.nome + ' ' + x.disposizione.split('(')[0], x.titolo].filter(Boolean).join(', ').replace(/^./, k => k.toUpperCase()), !vVia.has(x.indice), si => { si ? vVia.delete(x.indice) : vVia.add(x.indice); vSpunte(formato); })));
+}
+const vFatto = () => (vC.esito && vC.esito.mano || []).some(q => Math.abs(q[0] - vVisto) < .6);
+function vCorretto(){   // la riserva: compare solo dopo un'anteprima, e vale per quei 30 secondi
+  $('#vMano').hidden = vVisto === null || vC.stato !== 'fatto'; if ($('#vMano').hidden) return;
+  $('#vCorr').textContent = vFatto() ? TV('Togli la correzione') : TV('Qui sento ancora l’altra lingua: correggi');
+  $('#vCorrN').textContent = vFatto() ? TV('In questi 30 secondi c’è solo la traccia con le voci.') : '';
+}
+$('#vCorr').onclick = async () => {
+  if (vSuono) return; const mio = vGiro;
+  try { const r = await apiO('correggi', {id: vC.id, da: vVisto, togli: vFatto()}); if (mio !== vGiro) return; vC.esito = r.esito; $('#vDa').value = vVisto; vTempo(); vTesti(); vAscolta(); }
+  catch(e){ $('#vCorrN').textContent = e.message; }
+};
+function vTempo(){ $('#vDaV').textContent = fmtTime(+$('#vDa').value); }
+async function vSegui(){
+  clearTimeout(vTimer); const mio = vGiro; let r; try { r = await apiO('stato'); } catch(e){ vTimer = setTimeout(vSegui, 1500); return; }
+  vLavori(r.lavori);
+  if (mio === vGiro && vC.id && r.confronto.id === vC.id){
+    const prima = vC.stato; vC = r.confronto;
+    if (prima !== 'fatto' && vC.stato === 'fatto'){ const s = $('#vDa'); s.max = Math.max(0, Math.floor(vDurata - 31)); s.value = Math.floor(vDurata / 3); vTempo(); vTesti(); }
+    else if (prima === 'corso') vTesti();
+  }
+  if (vC.stato === 'corso' || r.lavori.some(l => ['attesa', 'corso', 'copia'].includes(l.stato))) vTimer = setTimeout(vSegui, 600);
+}
+function vLavori(v){
+  const S = {attesa: 'queued', corso: 'running', copia: 'running', fatto: 'done', errore: 'error', annullato: 'cancelled'}, F = {traccia: TV('Creo la traccia nuova'), unione: TV('Unisco la traccia al film'), verifica: TV('Controllo il file creato')};
+  $('#vLavori').innerHTML = v.map(l => { const s = S[l.stato], vivo = ['queued', 'running'].includes(s);
+    return `<div class="job"><div class="t"><span class="nm">${esc(l.nome)}</span><span class="badge ${s}">${t('state.' + (l.stato === 'copia' ? 'copying' : s))}${s === 'running' ? ' · ' + l.avanzamento.toFixed(0) + '%' : ''}</span>
+      <button class="btn sm" data-a="${vivo ? 'annulla' : 'rimuovi'}" data-i="${l.id}"${vivo ? '' : ` title="${esc(t('job.remove'))}"`}>${vivo ? t('job.cancel') : '✕'}</button></div>
+      <div class="pb"><div style="width:${l.avanzamento}%"></div></div>
+      <div class="m">→ ${esc(l.uscita || l.dest)}${l.byte ? ' · ' + fmtSize(l.byte) : ''}${l.stato === 'corso' && F[l.fase] ? '<br>' + esc(F[l.fase]) : ''}${l.messaggio ? `<br><span class="${s === 'error' ? 'err' : ''}">${esc(dirV(l.messaggio))}</span>` : ''}</div></div>`; }).join('');
+  $('#vLavori').querySelectorAll('[data-a]').forEach(b => b.onclick = async () => { await apiO(b.dataset.a, {id: b.dataset.i}).catch(() => {}); vSegui(); });
+  contaLavori('voci', v.length, v.filter(l => ['attesa', 'corso', 'copia'].includes(l.stato)).length);
+}
+$('#vVoce').onchange = $('#vBase').onchange = () => { vVuoto(); apiO('ferma', {x: 1}).catch(() => {}); vTesti(); };
+$('#vConf').onclick = async () => {
+  vVuoto(); vC = {stato: 'corso', fase: 'lettura', avanzamento: 0}; vTesti(); const mio = vGiro;
+  try { const r = await apiO('confronta', {percorso: S.file.path, voce: +$('#vVoce').value, base: +$('#vBase').value}); if (mio !== vGiro) return; vC.id = r.id; vSegui(); }
+  catch(e){ if (mio === vGiro){ vC = {stato: 'errore', messaggio: ''}; vTesti(); $('#vConfN').textContent = e.message; } }
+};
+$('#vStop').onclick = () => { vVuoto(); apiO('ferma', {x: 1}).catch(() => {}); vTesti(); };
+$('#vDa').oninput = vTempo; $('#vForm').onchange = () => vTesti();
+async function vAscolta(){
+  if (vSuono) return; const mio = vGiro; vSuono = true; $('#vProva').disabled = true; vZitto();
+  $('#vProvaN').className = 'note'; $('#vProvaN').innerHTML = `<span class="spin"></span> ${t('prev.working')}`;
+  try { const r = await apiO('anteprima', {id: vC.id, da: +$('#vDa').value, volume: +$('#vVol').value}); if (mio !== vGiro || r.fermata) return;
+    const soloAudio = () => { $('#vNuova').src = r.nuova; $('#vPrima').src = r.prima; $('#vCinema').hidden = true; $('#vSuona').hidden = false; $('#vNuova').play().catch(() => {}); };
+    vVisto = r.da; vCorretto(); $('#vProvaN').textContent = ''; $('#vvN').onerror = $('#vvP').onerror = null;
+    if (!r.video) soloAudio();
+    else {   // se la finestra non sa mostrare il video, resta l'audio
+      $('#vvN').onerror = $('#vvP').onerror = () => { if (mio === vGiro && !$('#vCinema').hidden){ vZitto(); soloAudio(); } };
+      $('#vvN').src = r.video.nuova; $('#vvP').src = r.video.prima; $('#vSuona').hidden = true; $('#vCinema').hidden = false; vSceglie(true); $('#vvN').play().catch(() => {});
+    } }
+  catch(e){ if (mio === vGiro){ $('#vProvaN').className = 'note err'; $('#vProvaN').textContent = e.message; } }
+  finally { if (mio === vGiro){ vSuono = false; $('#vProva').disabled = false; } }
+}
+$('#vProva').onclick = vAscolta; $('#vSeN').onclick = () => vSceglie(true); $('#vSeP').onclick = () => vSceglie(false); $('#vNuova').onplay = () => $('#vPrima').pause(); $('#vPrima').onplay = () => $('#vNuova').pause();
+async function vSalvaNome(){
+  const f = S.file, p = await chiediPC('salva', vUscita ? vUscita.nome : f.name.replace(/\.[^.]+$/, '') + '_' + TV('voci') + '.mkv', ['mkv']); if (!p || f !== S.file) return false;
+  vUscita = p; vTesti(); return true;
+}
+$('#vSalva').onclick = async () => { $('#vErr').textContent = ''; try { await vSalvaNome(); } catch(e){ $('#vErr').textContent = e.message; } };
+$('#vVai').onclick = async () => {
+  const b = $('#vVai'); b.disabled = true; $('#vErr').textContent = '';
+  try {
+    if (!vUscita && !await vSalvaNome()) return;
+    const c = {id: vC.id, formato: $('#vForm').value, volume: +$('#vVol').value, dest: vUscita.dest, nome_file: vUscita.nome, tieni: vTutte.map(x => x.indice).filter(n => !vVia.has(n))}, r = await apiO('coda', c);
+    if (r.esiste){ c.se_esiste = await chiediEsiste(r); if (!c.se_esiste) return; await apiO('coda', c); }
+    vUscita = null; vTesti(); vaiLavori(TV('Aggiunto ai lavori.'));
+  } catch(e){ $('#vErr').textContent = e.message; }
+  finally { b.disabled = false; }
+};
+vSegui();
 
 /* ===================================================== lavori */
 async function refreshJobs(){
   let jobs; try { jobs = await api('/api/jobs'); } catch(e){ return; }
   const J = $('#jobs');
-  if (!jobs.length){ J.innerHTML = `<div class="empty">${t('jobs.empty')}</div>`; return; }
+  contaLavori('audio', jobs.length, jobs.filter(j => ['running', 'queued'].includes(j.state)).length);
   J.innerHTML = jobs.map(j => {
     const active = j.state === 'running' || j.state === 'queued';
     const extra = [];
@@ -2131,6 +2322,9 @@ async function refreshJobs(){
   J.querySelectorAll('[data-r]').forEach(b => b.onclick = async () => { await api(`/api/jobs/${b.dataset.r}/remove`, {body:{}}); refreshJobs(); });
 }
 $('#clearJobs').onclick = async () => {
+  await apiO('rimuovi', {x: 1}).catch(() => {}); vSegui(); await apiF('rimuovi', {x: 1}).catch(() => {}); fotoLavori();
+  const v = (await fetch('/video/api/stato').then(r => r.json()).catch(() => ({}))).lavori || [];
+  for (const l of v) if (!['attesa', 'conversione', 'verifica', 'copia'].includes(l.stato)) await apiV('rimuovi', {id: l.id}).catch(() => {});
   const jobs = await api('/api/jobs');
   for (const j of jobs) if (!['running','queued'].includes(j.state)) await api(`/api/jobs/${j.id}/remove`, {body:{}});
   refreshJobs();
@@ -2147,6 +2341,7 @@ setInterval(async () => {
 (async () => {
   applyI18n();
   S.settings = await api('/api/settings').catch(() => S.settings);
+  scheda('inizio'); $('#lavFrame').src = indirizzo('lavori');
   buildSpeakers();
   await loadPresets();
   S.params = presetParams('b:stalls');

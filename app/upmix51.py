@@ -14,6 +14,7 @@ import audio
 import foto
 import hardware
 import video
+import voci
 
 
 class Pagina(audio.Handler, video.Pagina):
@@ -42,6 +43,8 @@ class Pagina(audio.Handler, video.Pagina):
             return video.Pagina.do_GET(self)
         if u.path.startswith("/api/foto/") and u.path[10:] in foto.GET:
             return self.gestisci(lambda: foto.GET[u.path[10:]](dict(parse_qsl(u.query))))
+        if u.path.startswith("/api/voci/") and u.path[10:] in voci.GET:
+            return self.gestisci(lambda: voci.GET[u.path[10:]](dict(parse_qsl(u.query))))
         if u.path == "/api/pc":
             return self._json(self.stato_pc())
         return audio.Handler.do_GET(self)
@@ -59,6 +62,11 @@ class Pagina(audio.Handler, video.Pagina):
                 return self._err("path_forbidden", status=403)
             r = self._body()
             return self.gestisci(lambda: foto.POST[self.path[10:]](r if isinstance(r, dict) else {}))
+        if self.path.startswith("/api/voci/") and self.path[10:] in voci.POST:
+            if self.headers.get("X-Converti") != "1":
+                return self._err("path_forbidden", status=403)
+            r = self._body()
+            return self.gestisci(lambda: voci.POST[self.path[10:]](r if isinstance(r, dict) else {}))
         if comune.DOCKER and self.path.startswith("/api/docker/"):
             import contenitore
             if self.headers.get("X-Converti") != "1" or self.path[12:] not in contenitore.POST:
@@ -84,6 +92,7 @@ def scegli(tipo, percorso):
             video.novita.notify_all()
         return comune.CFG["lavoro"]
     if tipo == "audio":
+        voci.ferma()
         comune.pulisci("sessione")
         comune.stato_sessione["attiva"] = True
     return comune.consenti("dest" if tipo == "dest" else "file", percorso)
@@ -114,6 +123,7 @@ def accendi(ripiega=False):
     audio.avvia()
     video.avvia()
     foto.avvia()
+    voci.avvia()
     aggiorna.avvia()
     threading.Thread(target=comune.pulisci_avanzi, daemon=True).start()  # a parte: la destinazione potrebbe essere un NAS spento
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -124,7 +134,7 @@ def al_lavoro():
     with audio.JOB_LOCK:
         if any(j["state"] in ("queued", "running") for j in audio.JOBS.values()):
             return True
-    if foto.al_lavoro():
+    if foto.al_lavoro() or voci.al_lavoro():
         return True
     with video.blocco:
         return any(l["stato"] in ("attesa", *video.IN_CORSO) for l in video.lavori)
@@ -136,8 +146,9 @@ def prepara_chiusura():
     hardware.chiusura()
     audio.chiusura()
     foto.chiusura()
+    voci.chiusura()
     fine = time.time() + 4
-    while time.time() < fine and (video.processi or foto.al_lavoro() or any(j["state"] == "running" for j in list(audio.JOBS.values()))):
+    while time.time() < fine and (video.processi or foto.al_lavoro() or voci.al_lavoro() or any(j["state"] == "running" for j in list(audio.JOBS.values()))):
         time.sleep(0.1)
     comune.pulisci_avanzi(in_copia)
 

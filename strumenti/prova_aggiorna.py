@@ -31,11 +31,11 @@ def ok(n, c, d=""):
 def file(v, **k): return {"name": f"Upmix51-Setup-{v}.exe", "size": len(DATI), "digest": "sha256:" + SHA, "browser_download_url": f"{U}/f", **k}
 def uscita(*a, **k): return {"assets": list(a), **k}
 def prova(nome, atteso, *u): uscite[:] = u; r = A.cerca(); ok(nome, r["nuova"] == atteso, r)
-prova("nessuna versione pubblicata", None); prova("stessa versione", None, uscita(file(A.comune.VERSIONE.split("-")[0]))); prova("più vecchia", None, uscita(file("1.7.9")))
+prova("nessuna versione pubblicata", None); STESSA = A.comune.VERSIONE.split("-")[0]; prova("stessa versione: solo a una beta si propone la definitiva", STESSA if A.BETA else None, uscita(file(STESSA))); prova("più vecchia", None, uscita(file("1.7.9")))
 prova("bozza e anteprima ignorate", None, uscita(file("9.0.0"), draft=True), uscita(file("9.0.0"), prerelease=True))
 prova("senza impronta ignorata", None, uscita(file("9.0.0", digest=None))); prova("da un altro sito ignorata", None, uscita(file("9.0.0", browser_download_url="https://esempio.test/x.exe")))
 prova("altri file ignorati", None, uscita(file("9", name="docker.zip"), file("9", name="Upmix51-Setup-9.0.0.exe.bat")))
-prova("sceglie la più nuova", "1.10.0", uscita(file("1.9.0")), uscita(file("1.10.0")), uscita(file("1.8.9")))
+prova("sceglie la più nuova", "8.10.0", uscita(file("8.9.0")), uscita(file("8.10.0")), uscita(file("8.8.9")))
 
 
 def scarica():
@@ -46,8 +46,8 @@ def scarica():
 
 corpo[0] = DATI[:-1] + b"x"; r = scarica(); ok("file alterato rifiutato e tolto", r == ("nuova", []) and "integro" in A.stato["messaggio"][0][0], (r, A.stato))
 corpo[0] = DATI[:1000]; r = scarica(); ok("file incompleto rifiutato", r == ("nuova", []), r); corpo[0] = DATI + b"ancora"; r = scarica(); ok("file troppo lungo rifiutato", r == ("nuova", []), r)
-corpo[0] = DATI; r = scarica(); ok("file giusto", r == ("pronto", ["Upmix51-Setup-1.10.0.exe"]), r)
-A.prepara(); ok("pronto per la chiusura", A.da_installare and A.da_installare.name == "Upmix51-Setup-1.10.0.exe")
+corpo[0] = DATI; r = scarica(); ok("file giusto", r == ("pronto", ["Upmix51-Setup-8.10.0.exe"]), r)
+A.prepara(); ok("pronto per la chiusura", A.da_installare and A.da_installare.name == "Upmix51-Setup-8.10.0.exe")
 A.da_installare.write_bytes(b"cambiato"); A.da_installare = None
 try: A.prepara(); ok("cambiato dopo lo scaricamento", False)
 except comune.Errore: ok("cambiato dopo lo scaricamento: rifiutato", A.da_installare is None and A.stato["fase"] == "nuova")

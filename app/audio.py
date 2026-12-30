@@ -803,9 +803,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(probe(safe_path(q.get("path"))))
             if u.path.startswith("/api/preview/"):
                 name = os.path.basename(u.path)
-                if not re.fullmatch(r"[0-9a-f]{12}\.flac", name):
+                if not re.fullmatch(r"[0-9a-f]{12}\.(flac|mp4|webm)", name):
                     return self._err("not_found", status=404)
-                return self._file(os.path.join(sessione("anteprime"), name), "audio/flac")
+                return self._file(os.path.join(sessione("anteprime"), name), "audio/flac" if name.endswith(".flac") else "video/" + name.rsplit(".", 1)[1])
             if u.path.startswith("/api/cover/img/"):
                 name = os.path.basename(u.path)
                 if not re.fullmatch(r"[0-9a-f]{12}\.jpg", name):

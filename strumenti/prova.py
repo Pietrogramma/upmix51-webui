@@ -79,7 +79,9 @@ s, j = job(); ok("lavoro audio in coda", s == 200, j)
 ok("cartella di lavoro ferma durante un lavoro", scegli("lavoro", VUOTA)[1].get("error") == "busy")
 x = audio_fine(j["id"]); ok("lavoro audio finito", x["state"] == "done" and os.path.exists(OUT + r"\audio.mkv"), x); senza_avanzi("lavoro audio")
 x = audio_fine(job()[1]["id"]); ok("nome occupato: numero", x["state"] == "done" and os.path.exists(OUT + r"\audio_2.mkv"), x)
-j = job(outname="annullato.mkv")[1]; time.sleep(.4); chiama(f"/api/jobs/{j['id']}/cancel", {})
+j = job(outname="annullato.mkv")[1]
+while next(k for k in chiama("/api/jobs")[1] if k["id"] == j["id"])["state"] == "queued": pass   # appena parte: su un file corto la conversione dura un attimo
+chiama(f"/api/jobs/{j['id']}/cancel", {})
 x = audio_fine(j["id"]); ok("lavoro audio annullato", x["state"] == "cancelled" and not os.path.exists(OUT + r"\annullato.mkv"), x); senza_avanzi("annullamento audio")
 # lavori video
 s, d = chiama("/video/api/analizza?percorso=" + Q(SRC)); ok("analisi video", s == 200, d)

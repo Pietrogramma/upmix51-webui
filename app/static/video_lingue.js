@@ -863,12 +863,6 @@ const DIZ={
 "Progreso",
 "Fortschritt"
 ],
-"Nessuna conversione.": [
-"No conversions.",
-"Aucune conversion.",
-"Ninguna conversión.",
-"Keine Konvertierungen."
-],
 "Converti con": [
 "Convert with",
 "Convertir avec",
@@ -958,12 +952,6 @@ const DIZ={
 "Estimer la taille",
 "Estimar tamaño",
 "Größe schätzen"
-],
-"Coda": [
-"Queue",
-"File d’attente",
-"Cola",
-"Warteschlange"
 ],
 "Non ora": [
 "Not now",
@@ -1084,12 +1072,6 @@ const DIZ={
 "Créer le 5.1 à partir de la piste stéréo (upmix)",
 "Crear el 5.1 a partir de la pista estéreo (upmix)",
 "5.1 aus der Stereospur erzeugen (Upmix)"
-],
-"Video in H.265 con la qualità consigliata per questa risoluzione ({n}), usando: {motore}.": [
-"H.265 video with the recommended quality for this resolution ({n}), using: {motore}.",
-"Vidéo en H.265 avec la qualité recommandée pour cette résolution ({n}), avec : {motore}.",
-"Vídeo en H.265 con la calidad recomendada para esta resolución ({n}), usando: {motore}.",
-"H.265-Video mit der empfohlenen Qualität für diese Auflösung ({n}), verwendet: {motore}."
 ],
 "Il video è interlacciato: viene deinterlacciato.": [
 "The video is interlaced: it will be deinterlaced.",
@@ -1349,12 +1331,6 @@ const DIZ={
 "No es posible la vista previa de este título.",
 "Für diesen Titel ist keine Vorschau möglich."
 ],
-"I capitoli di un DVD si cambiano nella sezione Video, prima di convertirlo.": [
-"DVD chapters are changed in the Video section, before converting.",
-"Les chapitres d'un DVD se modifient dans la section Vidéo, avant la conversion.",
-"Los capítulos de un DVD se cambian en la sección Vídeo, antes de convertirlo.",
-"Die Kapitel einer DVD änderst du im Bereich Video, vor dem Konvertieren."
-],
 "Anteprima non riuscita: {errore}": [
 "Preview failed: {errore}",
 "Échec de l'aperçu : {errore}",
@@ -1595,12 +1571,6 @@ const DIZ={
 "Capítulos en el nuevo archivo: {n}.",
 "Kapitel in der neuen Datei: {n}."
 ],
-"Nessun lavoro.": [
-"No jobs.",
-"Aucune tâche.",
-"Ningún trabajo.",
-"Keine Aufträge."
-],
 "Un video a cui aggiungere o correggere i capitoli, oppure una cartella che ne contiene. Audio e video non vengono riconvertiti e l'originale resta com'è.": [
 "A video whose chapters you want to add or correct, or a folder containing some. Audio and video are not converted again and the original stays as it is.",
 "Une vidéo dont vous voulez ajouter ou corriger les chapitres, ou un dossier qui en contient. L'audio et la vidéo ne sont pas reconvertis et l'original reste tel quel.",
@@ -1810,12 +1780,6 @@ const DIZ={
 "Ajouter un chapitre ici",
 "Añadir un capítulo aquí",
 "Kapitel hier hinzufügen"
-],
-"Lavori sui capitoli": [
-"Chapter jobs",
-"Tâches sur les chapitres",
-"Trabajos de capítulos",
-"Kapitel-Aufträge"
 ],
 "Fatto": [
 "Done",
@@ -2027,18 +1991,6 @@ const DIZ={
 "Con «Guardar como…» eliges el nombre del archivo nuevo y su carpeta.",
 "Mit „Speichern unter…“ wählst du den Namen der neuen Datei und ihren Ordner."
 ],
-"Converti": [
-"Convert",
-"Convertir",
-"Convertir",
-"Konvertieren"
-],
-"Crea il file": [
-"Create the file",
-"Créer le fichier",
-"Crear el archivo",
-"Datei erstellen"
-],
 "2 volte (consigliato)": [
 "2 times (recommended)",
 "2 fois (recommandé)",
@@ -2086,12 +2038,6 @@ const DIZ={
 "Avec ce programme",
 "Con este programa",
 "Mit diesem Programm"
-],
-"Cosa vuoi fare": [
-"What do you want to do",
-"Que voulez-vous faire",
-"Qué quieres hacer",
-"Was möchtest du tun"
 ],
 "Da {a} a {b} pixel.": [
 "From {a} to {b} pixels.",
@@ -2171,18 +2117,6 @@ const DIZ={
 "Ampliación normal",
 "Normale Vergrößerung"
 ],
-"Ingrandire": [
-"Enlarge",
-"Agrandir",
-"Ampliar",
-"Vergrößern"
-],
-"Ingrandisci": [
-"Enlarge photo",
-"Agrandir la photo",
-"Ampliar la foto",
-"Foto vergrößern"
-],
 "La foto è pronta, ma non sono riuscito a salvarla nella cartella scelta ({motivo}). La trovi nella cartella di lavoro.": [
 "The photo is ready, but I could not save it in the chosen folder ({motivo}). You will find it in the working folder.",
 "La photo est prête, mais je n'ai pas pu l'enregistrer dans le dossier choisi ({motivo}). Vous la trouverez dans le dossier de travail.",
@@ -2261,12 +2195,6 @@ const DIZ={
 "Probando este trocito, puede tardar medio minuto…",
 "Dieser kleine Ausschnitt wird getestet, das kann eine halbe Minute dauern…"
 ],
-"Quanto ingrandire": [
-"How much to enlarge",
-"Agrandissement",
-"Cuánto ampliar",
-"Vergrößerung"
-],
 "Quanto ridurre": [
 "How much to reduce",
 "Réduction",
@@ -2296,18 +2224,6 @@ const DIZ={
 "Ce format n'est pas pris en charge : utilisez JPEG, PNG, WebP, BMP ou TIFF.",
 "Este formato no es compatible: usa JPEG, PNG, WebP, BMP o TIFF.",
 "Dieses Format wird nicht unterstützt: Möglich sind JPEG, PNG, WebP, BMP oder TIFF."
-],
-"Riduci": [
-"Reduce photo",
-"Réduire la photo",
-"Reducir la foto",
-"Foto verkleinern"
-],
-"Ridurre": [
-"Reduce",
-"Réduire",
-"Reducir",
-"Verkleinern"
 ],
 "Scegli di quanto ingrandire la foto.": [
 "Choose how much to enlarge the photo.",
@@ -2464,5 +2380,773 @@ const DIZ={
 "Version Docker : pour la mettre à jour, téléchargez la nouvelle et recréez le conteneur. Les réglages sont conservés.",
 "Versión Docker: para actualizarla, descarga la nueva y vuelve a crear el contenedor. Los ajustes se conservan.",
 "Docker-Version: Lade zum Aktualisieren die neue herunter und erstelle den Container neu. Die Einstellungen bleiben erhalten."
+],
+"Lavoro sulle voci non riuscito: {errore}": [
+"Voice processing failed: {errore}",
+"Échec du traitement des voix : {errore}",
+"Error al procesar las voces: {errore}",
+"Bearbeitung der Stimmen fehlgeschlagen: {errore}"
+],
+"Scegli un film.": [
+"Choose a film.",
+"Choisissez un film.",
+"Elige una película.",
+"Wähle einen Film."
+],
+"Scegli due tracce 5.1 diverse.": [
+"Choose two different 5.1 tracks.",
+"Choisissez deux pistes 5.1 différentes.",
+"Elige dos pistas 5.1 distintas.",
+"Wähle zwei verschiedene 5.1-Spuren."
+],
+"Il film è troppo corto: servono almeno 5 minuti per confrontare le tracce.": [
+"The film is too short: at least 5 minutes are needed to compare the tracks.",
+"Le film est trop court : il faut au moins 5 minutes pour comparer les pistes.",
+"La película es demasiado corta: se necesitan al menos 5 minutos para comparar las pistas.",
+"Der Film ist zu kurz: Für den Vergleich der Spuren sind mindestens 5 Minuten nötig."
+],
+"Prima confronta le due tracce.": [
+"Compare the two tracks first.",
+"Comparez d'abord les deux pistes.",
+"Primero compara las dos pistas.",
+"Vergleiche zuerst die beiden Spuren."
+],
+"Scegli il formato della traccia nuova.": [
+"Choose the format of the new track.",
+"Choisissez le format de la nouvelle piste.",
+"Elige el formato de la pista nueva.",
+"Wähle das Format der neuen Spur."
+],
+"Nel file creato mancano delle tracce.": [
+"Some tracks are missing from the created file.",
+"Il manque des pistes dans le fichier créé.",
+"Faltan pistas en el archivo creado.",
+"In der erstellten Datei fehlen Spuren."
+],
+"Il file creato ha una durata diversa dall'originale.": [
+"The created file has a different length from the original.",
+"Le fichier créé n'a pas la même durée que l'original.",
+"El archivo creado tiene una duración distinta del original.",
+"Die erstellte Datei hat eine andere Länge als das Original."
+],
+"L'audio creato ha degli errori.": [
+"The created audio contains errors.",
+"L'audio créé contient des erreurs.",
+"El audio creado contiene errores.",
+"Der erstellte Ton enthält Fehler."
+],
+"L'audio creato è troppo lontano dalle immagini: alcuni lettori resterebbero muti.": [
+"In the file, the created audio is stored too far from the pictures: some players would stay silent.",
+"Dans le fichier, l'audio créé est trop éloigné des images : certains lecteurs resteraient muets.",
+"En el archivo, el audio creado está demasiado lejos de las imágenes: algunos reproductores se quedarían mudos.",
+"In der Datei liegt der erstellte Ton zu weit von den Bildern entfernt: Manche Player blieben stumm."
+],
+"Creata la traccia «{titolo}». Le tracce originali ci sono ancora.": [
+"Track “{titolo}” created. The original tracks are still there.",
+"Piste « {titolo} » créée. Les pistes originales sont toujours là.",
+"Pista «{titolo}» creada. Las pistas originales siguen ahí.",
+"Spur „{titolo}“ erstellt. Die Originalspuren sind weiterhin vorhanden."
+],
+"Il file creato non si legge.": [
+"The created file cannot be read.",
+"Le fichier créé est illisible.",
+"El archivo creado no se puede leer.",
+"Die erstellte Datei ist nicht lesbar."
+],
+"Il film è cambiato dopo il confronto: scegli di nuovo il file.": [
+"The film has changed since the comparison: choose the file again.",
+"Le film a changé depuis la comparaison : choisissez à nouveau le fichier.",
+"La película ha cambiado después de la comparación: elige de nuevo el archivo.",
+"Der Film wurde nach dem Vergleich geändert: Wähle die Datei erneut."
+],
+"Il film è pronto, ma non sono riuscito a salvarlo nella cartella scelta ({motivo}). Lo trovi nella cartella di lavoro.": [
+"The film is ready, but I couldn't save it in the chosen folder ({motivo}). You'll find it in the work folder.",
+"Le film est prêt, mais je n'ai pas pu l'enregistrer dans le dossier choisi ({motivo}). Vous le trouverez dans le dossier de travail.",
+"La película está lista, pero no pude guardarla en la carpeta elegida ({motivo}). La encontrarás en la carpeta de trabajo.",
+"Der Film ist fertig, konnte aber nicht im gewählten Ordner gespeichert werden ({motivo}). Du findest ihn im Arbeitsordner."
+],
+"I sottotitoli non si possono mettere in un file MKV: non ci sono.": [
+"The subtitles cannot be stored in an MKV file: they were left out.",
+"Les sous-titres ne peuvent pas être placés dans un fichier MKV : ils sont absents.",
+"Los subtítulos no se pueden incluir en un archivo MKV: no están.",
+"Die Untertitel lassen sich nicht in einer MKV-Datei speichern: Sie fehlen."
+],
+"senza perdita": [
+"lossless",
+"sans perte",
+"sin pérdida",
+"verlustfrei"
+],
+"Anche la traccia con musica ed effetti è compressa: la differenza potrebbe non sentirsi.": [
+"The track with music and effects is compressed too: you may not hear a difference.",
+"La piste avec la musique et les effets est elle aussi compressée : la différence pourrait être inaudible.",
+"La pista con música y efectos también está comprimida: puede que no se note la diferencia.",
+"Auch die Spur mit Musik und Effekten ist komprimiert: Der Unterschied ist vielleicht nicht hörbar."
+],
+"Gli effetti Atmos e DTS:X restano solo nella traccia originale.": [
+"Atmos and DTS:X effects remain only in the original track.",
+"Les effets Atmos et DTS:X restent uniquement dans la piste originale.",
+"Los efectos Atmos y DTS:X quedan solo en la pista original.",
+"Atmos- und DTS:X-Effekte bleiben nur in der Originalspur erhalten."
+],
+"Leggo le due tracce…": [
+"Reading the two tracks…",
+"Lecture des deux pistes…",
+"Leyendo las dos pistas…",
+"Beide Spuren werden gelesen…"
+],
+"Misuro di quanto sono sfasate…": [
+"Measuring how far apart they are…",
+"Mesure de leur décalage…",
+"Midiendo su desfase…",
+"Der Zeitversatz wird gemessen…"
+],
+"Cerco i punti da controllare…": [
+"Looking for points to check…",
+"Recherche des passages à vérifier…",
+"Buscando los puntos que conviene revisar…",
+"Stellen zum Prüfen werden gesucht…"
+],
+"Le tracce si possono unire.": [
+"The tracks can be combined.",
+"Les pistes peuvent être réunies.",
+"Las pistas se pueden unir.",
+"Die Spuren lassen sich verbinden."
+],
+"Per un film servono uno o due minuti.": [
+"A film takes one or two minutes.",
+"Il faut une ou deux minutes pour un film.",
+"Una película tarda uno o dos minutos.",
+"Für einen Film dauert es ein bis zwei Minuten."
+],
+"Cambio di ritardo mentre qualcuno parla": [
+"Delay change while someone is speaking",
+"Changement de décalage pendant que quelqu'un parle",
+"Cambio de retardo mientras alguien habla",
+"Änderung des Versatzes, während jemand spricht"
+],
+"Allineamento incerto": [
+"Uncertain alignment",
+"Alignement incertain",
+"Alineación incierta",
+"Unsichere Synchronität"
+],
+"voci": [
+"voices",
+"voix",
+"voces",
+"Stimmen"
+],
+"taglio": [
+"cut",
+"coupe",
+"corte",
+"Schnitt"
+],
+"incerto": [
+"uncertain",
+"incertain",
+"incierto",
+"unsicher"
+],
+"Come nella traccia di partenza": [
+"As in the source track",
+"Comme dans la piste de départ",
+"Como en la pista de partida",
+"Wie in der Ausgangsspur"
+],
+"Creo la traccia nuova": [
+"Creating the new track",
+"Création de la nouvelle piste",
+"Creando la pista nueva",
+"Neue Spur wird erstellt"
+],
+"Unisco la traccia al film": [
+"Adding the track to the film",
+"Ajout de la piste au film",
+"Añadiendo la pista a la película",
+"Spur wird in den Film eingefügt"
+],
+"Controllo il file creato": [
+"Checking the created file",
+"Vérification du fichier créé",
+"Comprobando el archivo creado",
+"Erstellte Datei wird geprüft"
+],
+"Aggiunto ai lavori.": [
+"Added to the jobs.",
+"Ajouté aux tâches.",
+"Añadido a los trabajos.",
+"Zu den Aufträgen hinzugefügt."
+],
+"Le voci da questa traccia": [
+"Voices from this track",
+"Les voix de cette piste",
+"Las voces de esta pista",
+"Stimmen aus dieser Spur"
+],
+"Musica ed effetti da questa traccia": [
+"Music and effects from this track",
+"Musique et effets de cette piste",
+"Música y efectos de esta pista",
+"Musik und Effekte aus dieser Spur"
+],
+"Volume delle voci": [
+"Voice volume",
+"Volume des voix",
+"Volumen de las voces",
+"Lautstärke der Stimmen"
+],
+"Traccia nuova": [
+"New track",
+"Nouvelle piste",
+"Pista nueva",
+"Neue Spur"
+],
+"Traccia di partenza, per confronto": [
+"Source track, for comparison",
+"Piste de départ, pour comparer",
+"Pista de partida, para comparar",
+"Ausgangsspur zum Vergleich"
+],
+"Formato della traccia nuova": [
+"Format of the new track",
+"Format de la nouvelle piste",
+"Formato de la pista nueva",
+"Format der neuen Spur"
+],
+"I capitoli di un DVD si cambiano in «Ridurre un video pesante», fra le altre opzioni.": [
+"To change the chapters of a DVD, use “Shrink a large video”, under More options.",
+"Les chapitres d'un DVD se modifient dans « Réduire une vidéo volumineuse », parmi les autres options.",
+"Los capítulos de un DVD se cambian en «Reducir un vídeo pesado», en Más opciones.",
+"Die Kapitel einer DVD änderst du unter „Ein großes Video verkleinern“ bei den weiteren Optionen."
+],
+"Più fedele all'originale, ma il file resta più grande.": [
+"Closer to the original, but the file stays larger.",
+"Plus fidèle à l'original, mais le fichier reste plus gros.",
+"Más fiel al original, pero el archivo queda más grande.",
+"Näher am Original, aber die Datei bleibt größer."
+],
+"Un buon equilibrio fra qualità e spazio.": [
+"A good balance between quality and space.",
+"Un bon équilibre entre qualité et espace.",
+"Un buen equilibrio entre calidad y espacio.",
+"Ein guter Kompromiss zwischen Qualität und Speicherplatz."
+],
+"Occupa meno, ma in alcune scene la perdita si può notare.": [
+"Takes up less space, but the loss may be visible in some scenes.",
+"Prend moins de place, mais la perte peut se voir dans certaines scènes.",
+"Ocupa menos, pero en algunas escenas la pérdida puede notarse.",
+"Braucht weniger Platz, aber in manchen Szenen kann der Verlust sichtbar sein."
+],
+"Crea il video": [
+"Create the video",
+"Créer la vidéo",
+"Crear el vídeo",
+"Video erstellen"
+],
+"Riduci il video": [
+"Shrink the video",
+"Réduire la vidéo",
+"Reducir el vídeo",
+"Video verkleinern"
+],
+"La risoluzione non cambia.": [
+"The resolution does not change.",
+"La résolution ne change pas.",
+"La resolución no cambia.",
+"Die Auflösung bleibt gleich."
+],
+"Video in H.265 con qualità {n}, usando: {motore}.": [
+"H.265 video with quality {n}, using: {motore}.",
+"Vidéo en H.265 avec la qualité {n}, avec : {motore}.",
+"Vídeo en H.265 con calidad {n}, usando: {motore}.",
+"Video in H.265 mit Qualität {n}, mit: {motore}."
+],
+"Trasformare la traccia stereo in traccia 5.1": [
+"Turn a stereo track into a 5.1 track",
+"Transformer la piste stéréo en piste 5.1",
+"Convertir la pista estéreo en pista 5.1",
+"Stereospur in 5.1-Spur umwandeln"
+],
+"Un concerto o un film con audio a 2 canali suonerà da tutte le casse.": [
+"A concert or film with 2-channel audio will play from all your speakers.",
+"Un concert ou un film avec un son à 2 canaux sortira de toutes les enceintes.",
+"Un concierto o una película con audio de 2 canales sonará por todos los altavoces.",
+"Ein Konzert oder Film mit 2-Kanal-Ton klingt dann aus allen Lautsprechern."
+],
+"Mettere le voci italiane sull’audio originale": [
+"Put the dubbed voices on the original audio",
+"Mettre les voix françaises sur l'audio original",
+"Poner las voces en español sobre el audio original",
+"Deutsche Stimmen auf den Originalton legen"
+],
+"Il film ha due tracce 5.1: tieni il doppiaggio, con musica ed effetti dell’altra.": [
+"The film has two 5.1 tracks: keep the dub, with the music and effects of the other one.",
+"Le film a deux pistes 5.1 : gardez le doublage, avec la musique et les effets de l'autre.",
+"La película tiene dos pistas 5.1: conserva el doblaje, con la música y los efectos de la otra.",
+"Der Film hat zwei 5.1-Spuren: Behalte die Synchronisation, mit Musik und Effekten der anderen."
+],
+"Ridurre un video pesante": [
+"Shrink a large video",
+"Réduire une vidéo volumineuse",
+"Reducir un vídeo pesado",
+"Ein großes Video verkleinern"
+],
+"Stessa risoluzione, meno spazio su disco. Anche partendo da un DVD.": [
+"Same resolution, less disk space. Also from a DVD.",
+"Même résolution, moins d'espace sur le disque. Aussi à partir d'un DVD.",
+"La misma resolución, menos espacio en disco. También a partir de un DVD.",
+"Gleiche Auflösung, weniger Speicherplatz. Auch von einer DVD."
+],
+"Aggiungere i capitoli": [
+"Add chapters",
+"Ajouter des chapitres",
+"Añadir capítulos",
+"Kapitel hinzufügen"
+],
+"Per saltare da un brano all’altro. Il video non cambia.": [
+"To jump from one song to the next. The video does not change.",
+"Pour passer d'un morceau à l'autre. La vidéo ne change pas.",
+"Para saltar de una canción a otra. El vídeo no cambia.",
+"Um von einem Stück zum nächsten zu springen. Das Video bleibt unverändert."
+],
+"Ingrandire o ridurre una foto": [
+"Enlarge or reduce a photo",
+"Agrandir ou réduire une photo",
+"Ampliar o reducir una foto",
+"Ein Foto vergrößern oder verkleinern"
+],
+"Per stamparla più grande o per farla pesare meno.": [
+"To print it larger or make the file smaller.",
+"Pour l'imprimer en plus grand ou l'alléger.",
+"Para imprimirla más grande o para que pese menos.",
+"Um es größer zu drucken oder die Datei zu verkleinern."
+],
+"Inizio": [
+"Home",
+"Accueil",
+"Inicio",
+"Start"
+],
+"sperimentale": [
+"experimental",
+"expérimental",
+"experimental",
+"experimentell"
+],
+"In questo file non ci sono due tracce 5.1: qui servono un film con il doppiaggio e un’altra lingua, tutti e due in 5.1.": [
+"This file does not have two 5.1 tracks: you need a film with the dub and another language, both in 5.1.",
+"Ce fichier ne contient pas deux pistes 5.1 : il faut un film avec le doublage et une autre langue, tous deux en 5.1.",
+"Este archivo no tiene dos pistas 5.1: hace falta una película con el doblaje y otro idioma, ambos en 5.1.",
+"Diese Datei hat keine zwei 5.1-Spuren: Du brauchst einen Film mit der Synchronisation und einer weiteren Sprache, beide in 5.1."
+],
+"traccia {n}": [
+"track {n}",
+"piste {n}",
+"pista {n}",
+"Spur {n}"
+],
+"Voci: {voci}. Musica ed effetti: {base}.": [
+"Voices: {voci}. Music and effects: {base}.",
+"Voix : {voci}. Musique et effets : {base}.",
+"Voces: {voci}. Música y efectos: {base}.",
+"Stimmen: {voci}. Musik und Effekte: {base}."
+],
+"Prima allinea le tracce, al passo 2.": [
+"First align the tracks, in step 2.",
+"Alignez d'abord les pistes, à l'étape 2.",
+"Primero alinea las pistas, en el paso 2.",
+"Gleiche zuerst die Spuren in Schritt 2 ab."
+],
+"Il risultato è un film MKV nuovo. Video e sottotitoli restano come sono.": [
+"The result is a new MKV film. The video and subtitles stay as they are.",
+"Le résultat est un nouveau film MKV. La vidéo et les sous-titres restent tels quels.",
+"El resultado es una película MKV nueva. El vídeo y los subtítulos se quedan como están.",
+"Das Ergebnis ist ein neuer MKV-Film. Video und Untertitel bleiben unverändert."
+],
+"Mostrali tutti ({n})": [
+"Show all ({n})",
+"Tout afficher ({n})",
+"Mostrar todos ({n})",
+"Alle anzeigen ({n})"
+],
+"Cosa vuoi fare?": [
+"What do you want to do?",
+"Que voulez-vous faire ?",
+"¿Qué quieres hacer?",
+"Was möchtest du tun?"
+],
+"Tutto quello che il programma sta facendo o ha finito.": [
+"Everything the program is doing or has finished.",
+"Tout ce que le programme est en train de faire ou a terminé.",
+"Todo lo que el programa está haciendo o ha terminado.",
+"Alles, was das Programm gerade macht oder fertiggestellt hat."
+],
+"Scegli il file": [
+"Choose the file",
+"Choisissez le fichier",
+"Elige el archivo",
+"Datei wählen"
+],
+"Quanto?": [
+"How much?",
+"De combien ?",
+"¿Cuánto?",
+"Wie stark?"
+],
+"Salva": [
+"Save",
+"Enregistrer",
+"Guardar",
+"Speichern"
+],
+"Altre opzioni": [
+"More options",
+"Autres options",
+"Más opciones",
+"Weitere Optionen"
+],
+"(effetto)": [
+"(effect)",
+"(effet)",
+"(efecto)",
+"(Effekt)"
+],
+"Un film con due tracce audio 5.1, per esempio italiano e inglese, oppure una cartella che ne contiene. L'originale resta com'è.": [
+"A film with two 5.1 audio tracks, such as a dub and English, or a folder containing some. The original stays as it is.",
+"Un film avec deux pistes audio 5.1, par exemple français et anglais, ou un dossier qui en contient. L'original reste tel quel.",
+"Una película con dos pistas de audio 5.1, por ejemplo español e inglés, o una carpeta que las contenga. El original queda como está.",
+"Ein Film mit zwei 5.1-Tonspuren, zum Beispiel Deutsch und Englisch, oder ein Ordner mit solchen Filmen. Das Original bleibt unverändert."
+],
+"Stai usando i volumi scelti da te, in «Altre opzioni».": [
+"You are using the volumes you set in “More options”.",
+"Vous utilisez les volumes que vous avez réglés dans « Autres options ».",
+"Estás usando los volúmenes que elegiste en «Más opciones».",
+"Du verwendest deine eigenen Lautstärken aus „Weitere Optionen“."
+],
+"Ascolta 30 secondi a partire da": [
+"Listen to 30 seconds starting at",
+"Écouter 30 secondes à partir de",
+"Escuchar 30 segundos a partir de",
+"30 Sekunden anhören ab"
+],
+"Ascolta l'anteprima": [
+"Listen to the preview",
+"Écouter l'aperçu",
+"Escuchar la vista previa",
+"Vorschau anhören"
+],
+"Crea il file 5.1": [
+"Create the 5.1 file",
+"Créer le fichier 5.1",
+"Crear el archivo 5.1",
+"5.1-Datei erstellen"
+],
+"(traccia originale, volume dei canali, copertina)": [
+"(original track, channel volumes, cover art)",
+"(piste originale, volume des canaux, pochette)",
+"(pista original, volumen de los canales, carátula)",
+"(Originalspur, Kanallautstärke, Cover)"
+],
+"Volume dei canali": [
+"Channel volumes",
+"Volume des canaux",
+"Volumen de los canales",
+"Lautstärke der Kanäle"
+],
+"Informazioni sul file": [
+"File information",
+"Informations sur le fichier",
+"Información del archivo",
+"Dateiinformationen"
+],
+"Controlla e ascolta": [
+"Check and listen",
+"Vérifiez et écoutez",
+"Comprueba y escucha",
+"Prüfen und anhören"
+],
+"Allinea le tracce": [
+"Align the tracks",
+"Aligner les pistes",
+"Alinear las pistas",
+"Spuren abgleichen"
+],
+"Crea il film": [
+"Create the film",
+"Créer le film",
+"Crear la película",
+"Film erstellen"
+],
+"(tracce, volume delle voci, formato)": [
+"(tracks, voice volume, format)",
+"(pistes, volume des voix, format)",
+"(pistas, volumen de las voces, formato)",
+"(Spuren, Lautstärke der Stimmen, Format)"
+],
+"Su molti impianti il FLAC arriva solo in stereo, con le casse posteriori mute: prima provalo sul tuo.": [
+"On many systems FLAC arrives only in stereo, with silent rear speakers: try it on yours first.",
+"Sur beaucoup d'installations, le FLAC n'arrive qu'en stéréo, avec les enceintes arrière muettes : essayez-le d'abord sur la vôtre.",
+"En muchos equipos el FLAC llega solo en estéreo, con los altavoces traseros mudos: pruébalo antes en el tuyo.",
+"Bei vielen Anlagen kommt FLAC nur in Stereo an und die hinteren Lautsprecher bleiben stumm: Probiere es zuerst auf deiner aus."
+],
+"Quanto vuoi ridurlo?": [
+"How much do you want to shrink it?",
+"De combien voulez-vous la réduire ?",
+"¿Cuánto quieres reducirlo?",
+"Wie stark möchtest du es verkleinern?"
+],
+"Da dove prendo i titoli?": [
+"Where should the titles come from?",
+"Où trouver les titres ?",
+"¿De dónde saco los títulos?",
+"Woher kommen die Titel?"
+],
+"Più qualità": [
+"Higher quality",
+"Plus de qualité",
+"Más calidad",
+"Mehr Qualität"
+],
+"Consigliato": [
+"Recommended",
+"Recommandé",
+"Recomendado",
+"Empfohlen"
+],
+"File più piccolo": [
+"Smaller file",
+"Fichier plus petit",
+"Archivo más pequeño",
+"Kleinere Datei"
+],
+"Stai usando le impostazioni scelte da te, in «Altre opzioni».": [
+"You are using the settings you chose in “More options”.",
+"Vous utilisez les réglages que vous avez choisis dans « Autres options ».",
+"Estás usando los ajustes que elegiste en «Más opciones».",
+"Du verwendest deine eigenen Einstellungen aus „Weitere Optionen“."
+],
+"Crea il file con i capitoli": [
+"Create the file with chapters",
+"Créer le fichier avec les chapitres",
+"Crear el archivo con los capítulos",
+"Datei mit Kapiteln erstellen"
+],
+"(audio, capitoli, sottotitoli, qualità precisa)": [
+"(audio, chapters, subtitles, exact quality)",
+"(audio, chapitres, sous-titres, qualité précise)",
+"(audio, capítulos, subtítulos, calidad exacta)",
+"(Ton, Kapitel, Untertitel, genaue Qualität)"
+],
+"Audio, sottotitoli e qualità": [
+"Audio, subtitles and quality",
+"Audio, sous-titres et qualité",
+"Audio, subtítulos y calidad",
+"Ton, Untertitel und Qualität"
+],
+"Più piccola": [
+"Smaller",
+"Plus petite",
+"Más pequeña",
+"Kleiner"
+],
+"Crea la foto": [
+"Create the photo",
+"Créer la photo",
+"Crear la foto",
+"Foto erstellen"
+],
+"La foto nuova sarà di {misura}.": [
+"The new photo will be {misura}.",
+"La nouvelle photo fera {misura}.",
+"La foto nueva será de {misura}.",
+"Das neue Foto wird {misura} groß."
+],
+"Le due tracce sono diverse: qui c’è solo quella delle voci": [
+"The two tracks are different: here only the voice track is used",
+"Les deux pistes sont différentes : ici, seule celle des voix est utilisée",
+"Las dos pistas son diferentes: aquí solo se usa la de las voces",
+"Die beiden Spuren sind verschieden: Hier wird nur die Spur mit den Stimmen verwendet"
+],
+"audio diverso": [
+"different audio",
+"audio différent",
+"audio diferente",
+"anderer Ton"
+],
+"Guarda e ascolta l’anteprima": [
+"Watch and listen to the preview",
+"Regarder et écouter l'aperçu",
+"Ver y escuchar la vista previa",
+"Vorschau ansehen und anhören"
+],
+"Guarda e ascolta 30 secondi a partire da": [
+"Watch and listen to 30 seconds starting at",
+"Regarder et écouter 30 secondes à partir de",
+"Ver y escuchar 30 segundos a partir de",
+"30 Sekunden ansehen und anhören ab"
+],
+"Traccia di partenza": [
+"Source track",
+"Piste de départ",
+"Pista de partida",
+"Ausgangsspur"
+],
+"Controlla che le voci vadano a tempo con le labbra. Con i due pulsanti cambi l’audio restando nella stessa scena.": [
+"Check that the voices match the lips. The two buttons switch the audio while staying in the same scene.",
+"Vérifiez que les voix correspondent aux lèvres. Les deux boutons changent le son en restant dans la même scène.",
+"Comprueba que las voces vayan a la par de los labios. Los dos botones cambian el audio sin salir de la escena.",
+"Prüfe, ob die Stimmen zu den Lippenbewegungen passen. Mit den beiden Tasten wechselst du den Ton, ohne die Szene zu verlassen."
+],
+"Le due tracce non si somigliano abbastanza: forse sono versioni diverse del film. Qui non posso unirle: ti conviene tenere la traccia con il doppiaggio così com'è.": [
+"The two tracks are not similar enough: they may be different versions of the film. I can't combine them here: it's best to keep the dubbed track as it is.",
+"Les deux pistes ne se ressemblent pas assez : ce sont peut-être des versions différentes du film. Je ne peux pas les réunir ici : mieux vaut garder la piste doublée telle quelle.",
+"Las dos pistas no se parecen lo suficiente: quizá son versiones distintas de la película. Aquí no puedo unirlas: es mejor dejar la pista doblada como está.",
+"Die beiden Spuren ähneln sich nicht genug: Vielleicht sind es verschiedene Fassungen des Films. Hier kann ich sie nicht verbinden: Behalte am besten die synchronisierte Spur, wie sie ist."
+],
+"Le due tracce non restano allineate: forse hanno una velocità o un montaggio diversi. Qui non posso unirle: ti conviene tenere la traccia con il doppiaggio così com'è.": [
+"The two tracks do not stay aligned: they may have a different speed or editing. I can't combine them here: it's best to keep the dubbed track as it is.",
+"Les deux pistes ne restent pas alignées : la vitesse ou le montage sont peut-être différents. Je ne peux pas les réunir ici : mieux vaut garder la piste doublée telle quelle.",
+"Las dos pistas no se mantienen alineadas: quizá tienen otra velocidad u otro montaje. Aquí no puedo unirlas: es mejor dejar la pista doblada como está.",
+"Die beiden Spuren bleiben nicht synchron: Vielleicht unterscheiden sich Geschwindigkeit oder Schnitt. Hier kann ich sie nicht verbinden: Behalte am besten die synchronisierte Spur, wie sie ist."
+],
+"Prima guarda l'anteprima del punto da correggere.": [
+"First watch the preview of the point to correct.",
+"Regardez d'abord l'aperçu du passage à corriger.",
+"Primero mira la vista previa del punto que quieres corregir.",
+"Sieh dir zuerst die Vorschau der Stelle an, die korrigiert werden soll."
+],
+"Le due tracce non erano a tempo in tutto il film: le ho riallineate.": [
+"The two tracks were not in time throughout the film: I have realigned them.",
+"Les deux pistes n'étaient pas synchronisées sur tout le film : je les ai réalignées.",
+"Las dos pistas no iban a la par en toda la película: las he vuelto a alinear.",
+"Die beiden Spuren waren nicht im ganzen Film synchron: Ich habe sie neu ausgerichtet."
+],
+"Le due tracce sono a tempo per tutto il film.": [
+"The two tracks are in time throughout the film.",
+"Les deux pistes sont synchronisées sur tout le film.",
+"Las dos pistas van a la par en toda la película.",
+"Die beiden Spuren sind im ganzen Film synchron."
+],
+"Dove l’altra lingua si sarebbe sentita sotto le voci ho messo per intero la traccia con le voci. Punti sistemati: {n}, in tutto {tempo}.": [
+"Where the other language would have been heard under the voices, I used the whole track with the voices. Points fixed: {n}, {tempo} in total.",
+"Là où l'autre langue se serait entendue sous les voix, j'ai utilisé toute la piste avec les voix. Passages corrigés : {n}, {tempo} au total.",
+"Donde el otro idioma se habría oído por debajo de las voces, he usado entera la pista con las voces. Puntos arreglados: {n}, {tempo} en total.",
+"Wo die andere Sprache unter den Stimmen zu hören gewesen wäre, habe ich die ganze Spur mit den Stimmen verwendet. Behobene Stellen: {n}, insgesamt {tempo}."
+],
+"Consiglio:": [
+"Advice:",
+"Conseil :",
+"Consejo:",
+"Empfehlung:"
+],
+"in quasi metà del film dovrei usare comunque la traccia con le voci così com’è, quindi il miglioramento sarebbe piccolo. Ti conviene tenere quella originale.": [
+"for much of the film I would have to use the track with the voices as it is anyway, so the improvement would be small. It's best to keep the original one.",
+"pour une grande partie du film, je devrais de toute façon utiliser la piste avec les voix telle quelle : l'amélioration serait faible. Mieux vaut garder l'originale.",
+"en gran parte de la película tendría que usar igualmente la pista con las voces como está, así que la mejora sería pequeña. Es mejor dejar la original.",
+"in einem großen Teil des Films müsste ich ohnehin die Spur mit den Stimmen unverändert verwenden, die Verbesserung wäre also gering. Behalte am besten die Originalspur."
+],
+"le due tracce sono mixate in modo diverso e qualche effetto potrebbe sentirsi doppio. Guarda l’anteprima in più punti: se senti un’eco, tieni la traccia originale.": [
+"the two tracks are mixed differently and some effects may sound doubled. Watch the preview at several points: if you hear an echo, keep the original track.",
+"les deux pistes sont mixées différemment et certains effets peuvent sembler doublés. Regardez l'aperçu à plusieurs endroits : si vous entendez un écho, gardez la piste originale.",
+"las dos pistas están mezcladas de forma distinta y algún efecto podría oírse doble. Mira la vista previa en varios puntos: si oyes un eco, deja la pista original.",
+"die beiden Spuren sind unterschiedlich abgemischt, manche Effekte können doppelt klingen. Sieh dir die Vorschau an mehreren Stellen an: Wenn du ein Echo hörst, behalte die Originalspur."
+],
+"il confronto è poco sicuro. Guarda l’anteprima in più punti prima di creare il film.": [
+"the comparison is not very reliable. Watch the preview at several points before creating the film.",
+"la comparaison est peu fiable. Regardez l'aperçu à plusieurs endroits avant de créer le film.",
+"la comparación es poco segura. Mira la vista previa en varios puntos antes de crear la película.",
+"der Vergleich ist wenig zuverlässig. Sieh dir die Vorschau an mehreren Stellen an, bevor du den Film erstellst."
+],
+"guarda i punti da controllare qui sotto. Se vanno bene, puoi creare il film.": [
+"look at the points to check below. If they are fine, you can create the film.",
+"regardez les passages à vérifier ci-dessous. S'ils vous conviennent, vous pouvez créer le film.",
+"mira los puntos que hay que comprobar aquí abajo. Si están bien, puedes crear la película.",
+"sieh dir unten die zu prüfenden Stellen an. Wenn sie in Ordnung sind, kannst du den Film erstellen."
+],
+"non ho trovato altri problemi, puoi creare il film.": [
+"I found no other problems, you can create the film.",
+"je n'ai pas trouvé d'autres problèmes, vous pouvez créer le film.",
+"no he encontrado más problemas, puedes crear la película.",
+"ich habe keine weiteren Probleme gefunden, du kannst den Film erstellen."
+],
+"L’altra lingua usciva anche dalle altre casse: qui c’è solo la traccia con le voci": [
+"The other language also came from the other speakers: here there is only the track with the voices",
+"L'autre langue sortait aussi des autres enceintes : ici, il n'y a que la piste avec les voix",
+"El otro idioma salía también por los demás altavoces: aquí solo está la pista con las voces",
+"Die andere Sprache kam auch aus den anderen Lautsprechern: Hier läuft nur die Spur mit den Stimmen"
+],
+"Punti da controllare: premi un pulsante per vederlo.": [
+"Points to check: press a button to watch one.",
+"Passages à vérifier : appuyez sur un bouton pour en voir un.",
+"Puntos que hay que comprobar: pulsa un botón para verlo.",
+"Zu prüfende Stellen: Drücke auf eine Taste, um sie anzusehen."
+],
+"Punti già sistemati dal programma ({n})": [
+"Points already fixed by the program ({n})",
+"Passages déjà corrigés par le programme ({n})",
+"Puntos ya arreglados por el programa ({n})",
+"Vom Programm bereits behobene Stellen ({n})"
+],
+"Qui sento ancora l’altra lingua: correggi": [
+"I still hear the other language here: fix it",
+"J'entends encore l'autre langue ici : corriger",
+"Aquí todavía oigo el otro idioma: corregir",
+"Hier höre ich noch die andere Sprache: korrigieren"
+],
+"Togli la correzione": [
+"Remove the fix",
+"Retirer la correction",
+"Quitar la corrección",
+"Korrektur entfernen"
+],
+"In questi 30 secondi c’è solo la traccia con le voci.": [
+"In these 30 seconds there is only the track with the voices.",
+"Pendant ces 30 secondes, il n'y a que la piste avec les voix.",
+"En estos 30 segundos solo está la pista con las voces.",
+"In diesen 30 Sekunden läuft nur die Spur mit den Stimmen."
+],
+"Se una scena è parlata nell’altra lingua, premi «Traccia di partenza»: se lo è anche lì, quella scena non è mai stata doppiata.": [
+"If a scene is spoken in the other language, press “Source track”: if it is there too, that scene was never dubbed.",
+"Si une scène est parlée dans l'autre langue, appuyez sur « Piste de départ » : si c'est aussi le cas là, cette scène n'a jamais été doublée.",
+"Si una escena está hablada en el otro idioma, pulsa «Pista de partida»: si allí también lo está, esa escena nunca se dobló.",
+"Wenn eine Szene in der anderen Sprache gesprochen wird, drücke auf „Ausgangsspur“: Ist es dort auch so, wurde diese Szene nie synchronisiert."
+],
+"Tracce audio da mettere nel film nuovo:": [
+"Audio tracks to put in the new film:",
+"Pistes audio à mettre dans le nouveau film :",
+"Pistas de audio que incluir en la película nueva:",
+"Audiospuren für den neuen Film:"
+],
+"Traccia nuova, {formato} (c’è sempre)": [
+"New track, {formato} (always included)",
+"Nouvelle piste, {formato} (toujours incluse)",
+"Pista nueva, {formato} (siempre incluida)",
+"Neue Spur, {formato} (immer dabei)"
+],
+"Le tracce senza spunta non ci saranno nel film nuovo. Conserva il film di partenza finché non hai controllato quello nuovo.": [
+"Unticked tracks will not be in the new film. Keep the source film until you have checked the new one.",
+"Les pistes non cochées ne seront pas dans le nouveau film. Gardez le film de départ tant que vous n'avez pas vérifié le nouveau.",
+"Las pistas sin marcar no estarán en la película nueva. Conserva la película de partida hasta que hayas comprobado la nueva.",
+"Nicht angehakte Spuren sind im neuen Film nicht enthalten. Behalte den Ausgangsfilm, bis du den neuen geprüft hast."
+],
+"Le tracce audio che hai tolto andranno perse per sempre.": [
+"The audio tracks you removed will be lost forever.",
+"Les pistes audio que vous avez retirées seront perdues définitivement.",
+"Las pistas de audio que has quitado se perderán para siempre.",
+"Die entfernten Audiospuren gehen endgültig verloren."
+],
+"Scegli di nuovo le tracce da tenere.": [
+"Choose the tracks to keep again.",
+"Choisissez à nouveau les pistes à garder.",
+"Vuelve a elegir las pistas que quieres conservar.",
+"Wähle die Spuren, die du behalten möchtest, erneut aus."
+],
+"Creata la traccia «{titolo}». Nel film nuovo ci sono solo le tracce che hai scelto.": [
+"Track “{titolo}” created. The new film contains only the tracks you chose.",
+"Piste « {titolo} » créée. Le nouveau film ne contient que les pistes que vous avez choisies.",
+"Pista «{titolo}» creada. En la película nueva solo están las pistas que has elegido.",
+"Spur „{titolo}“ erstellt. Der neue Film enthält nur die Spuren, die du ausgewählt hast."
 ]
 };

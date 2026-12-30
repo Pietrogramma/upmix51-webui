@@ -86,6 +86,27 @@ def titoli_dvd(cartella):
     return titoli
 
 
+def lettura_vietata(file):
+    """Con un disco originale nel lettore, Windows rifiuta la lettura dei settori cifrati: lo dice solo il suo codice d'errore."""
+    if os.name != "nt":
+        return False
+    import ctypes
+    from ctypes import wintypes as w
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    k.CreateFileW.argtypes = [w.LPCWSTR, w.DWORD, w.DWORD, w.LPVOID, w.DWORD, w.DWORD, w.HANDLE]
+    k.CreateFileW.restype = w.HANDLE
+    k.ReadFile.argtypes = [w.HANDLE, w.LPVOID, w.DWORD, ctypes.POINTER(w.DWORD), w.LPVOID]
+    k.CloseHandle.argtypes = [w.HANDLE]
+    h = k.CreateFileW(str(file), 0x80000000, 1, None, 3, 0, None)
+    if h in (None, w.HANDLE(-1).value):
+        return False
+    try:
+        ok = k.ReadFile(h, ctypes.create_string_buffer(2048), 2048, ctypes.byref(w.DWORD()), None)
+        return not ok and 0x80030305 <= ctypes.get_last_error() & 0xFFFFFFFF <= 0x8003030A  # errori CSS di Windows
+    finally:
+        k.CloseHandle(h)
+
+
 def dvd_protetto(cartella, vts):
     """Guarda se i settori video sono cifrati: in quel caso la conversione darebbe un video rovinato."""
     try:
@@ -97,6 +118,8 @@ def dvd_protetto(cartella, vts):
                 if b[14:17] == b"\0\0\1" and b[17] in (0xBD, 0xC0, 0xE0) and b[20] & 0x30:
                     return True
     except OSError as err:
+        if lettura_vietata(cartella / f"VTS_{vts:02d}_1.VOB"):
+            return True
         raise Errore("Non riesco a leggere il DVD: {errore}", errore=str(err.strerror or err))
     return False
 
@@ -620,7 +643,7 @@ def accoda(r):
     info = analizza(sorgente, titolo)
     solo = r.get("solo_capitoli") is True
     if solo and info["dvd"]:
-        raise Errore("I capitoli di un DVD si cambiano nella sezione Video, prima di convertirlo.")
+        raise Errore("I capitoli di un DVD si cambiano in «Ridurre un video pesante», fra le altre opzioni.")
     # se i capitoli sbagliati vengono sostituiti, non c'è nulla da confermare
     if info["conferma"] and r.get("confermato") is not True and (info["dvd"] or r.get("capitoli") is None):
         raise Errore("I capitoli non corrispondono alla durata: serve la tua conferma.")

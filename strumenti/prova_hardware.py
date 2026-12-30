@@ -34,7 +34,7 @@ i = V.analizza(T / "src/a.mkv")["audio"][0]["indice"]
 
 
 def lavoro(aspetta=True):
-    ident = V.accoda({"percorso": str(T / "src/a.mkv"), "dest": str(T / "out"), "motore": "auto", "motore_cq": "amf", "cq": 24, "audio": [{"indice": i, "modo": "copia"}]})["id"]
+    ident = V.accoda({"percorso": str(T / "src/a.mkv"), "dest": str(T / "out"), "motore": "auto", "motore_cq": "amf", "cq": 24, "se_esiste": "nuovo", "audio": [{"indice": i, "modo": "copia"}]})["id"]
     l = next(x for x in V.lavori if x["id"] == ident)
     fine = time.time() + 60
     while aspetta and l["stato"] in ("attesa", *V.IN_CORSO) and time.time() < fine: time.sleep(.1)

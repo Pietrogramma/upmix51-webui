@@ -19,10 +19,10 @@
 
 | Your system | File | How to start |
 |---|---|---|
-| Windows 10/11, installer | `Upmix51-Setup-1.10.0.exe` | Double-click it and follow the steps |
-| Windows 10/11, portable | `Upmix51-Portable-1.10.0.zip` | Extract the whole zip, open the folder, start `Upmix51.exe`. Nothing is installed |
-| Linux, installer | `upmix51_1.10.0_amd64.deb` | Debian, Ubuntu, Mint: `sudo apt install ./upmix51_1.10.0_amd64.deb` |
-| Linux, portable | `Upmix51-Linux-Portable-1.10.0.tar.xz` | Any recent 64-bit distribution: extract it and start `Upmix51` |
+| Windows 10/11, installer | `Upmix51-Setup-1.11.0.exe` | Double-click it and follow the steps |
+| Windows 10/11, portable | `Upmix51-Portable-1.11.0.zip` | Extract the whole zip, open the folder, start `Upmix51.exe`. Nothing is installed |
+| Linux, installer | `upmix51_1.11.0_amd64.deb` | Debian, Ubuntu, Mint: `sudo apt install ./upmix51_1.11.0_amd64.deb` |
+| Linux, portable | `Upmix51-Linux-Portable-1.11.0.tar.xz` | Any recent 64-bit distribution: extract it and start `Upmix51` |
 | NAS or server | Docker | See [Docker](#docker-en) below |
 
 All files are in [Releases](https://github.com/Pietrogramma/upmix51-webui/releases/latest).
@@ -34,6 +34,7 @@ Windows may show "Windows protected your PC", because the program does not have 
 ### What it does
 
 - **Audio 5.1** – adds a Dolby Digital 5.1 track made from the original stereo; the video is copied untouched. 30-second preview, per-channel volume, cover search.
+- **Dubbed voices on the original audio (experimental)** – for films with two 5.1 tracks: keeps the dub, with the music and effects of the other track. It aligns the tracks, fixes the points where the other language would be heard, gives advice and shows a video preview. You choose which tracks to keep.
 - **Video H.265** – makes videos smaller, using the graphics card when possible or the processor. Also reads the VIDEO_TS folder of an unprotected DVD.
 - **Chapters** – adds or corrects chapters from a track list, a file or an online search.
 - **Photos** – enlarges 2x or 4x with an artificial-intelligence model that runs on your computer, or reduces.
@@ -83,10 +84,10 @@ Upmix51 is [MIT](LICENSE). The packages also contain FFmpeg (GPL v3), Qt on Linu
 
 | Il tuo sistema | File | Come si avvia |
 |---|---|---|
-| Windows 10/11, da installare | `Upmix51-Setup-1.10.0.exe` | Doppio clic e segui i passaggi |
-| Windows 10/11, portable | `Upmix51-Portable-1.10.0.zip` | Estrai tutto lo zip, apri la cartella e avvia `Upmix51.exe`. Non si installa nulla |
-| Linux, da installare | `upmix51_1.10.0_amd64.deb` | Debian, Ubuntu, Mint: `sudo apt install ./upmix51_1.10.0_amd64.deb` |
-| Linux, portable | `Upmix51-Linux-Portable-1.10.0.tar.xz` | Qualsiasi distribuzione recente a 64 bit: estrai e avvia `Upmix51` |
+| Windows 10/11, da installare | `Upmix51-Setup-1.11.0.exe` | Doppio clic e segui i passaggi |
+| Windows 10/11, portable | `Upmix51-Portable-1.11.0.zip` | Estrai tutto lo zip, apri la cartella e avvia `Upmix51.exe`. Non si installa nulla |
+| Linux, da installare | `upmix51_1.11.0_amd64.deb` | Debian, Ubuntu, Mint: `sudo apt install ./upmix51_1.11.0_amd64.deb` |
+| Linux, portable | `Upmix51-Linux-Portable-1.11.0.tar.xz` | Qualsiasi distribuzione recente a 64 bit: estrai e avvia `Upmix51` |
 | NAS o server | Docker | Vedi [Docker](#docker-it) qui sotto |
 
 Tutti i file sono in [Releases](https://github.com/Pietrogramma/upmix51-webui/releases/latest).
@@ -98,6 +99,7 @@ Windows può mostrare «PC protetto da Windows», perché il programma non ha un
 ### Che cosa fa
 
 - **Audio 5.1** – aggiunge una traccia Dolby Digital 5.1 ricavata dallo stereo originale; il video viene copiato com'è. Anteprima di 30 secondi, volume di ogni canale, ricerca della copertina.
+- **Voci italiane sull'audio originale (sperimentale)** – per i film con due tracce 5.1: tiene il doppiaggio, con musica ed effetti dell'altra traccia. Allinea le tracce, sistema i punti in cui si sentirebbe l'altra lingua, dà un consiglio e mostra un'anteprima video. Scegli tu quali tracce tenere.
 - **Video H.265** – riduce le dimensioni dei video, con la scheda video quando è possibile o con il processore. Legge anche la cartella VIDEO_TS di un DVD non protetto.
 - **Capitoli** – aggiunge o corregge i capitoli da una scaletta, da un file o da una ricerca in rete.
 - **Foto** – ingrandisce 2x o 4x con un modello di intelligenza artificiale che lavora sul tuo computer, oppure riduce.
@@ -147,10 +149,10 @@ Upmix51 è [MIT](LICENSE). I pacchetti contengono anche FFmpeg (GPL v3), Qt su L
 
 | Votre système | Fichier | Comment démarrer |
 |---|---|---|
-| Windows 10/11, à installer | `Upmix51-Setup-1.10.0.exe` | Double-cliquez et suivez les étapes |
-| Windows 10/11, portable | `Upmix51-Portable-1.10.0.zip` | Extrayez tout le zip, ouvrez le dossier, lancez `Upmix51.exe`. Rien n'est installé |
-| Linux, à installer | `upmix51_1.10.0_amd64.deb` | Debian, Ubuntu, Mint : `sudo apt install ./upmix51_1.10.0_amd64.deb` |
-| Linux, portable | `Upmix51-Linux-Portable-1.10.0.tar.xz` | Toute distribution récente 64 bits : extrayez et lancez `Upmix51` |
+| Windows 10/11, à installer | `Upmix51-Setup-1.11.0.exe` | Double-cliquez et suivez les étapes |
+| Windows 10/11, portable | `Upmix51-Portable-1.11.0.zip` | Extrayez tout le zip, ouvrez le dossier, lancez `Upmix51.exe`. Rien n'est installé |
+| Linux, à installer | `upmix51_1.11.0_amd64.deb` | Debian, Ubuntu, Mint : `sudo apt install ./upmix51_1.11.0_amd64.deb` |
+| Linux, portable | `Upmix51-Linux-Portable-1.11.0.tar.xz` | Toute distribution récente 64 bits : extrayez et lancez `Upmix51` |
 | NAS ou serveur | Docker | Voir [Docker](#docker-fr) ci-dessous |
 
 Tous les fichiers sont dans [Releases](https://github.com/Pietrogramma/upmix51-webui/releases/latest).
@@ -162,6 +164,7 @@ Windows peut afficher « Windows a protégé votre ordinateur », car le program
 ### Fonctions
 
 - **Audio 5.1** – ajoute une piste Dolby Digital 5.1 tirée de la stéréo d'origine ; la vidéo est copiée telle quelle. Aperçu de 30 secondes, volume de chaque canal, recherche de pochette.
+- **Voix françaises sur l'audio original (expérimental)** – pour les films avec deux pistes 5.1 : garde le doublage, avec la musique et les effets de l'autre piste. Aligne les pistes, corrige les passages où l'autre langue s'entendrait, donne un conseil et montre un aperçu vidéo. Vous choisissez les pistes à garder.
 - **Vidéo H.265** – réduit la taille des vidéos, avec la carte graphique si possible ou le processeur. Lit aussi le dossier VIDEO_TS d'un DVD non protégé.
 - **Chapitres** – ajoute ou corrige les chapitres à partir d'une liste, d'un fichier ou d'une recherche en ligne.
 - **Photos** – agrandit 2x ou 4x avec un modèle d'intelligence artificielle qui tourne sur votre ordinateur, ou réduit.
@@ -211,10 +214,10 @@ Upmix51 est sous licence [MIT](LICENSE). Les paquets contiennent aussi FFmpeg (G
 
 | Tu sistema | Archivo | Cómo se inicia |
 |---|---|---|
-| Windows 10/11, instalable | `Upmix51-Setup-1.10.0.exe` | Doble clic y sigue los pasos |
-| Windows 10/11, portable | `Upmix51-Portable-1.10.0.zip` | Extrae todo el zip, abre la carpeta e inicia `Upmix51.exe`. No se instala nada |
-| Linux, instalable | `upmix51_1.10.0_amd64.deb` | Debian, Ubuntu, Mint: `sudo apt install ./upmix51_1.10.0_amd64.deb` |
-| Linux, portable | `Upmix51-Linux-Portable-1.10.0.tar.xz` | Cualquier distribución reciente de 64 bits: extrae e inicia `Upmix51` |
+| Windows 10/11, instalable | `Upmix51-Setup-1.11.0.exe` | Doble clic y sigue los pasos |
+| Windows 10/11, portable | `Upmix51-Portable-1.11.0.zip` | Extrae todo el zip, abre la carpeta e inicia `Upmix51.exe`. No se instala nada |
+| Linux, instalable | `upmix51_1.11.0_amd64.deb` | Debian, Ubuntu, Mint: `sudo apt install ./upmix51_1.11.0_amd64.deb` |
+| Linux, portable | `Upmix51-Linux-Portable-1.11.0.tar.xz` | Cualquier distribución reciente de 64 bits: extrae e inicia `Upmix51` |
 | NAS o servidor | Docker | Ver [Docker](#docker-es) más abajo |
 
 Todos los archivos están en [Releases](https://github.com/Pietrogramma/upmix51-webui/releases/latest).
@@ -226,6 +229,7 @@ Windows puede mostrar «Windows protegió su PC», porque el programa no tiene u
 ### Qué hace
 
 - **Audio 5.1** – añade una pista Dolby Digital 5.1 creada a partir del estéreo original; el vídeo se copia tal cual. Vista previa de 30 segundos, volumen de cada canal, búsqueda de carátulas.
+- **Voces en español sobre el audio original (experimental)** – para películas con dos pistas 5.1: conserva el doblaje, con la música y los efectos de la otra pista. Alinea las pistas, arregla los puntos donde se oiría el otro idioma, da un consejo y muestra una vista previa en vídeo. Tú eliges qué pistas conservar.
 - **Vídeo H.265** – reduce el tamaño de los vídeos, con la tarjeta gráfica si es posible o con el procesador. También lee la carpeta VIDEO_TS de un DVD sin protección.
 - **Capítulos** – añade o corrige capítulos a partir de una lista, un archivo o una búsqueda en línea.
 - **Fotos** – amplía 2x o 4x con un modelo de inteligencia artificial que funciona en tu ordenador, o reduce.
@@ -275,10 +279,10 @@ Upmix51 es [MIT](LICENSE). Los paquetes incluyen también FFmpeg (GPL v3), Qt en
 
 | Dein System | Datei | So startest du |
 |---|---|---|
-| Windows 10/11, Installer | `Upmix51-Setup-1.10.0.exe` | Doppelklick und den Schritten folgen |
-| Windows 10/11, portabel | `Upmix51-Portable-1.10.0.zip` | Das ganze Zip entpacken, Ordner öffnen, `Upmix51.exe` starten. Es wird nichts installiert |
-| Linux, Installationspaket | `upmix51_1.10.0_amd64.deb` | Debian, Ubuntu, Mint: `sudo apt install ./upmix51_1.10.0_amd64.deb` |
-| Linux, portabel | `Upmix51-Linux-Portable-1.10.0.tar.xz` | Jede aktuelle 64-Bit-Distribution: entpacken und `Upmix51` starten |
+| Windows 10/11, Installer | `Upmix51-Setup-1.11.0.exe` | Doppelklick und den Schritten folgen |
+| Windows 10/11, portabel | `Upmix51-Portable-1.11.0.zip` | Das ganze Zip entpacken, Ordner öffnen, `Upmix51.exe` starten. Es wird nichts installiert |
+| Linux, Installationspaket | `upmix51_1.11.0_amd64.deb` | Debian, Ubuntu, Mint: `sudo apt install ./upmix51_1.11.0_amd64.deb` |
+| Linux, portabel | `Upmix51-Linux-Portable-1.11.0.tar.xz` | Jede aktuelle 64-Bit-Distribution: entpacken und `Upmix51` starten |
 | NAS oder Server | Docker | Siehe [Docker](#docker-de) unten |
 
 Alle Dateien findest du unter [Releases](https://github.com/Pietrogramma/upmix51-webui/releases/latest).
@@ -290,6 +294,7 @@ Windows zeigt eventuell „Der Computer wurde durch Windows geschützt“, weil 
 ### Funktionen
 
 - **Audio 5.1** – fügt eine Dolby-Digital-5.1-Spur aus dem originalen Stereoton hinzu; das Video wird unverändert kopiert. 30-Sekunden-Vorschau, Lautstärke je Kanal, Coversuche.
+- **Deutsche Stimmen auf dem Originalton (experimentell)** – für Filme mit zwei 5.1-Spuren: behält die Synchronisation, mit Musik und Effekten der anderen Spur. Gleicht die Spuren ab, behebt Stellen, an denen die andere Sprache zu hören wäre, gibt eine Empfehlung und zeigt eine Videovorschau. Du wählst, welche Spuren bleiben.
 - **Video H.265** – verkleinert Videos, wenn möglich mit der Grafikkarte, sonst mit dem Prozessor. Liest auch den VIDEO_TS-Ordner einer ungeschützten DVD.
 - **Kapitel** – ergänzt oder korrigiert Kapitel aus einer Titelliste, einer Datei oder einer Onlinesuche.
 - **Fotos** – vergrößert 2x oder 4x mit einem KI-Modell, das auf deinem Computer läuft, oder verkleinert.

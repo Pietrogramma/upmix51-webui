@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.11.0
+- New, **experimental**: **dubbed voices on the original audio**. For films with two 5.1 tracks of the same film, it creates a new track with the voices of the dub and the music and effects of the other track.
+  - Aligns the two tracks by itself, even when the delay changes during the film or the two mixes differ. When in doubt it tries two methods, measures both and keeps the better one.
+  - Finds the points where the other language would still be heard and uses the dubbed track in full there. A button lets you correct a point by hand.
+  - Tells you in plain words what it did and gives advice, including when it is better to keep the original track.
+  - 30-second preview with video, switching between the new track and the original in the same scene.
+  - You choose which of the original audio tracks go into the new film. Output in Dolby Digital 5.1 or FLAC.
+- New start page: choose what you want to do, then follow three numbered steps. Less used settings are under "More options".
+- User guide updated in five languages.
+
 ## 1.10.0
 One program for every system: Windows (installer and portable), Linux (.deb and portable) and Docker.
 - New sections: **H.265 video**, **Chapters** and **Photos** (2x/4x enlargement with an AI model that runs locally, or reduction).

@@ -15,7 +15,7 @@ import threading
 from pathlib import Path, PureWindowsPath
 from urllib.parse import urlparse
 
-VERSIONE = "1.10.0"
+VERSIONE = "1.11.0"
 for _uscita in (sys.stdout, sys.stderr):  # Windows userebbe cp1252, che non conosce tutti i caratteri dei nomi dei file
     if hasattr(_uscita, "reconfigure"):
         _uscita.reconfigure(encoding="utf-8", errors="backslashreplace")

@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 A = Path(__file__).resolve().parent.parent / "app"
 chiavi = {}
-for f in ("aggiorna.py", "comune.py", "capitoli.py", "video.py", "hardware.py", "foto.py", "contenitore.py"):
+for f in ("aggiorna.py", "comune.py", "capitoli.py", "video.py", "hardware.py", "foto.py", "contenitore.py", "voci.py"):
     for n in ast.walk(ast.parse((A / f).read_text(encoding="utf-8"))):
         if isinstance(n, ast.Call) and getattr(n.func, "id", "") in ("M", "Errore") and n.args:
             if isinstance(n.args[0], ast.Constant): chiavi[n.args[0].value] = f
@@ -33,7 +33,7 @@ class P(HTMLParser):
 
 
 P().feed(h)
-uguali = {"▶", "{dettaglio}", "Upmix51 - Video", "H.265 10 bit"}
+uguali = {"1", "2", "3", "▶", "{dettaglio}", "Upmix51 - Video", "H.265 10 bit"}
 chiavi = {k: v for k, v in chiavi.items() if k not in uguali}
 if "elenco" in sys.argv: print("\n".join(chiavi)); sys.exit()
 diz = json.loads((A / "static/video_lingue.js").read_text(encoding="utf-8").split("=", 1)[1].rstrip().rstrip(";"))

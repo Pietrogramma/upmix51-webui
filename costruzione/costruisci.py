@@ -4,7 +4,7 @@ import os, re, shutil, subprocess, sys, zipfile
 from pathlib import Path
 Q = Path(__file__).resolve().parent; APP = Q.parent / "app"; DIST = Q / "dist" / "Upmix51"
 if "portable" in sys.argv:
-    versione = re.search(r'VERSIONE = "([\d.]+)', (APP / "comune.py").read_text(encoding="utf-8"))[1]
+    versione = re.search(r'VERSIONE = "([^"]+)', (APP / "comune.py").read_text(encoding="utf-8"))[1]
     fine = Q / "uscita" / f"Upmix51-Portable-{versione}.zip"; parte = fine.with_suffix(".parte")
     with zipfile.ZipFile(parte, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for base, dove in ((DIST, ""), (Q / "licenze", "licenze/"), (Q / "portable", "")):
