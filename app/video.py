@@ -13,7 +13,6 @@ import os
 import re
 import shutil
 import struct
-import tempfile
 import threading
 import time
 import uuid
@@ -510,7 +509,7 @@ def spezzone(sorgente, titolo, da):
     else:
         apre = ["-ss", f"{da:.3f}"] + ingresso(sorgente)
     filtro = ("bwdif=mode=send_frame:deint=all," if info["interlacciato"] else "") + "scale=trunc(ih*dar/2)*2:ih,setsar=1,scale=640:-2,format=yuv420p"
-    with uno_spezzone, tempfile.TemporaryDirectory(prefix="stima_", dir=comune.temp()) as tmp:
+    with uno_spezzone, comune.temp_breve("stima_") as tmp:
         f = Path(tmp) / f"spezzone.{LETTORE}"  # la finestra di Linux non legge H.264
         codifica = (["-c:v", "libx264", "-preset", "ultrafast", "-crf", "27", "-g", "25", "-c:a", "aac", "-ac", "2", "-b:a", "128k", "-movflags", "+faststart"]
                     if LETTORE == "mp4" else ["-c:v", "libvpx", "-deadline", "realtime", "-cpu-used", "8", "-b:v", "1500k", "-g", "25",
@@ -553,7 +552,7 @@ def stima(sorgente, info, scelte):
                 raise Errore("Per questo titolo la stima non è possibile.")
             punti = sorted({min(adatti, key=lambda n: abs(info["inizi"][n - 1] - info["durata"] * x)) for x in punti})
         byte, secondi = 0, 0.0
-        with tempfile.TemporaryDirectory(prefix="stima_", dir=comune.temp()) as tmp:
+        with comune.temp_breve("stima_") as tmp:
             for n, punto in enumerate(punti):
                 f = Path(tmp) / f"{n}.hevc"
                 cmd = (

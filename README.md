@@ -19,10 +19,10 @@
 
 | Your system | File | How to start |
 |---|---|---|
-| Windows 10/11, installer | `Upmix51-Setup-1.11.0.exe` | Double-click it and follow the steps |
-| Windows 10/11, portable | `Upmix51-Portable-1.11.0.zip` | Extract the whole zip, open the folder, start `Upmix51.exe`. Nothing is installed |
-| Linux, installer | `upmix51_1.11.0_amd64.deb` | Debian, Ubuntu, Mint: `sudo apt install ./upmix51_1.11.0_amd64.deb` |
-| Linux, portable | `Upmix51-Linux-Portable-1.11.0.tar.xz` | Any recent 64-bit distribution: extract it and start `Upmix51` |
+| Windows 10/11, installer | `Upmix51-Setup-1.11.1.exe` | Double-click it and follow the steps |
+| Windows 10/11, portable | `Upmix51-Portable-1.11.1.zip` | Extract the whole zip, open the folder, start `Upmix51.exe`. Nothing is installed |
+| Linux, installer | `upmix51_1.11.1_amd64.deb` | Debian, Ubuntu, Mint: `sudo apt install ./upmix51_1.11.1_amd64.deb` |
+| Linux, portable | `Upmix51-Linux-Portable-1.11.1.tar.xz` | Any recent 64-bit distribution: extract it and start `Upmix51` |
 | NAS or server | Docker | See [Docker](#docker-en) below |
 
 All files are in [Releases](https://github.com/Pietrogramma/upmix51-webui/releases/latest).
@@ -50,10 +50,12 @@ Windows may show "Windows protected your PC", because the program does not have 
 <a id="docker-en"></a>
 ### Docker
 
-1. Download the project: `git clone https://github.com/Pietrogramma/upmix51-webui.git`, then `cd upmix51-webui`.
-2. Copy `docker-compose.example.yml` to `docker-compose.yml` and replace every `/path/to/...` with your folders.
-3. Start it: `docker compose up -d --build` (the first time takes a few minutes and about 1 GB of space).
+1. Download the example file: `curl -o docker-compose.yml https://raw.githubusercontent.com/Pietrogramma/upmix51-webui/main/docker-compose.example.yml`
+2. Edit `docker-compose.yml`: replace every `/path/to/...` with your folders.
+3. Start it: `docker compose up -d` (the first time it downloads the image).
 4. Open `http://<your-server>:8765` in a browser.
+
+The ready-made image is on [Docker Hub](https://hub.docker.com/r/pietrogramma/upmix51), for 64-bit Intel/AMD computers. **To update:** `docker compose pull`, then `docker compose up -d`. **To build it yourself** (needed on ARM64): download the whole project, follow the note in the example file and start it with `docker compose up -d --build`.
 
 | Setting | Meaning |
 |---|---|
@@ -84,10 +86,10 @@ Upmix51 is [MIT](LICENSE). The packages also contain FFmpeg (GPL v3), Qt on Linu
 
 | Il tuo sistema | File | Come si avvia |
 |---|---|---|
-| Windows 10/11, da installare | `Upmix51-Setup-1.11.0.exe` | Doppio clic e segui i passaggi |
-| Windows 10/11, portable | `Upmix51-Portable-1.11.0.zip` | Estrai tutto lo zip, apri la cartella e avvia `Upmix51.exe`. Non si installa nulla |
-| Linux, da installare | `upmix51_1.11.0_amd64.deb` | Debian, Ubuntu, Mint: `sudo apt install ./upmix51_1.11.0_amd64.deb` |
-| Linux, portable | `Upmix51-Linux-Portable-1.11.0.tar.xz` | Qualsiasi distribuzione recente a 64 bit: estrai e avvia `Upmix51` |
+| Windows 10/11, da installare | `Upmix51-Setup-1.11.1.exe` | Doppio clic e segui i passaggi |
+| Windows 10/11, portable | `Upmix51-Portable-1.11.1.zip` | Estrai tutto lo zip, apri la cartella e avvia `Upmix51.exe`. Non si installa nulla |
+| Linux, da installare | `upmix51_1.11.1_amd64.deb` | Debian, Ubuntu, Mint: `sudo apt install ./upmix51_1.11.1_amd64.deb` |
+| Linux, portable | `Upmix51-Linux-Portable-1.11.1.tar.xz` | Qualsiasi distribuzione recente a 64 bit: estrai e avvia `Upmix51` |
 | NAS o server | Docker | Vedi [Docker](#docker-it) qui sotto |
 
 Tutti i file sono in [Releases](https://github.com/Pietrogramma/upmix51-webui/releases/latest).
@@ -115,10 +117,12 @@ Windows può mostrare «PC protetto da Windows», perché il programma non ha un
 <a id="docker-it"></a>
 ### Docker
 
-1. Scarica il progetto: `git clone https://github.com/Pietrogramma/upmix51-webui.git`, poi `cd upmix51-webui`.
-2. Copia `docker-compose.example.yml` in `docker-compose.yml` e sostituisci ogni `/path/to/...` con le tue cartelle.
-3. Avvia: `docker compose up -d --build` (la prima volta servono alcuni minuti e circa 1 GB di spazio).
+1. Scarica il file di esempio: `curl -o docker-compose.yml https://raw.githubusercontent.com/Pietrogramma/upmix51-webui/main/docker-compose.example.yml`
+2. Modifica `docker-compose.yml`: sostituisci ogni `/path/to/...` con le tue cartelle.
+3. Avvia: `docker compose up -d` (la prima volta scarica l'immagine).
 4. Apri `http://<il-tuo-server>:8765` nel browser.
+
+L'immagine pronta è su [Docker Hub](https://hub.docker.com/r/pietrogramma/upmix51), per computer Intel/AMD a 64 bit. **Per aggiornare:** `docker compose pull`, poi `docker compose up -d`. **Per costruirla da te** (necessario su ARM64): scarica tutto il progetto, segui la nota nel file di esempio e avvia con `docker compose up -d --build`.
 
 | Impostazione | Significato |
 |---|---|
@@ -149,10 +153,10 @@ Upmix51 è [MIT](LICENSE). I pacchetti contengono anche FFmpeg (GPL v3), Qt su L
 
 | Votre système | Fichier | Comment démarrer |
 |---|---|---|
-| Windows 10/11, à installer | `Upmix51-Setup-1.11.0.exe` | Double-cliquez et suivez les étapes |
-| Windows 10/11, portable | `Upmix51-Portable-1.11.0.zip` | Extrayez tout le zip, ouvrez le dossier, lancez `Upmix51.exe`. Rien n'est installé |
-| Linux, à installer | `upmix51_1.11.0_amd64.deb` | Debian, Ubuntu, Mint : `sudo apt install ./upmix51_1.11.0_amd64.deb` |
-| Linux, portable | `Upmix51-Linux-Portable-1.11.0.tar.xz` | Toute distribution récente 64 bits : extrayez et lancez `Upmix51` |
+| Windows 10/11, à installer | `Upmix51-Setup-1.11.1.exe` | Double-cliquez et suivez les étapes |
+| Windows 10/11, portable | `Upmix51-Portable-1.11.1.zip` | Extrayez tout le zip, ouvrez le dossier, lancez `Upmix51.exe`. Rien n'est installé |
+| Linux, à installer | `upmix51_1.11.1_amd64.deb` | Debian, Ubuntu, Mint : `sudo apt install ./upmix51_1.11.1_amd64.deb` |
+| Linux, portable | `Upmix51-Linux-Portable-1.11.1.tar.xz` | Toute distribution récente 64 bits : extrayez et lancez `Upmix51` |
 | NAS ou serveur | Docker | Voir [Docker](#docker-fr) ci-dessous |
 
 Tous les fichiers sont dans [Releases](https://github.com/Pietrogramma/upmix51-webui/releases/latest).
@@ -180,10 +184,12 @@ Windows peut afficher « Windows a protégé votre ordinateur », car le program
 <a id="docker-fr"></a>
 ### Docker
 
-1. Téléchargez le projet : `git clone https://github.com/Pietrogramma/upmix51-webui.git`, puis `cd upmix51-webui`.
-2. Copiez `docker-compose.example.yml` en `docker-compose.yml` et remplacez chaque `/path/to/...` par vos dossiers.
-3. Démarrez : `docker compose up -d --build` (la première fois, quelques minutes et environ 1 Go d'espace).
+1. Téléchargez le fichier d'exemple : `curl -o docker-compose.yml https://raw.githubusercontent.com/Pietrogramma/upmix51-webui/main/docker-compose.example.yml`
+2. Modifiez `docker-compose.yml` : remplacez chaque `/path/to/...` par vos dossiers.
+3. Démarrez : `docker compose up -d` (la première fois, l'image est téléchargée).
 4. Ouvrez `http://<votre-serveur>:8765` dans un navigateur.
+
+L'image prête à l'emploi est sur [Docker Hub](https://hub.docker.com/r/pietrogramma/upmix51), pour ordinateurs Intel/AMD 64 bits. **Pour mettre à jour :** `docker compose pull`, puis `docker compose up -d`. **Pour la construire vous-même** (nécessaire sur ARM64) : téléchargez tout le projet, suivez la note du fichier d'exemple et démarrez avec `docker compose up -d --build`.
 
 | Réglage | Signification |
 |---|---|
@@ -214,10 +220,10 @@ Upmix51 est sous licence [MIT](LICENSE). Les paquets contiennent aussi FFmpeg (G
 
 | Tu sistema | Archivo | Cómo se inicia |
 |---|---|---|
-| Windows 10/11, instalable | `Upmix51-Setup-1.11.0.exe` | Doble clic y sigue los pasos |
-| Windows 10/11, portable | `Upmix51-Portable-1.11.0.zip` | Extrae todo el zip, abre la carpeta e inicia `Upmix51.exe`. No se instala nada |
-| Linux, instalable | `upmix51_1.11.0_amd64.deb` | Debian, Ubuntu, Mint: `sudo apt install ./upmix51_1.11.0_amd64.deb` |
-| Linux, portable | `Upmix51-Linux-Portable-1.11.0.tar.xz` | Cualquier distribución reciente de 64 bits: extrae e inicia `Upmix51` |
+| Windows 10/11, instalable | `Upmix51-Setup-1.11.1.exe` | Doble clic y sigue los pasos |
+| Windows 10/11, portable | `Upmix51-Portable-1.11.1.zip` | Extrae todo el zip, abre la carpeta e inicia `Upmix51.exe`. No se instala nada |
+| Linux, instalable | `upmix51_1.11.1_amd64.deb` | Debian, Ubuntu, Mint: `sudo apt install ./upmix51_1.11.1_amd64.deb` |
+| Linux, portable | `Upmix51-Linux-Portable-1.11.1.tar.xz` | Cualquier distribución reciente de 64 bits: extrae e inicia `Upmix51` |
 | NAS o servidor | Docker | Ver [Docker](#docker-es) más abajo |
 
 Todos los archivos están en [Releases](https://github.com/Pietrogramma/upmix51-webui/releases/latest).
@@ -245,10 +251,12 @@ Windows puede mostrar «Windows protegió su PC», porque el programa no tiene u
 <a id="docker-es"></a>
 ### Docker
 
-1. Descarga el proyecto: `git clone https://github.com/Pietrogramma/upmix51-webui.git`, luego `cd upmix51-webui`.
-2. Copia `docker-compose.example.yml` como `docker-compose.yml` y sustituye cada `/path/to/...` por tus carpetas.
-3. Inicia: `docker compose up -d --build` (la primera vez tarda unos minutos y ocupa cerca de 1 GB).
+1. Descarga el archivo de ejemplo: `curl -o docker-compose.yml https://raw.githubusercontent.com/Pietrogramma/upmix51-webui/main/docker-compose.example.yml`
+2. Edita `docker-compose.yml`: sustituye cada `/path/to/...` por tus carpetas.
+3. Inicia: `docker compose up -d` (la primera vez descarga la imagen).
 4. Abre `http://<tu-servidor>:8765` en el navegador.
+
+La imagen ya preparada está en [Docker Hub](https://hub.docker.com/r/pietrogramma/upmix51), para ordenadores Intel/AMD de 64 bits. **Para actualizar:** `docker compose pull`, luego `docker compose up -d`. **Para construirla tú mismo** (necesario en ARM64): descarga todo el proyecto, sigue la nota del archivo de ejemplo e inicia con `docker compose up -d --build`.
 
 | Ajuste | Significado |
 |---|---|
@@ -279,10 +287,10 @@ Upmix51 es [MIT](LICENSE). Los paquetes incluyen también FFmpeg (GPL v3), Qt en
 
 | Dein System | Datei | So startest du |
 |---|---|---|
-| Windows 10/11, Installer | `Upmix51-Setup-1.11.0.exe` | Doppelklick und den Schritten folgen |
-| Windows 10/11, portabel | `Upmix51-Portable-1.11.0.zip` | Das ganze Zip entpacken, Ordner öffnen, `Upmix51.exe` starten. Es wird nichts installiert |
-| Linux, Installationspaket | `upmix51_1.11.0_amd64.deb` | Debian, Ubuntu, Mint: `sudo apt install ./upmix51_1.11.0_amd64.deb` |
-| Linux, portabel | `Upmix51-Linux-Portable-1.11.0.tar.xz` | Jede aktuelle 64-Bit-Distribution: entpacken und `Upmix51` starten |
+| Windows 10/11, Installer | `Upmix51-Setup-1.11.1.exe` | Doppelklick und den Schritten folgen |
+| Windows 10/11, portabel | `Upmix51-Portable-1.11.1.zip` | Das ganze Zip entpacken, Ordner öffnen, `Upmix51.exe` starten. Es wird nichts installiert |
+| Linux, Installationspaket | `upmix51_1.11.1_amd64.deb` | Debian, Ubuntu, Mint: `sudo apt install ./upmix51_1.11.1_amd64.deb` |
+| Linux, portabel | `Upmix51-Linux-Portable-1.11.1.tar.xz` | Jede aktuelle 64-Bit-Distribution: entpacken und `Upmix51` starten |
 | NAS oder Server | Docker | Siehe [Docker](#docker-de) unten |
 
 Alle Dateien findest du unter [Releases](https://github.com/Pietrogramma/upmix51-webui/releases/latest).
@@ -310,10 +318,12 @@ Windows zeigt eventuell „Der Computer wurde durch Windows geschützt“, weil 
 <a id="docker-de"></a>
 ### Docker
 
-1. Projekt herunterladen: `git clone https://github.com/Pietrogramma/upmix51-webui.git`, dann `cd upmix51-webui`.
-2. `docker-compose.example.yml` als `docker-compose.yml` kopieren und jedes `/path/to/...` durch deine Ordner ersetzen.
-3. Starten: `docker compose up -d --build` (beim ersten Mal einige Minuten und etwa 1 GB Speicherplatz).
+1. Beispieldatei herunterladen: `curl -o docker-compose.yml https://raw.githubusercontent.com/Pietrogramma/upmix51-webui/main/docker-compose.example.yml`
+2. In `docker-compose.yml`: jedes `/path/to/...` durch deine Ordner ersetzen.
+3. Starten: `docker compose up -d` (beim ersten Mal wird das Image heruntergeladen).
 4. `http://<dein-server>:8765` im Browser öffnen.
+
+Das fertige Image liegt auf [Docker Hub](https://hub.docker.com/r/pietrogramma/upmix51), für 64-Bit-Computer mit Intel/AMD. **Aktualisieren:** `docker compose pull`, dann `docker compose up -d`. **Selbst bauen** (auf ARM64 nötig): das ganze Projekt herunterladen, dem Hinweis in der Beispieldatei folgen und mit `docker compose up -d --build` starten.
 
 | Einstellung | Bedeutung |
 |---|---|

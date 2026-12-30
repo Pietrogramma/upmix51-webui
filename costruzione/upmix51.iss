@@ -1,5 +1,5 @@
 ﻿; Installer di Upmix51 per Windows 10/11 a 64 bit. Si installa per il solo utente, senza diritti di amministratore.
-#define Versione "1.11.0"
+#define Versione "1.11.1"
 [Setup]
 AppId={{7C0C9F3E-52B1-4D0B-9B53-0A5C51E0D151}
 AppName=Upmix51

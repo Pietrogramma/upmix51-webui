@@ -1,6 +1,6 @@
 # Third-party notices
 
-Upmix51's own source code is released under the [MIT licence](LICENSE). The ready-made packages, and the Docker image you build, also contain software by others. Each package has the full licence texts in its `licenze` folder (`/licenze` in the Docker image, plus the notices inside `/usr/local/lib/python3.14/site-packages`).
+Upmix51's own source code is released under the [MIT licence](LICENSE). The ready-made packages and the Docker image also contain software by others. Each package has the full licence texts in its `licenze` folder (`/licenze` in the Docker image, plus the notices inside `/usr/local/lib/python3.14/site-packages`).
 
 | Component | Used in | Licence | Source |
 |---|---|---|---|
@@ -12,15 +12,15 @@ Upmix51's own source code is released under the [MIT licence](LICENSE). The read
 | Microsoft Edge WebView2 SDK | Windows | Microsoft, redistributable | [NuGet](https://www.nuget.org/packages/Microsoft.Web.WebView2) |
 | 4xRealWebPhoto_v4_dat2 model by Philip Hofmann, not modified (`app/modelli`) | all | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Phhofm/models](https://github.com/Phhofm/models/releases/tag/4xRealWebPhoto_v4_dat2) |
 | ONNX Runtime, NumPy, Pillow | all | MIT, BSD, MIT-CMU | [PyPI](https://pypi.org) |
-| Debian base system | Docker | various free licences | `/usr/share/doc/*/copyright` in the image |
+| Debian base system (official `python:3.14-slim` image) | Docker | various free licences, some GPL | licences in `/usr/share/doc/*/copyright` in the image; sources on [snapshot.debian.org](https://snapshot.debian.org) |
 
 ## FFmpeg source code
 
-FFmpeg is a separate program that Upmix51 starts; it is not modified. The source code of the two FFmpeg versions, and the build scripts of the Linux one, are attached to each release next to the packages (`source-ffmpeg-...`). The scripts list the exact sources of the libraries included in it, such as x264 and x265. The libraries of the Windows build are listed, with its configuration, in `licenze/FFmpeg_leggimi.txt`.
+FFmpeg is a separate program that Upmix51 starts; it is not modified. The source code of the two FFmpeg versions, and the build scripts of the Linux one, are attached to each release next to the packages (`source-ffmpeg-...`), on the [Releases](https://github.com/Pietrogramma/upmix51-webui/releases) page. The Docker image uses the same FFmpeg as the Linux packages: its sources are `source-ffmpeg-9.1-linux.tar.gz` and `source-ffmpeg-9.1-linux-build-scripts.tar.gz` in the release with the same version number. The scripts list the exact sources of the libraries included in it, such as x264 and x265. The libraries of the Windows build are listed, with its configuration, in `licenze/FFmpeg_leggimi.txt`.
 
-## If you redistribute a built Docker image
+## The Docker image
 
-This project publishes the recipe (`Dockerfile`), not a built image. If you publish an image, it contains GPL software: include the licences and this notice, offer the corresponding source code, and add no further restrictions.
+The ready-made image is [pietrogramma/upmix51](https://hub.docker.com/r/pietrogramma/upmix51), built from the `Dockerfile` of this project. This notice and the licences are inside it, in `/licenze`. If you redistribute it, or publish one you built, it contains GPL software: include the licences and this notice, offer the corresponding source code, and add no further restrictions.
 
 ## Online services
 

@@ -1,11 +1,14 @@
 # Upmix51 - example Docker Compose file
 # Copy it to docker-compose.yml and replace every /path/to/... with your own folders.
-# Then: docker compose up -d --build   ->   open http://<your-server>:8765
+# Start:  docker compose up -d   ->   open http://<your-server>:8765
+# Update: docker compose pull && docker compose up -d
 
 services:
   upmix51:
-    build: .
-    image: upmix51:local
+    # Ready-made image, for 64-bit Intel/AMD computers. For a fixed version use a tag such as :1.11.1
+    image: pietrogramma/upmix51:latest
+    # To build it yourself from the downloaded project (needed on ARM64, not tested),
+    # replace the "image" line above with:   build: .
     container_name: upmix51
     ports:
       - 8765:8765

@@ -15,7 +15,7 @@ import threading
 from pathlib import Path, PureWindowsPath
 from urllib.parse import urlparse
 
-VERSIONE = "1.11.0"
+VERSIONE = "1.11.1"
 for _uscita in (sys.stdout, sys.stderr):  # Windows userebbe cp1252, che non conosce tutti i caratteri dei nomi dei file
     if hasattr(_uscita, "reconfigure"):
         _uscita.reconfigure(encoding="utf-8", errors="backslashreplace")
@@ -209,6 +209,7 @@ CFG = _carica()
 TEMP = "Upmix51_temp"
 MIE = re.compile(r"[0-9a-f]{10}|sessione|stima_.+")  # le sole voci che il programma può cancellare
 stato_sessione = {"attiva": False}
+blocco_temp = threading.Lock()  # chi crea una cartella e chi toglie Upmix51_temp vuota non devono incrociarsi
 
 
 def cartella_lavoro():
@@ -241,8 +242,17 @@ def imposta_lavoro(percorso):
 
 def temp(*parti):
     d = cartella_lavoro().joinpath(TEMP, *parti)
-    d.mkdir(parents=True, exist_ok=True)
+    with blocco_temp:
+        d.mkdir(parents=True, exist_ok=True)
     return d
+
+
+def temp_breve(prefisso):
+    """Cartella temporanea che sparisce da sola, da usare con «with»."""
+    d = cartella_lavoro() / TEMP
+    with blocco_temp:
+        d.mkdir(parents=True, exist_ok=True)
+        return tempfile.TemporaryDirectory(prefix=prefisso, dir=d)
 
 
 def _togli(d):
@@ -261,7 +271,8 @@ def _togli(d):
 def sgombra():
     """Toglie Upmix51_temp quando è vuota."""
     try:
-        (Path(CFG["lavoro"]) / TEMP).rmdir()
+        with blocco_temp:
+            (Path(CFG["lavoro"]) / TEMP).rmdir()
     except OSError:
         pass
 

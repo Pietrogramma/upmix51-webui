@@ -37,7 +37,7 @@ MusicBrainz asks every application to identify itself: set `UA_CONTACT` to your 
 When the optional TMDB key is used: *This product uses the TMDB API but is not endorsed or certified by TMDB.*
 
 ### Third-party software
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). In particular, the packages and the Docker image you build contain a **GPL-licensed** build of FFmpeg: if you **redistribute** them you must comply with the GPL.
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). In particular, the packages and the Docker image contain a **GPL-licensed** build of FFmpeg: if you **redistribute** them you must comply with the GPL.
 
 In some countries the H.265/HEVC video formats are covered by patents. Protected DVDs are not supported.
 
@@ -70,7 +70,7 @@ iTunes e Apple sono marchi di Apple Inc. Deezer è un marchio di Deezer SA. Musi
 Le richieste partono direttamente dalla tua installazione verso i servizi elencati nella tabella in inglese: rispettane i termini d'uso. MusicBrainz chiede che ogni applicazione si identifichi: imposta `UA_CONTACT` con l'URL del progetto o un'e-mail.
 
 ### Software di terze parti
-Vedi [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). In particolare, i pacchetti e l'immagine Docker che costruisci contengono una versione di FFmpeg con licenza **GPL**: se li **ridistribuisci** devi rispettare la GPL.
+Vedi [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). In particolare, i pacchetti e l'immagine Docker contengono una versione di FFmpeg con licenza **GPL**: se li **ridistribuisci** devi rispettare la GPL.
 
 In alcuni paesi i formati video H.265/HEVC sono coperti da brevetti. I DVD protetti non sono supportati.
 

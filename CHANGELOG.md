@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.11.1
+- Fixed: a job could stop with "internal error" (`No such file or directory: ...Upmix51_temp...`) if it started at the very moment another one was finishing. Original files were not touched.
+- Docker: ready-made image on Docker Hub, `pietrogramma/upmix51` (64-bit Intel/AMD). No need to build it any more.
+- User guide: simpler Docker instructions.
+
 ## 1.11.0
 - New, **experimental**: **dubbed voices on the original audio**. For films with two 5.1 tracks of the same film, it creates a new track with the voices of the dub and the music and effects of the other track.
   - Aligns the two tracks by itself, even when the delay changes during the film or the two mixes differ. When in doubt it tries two methods, measures both and keeps the better one.

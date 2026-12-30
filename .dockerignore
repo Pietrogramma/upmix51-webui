@@ -1,6 +1,8 @@
 *
 !app
 !LICENSE
+!THIRD_PARTY_NOTICES.md
+!LEGAL.md
 **/__pycache__
 app/upmix51.ico
 app/finestra.py

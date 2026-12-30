@@ -1,5 +1,5 @@
-# Upmix51 - versione Docker, si usa dal browser. Codice MIT (vedi LICENSE); l'immagine contiene anche FFmpeg, con licenza GPL v3:
-# prima di ridistribuire un'immagine già costruita leggi THIRD_PARTY_NOTICES.md
+# Upmix51 - versione Docker, si usa dal browser. Immagine pronta: pietrogramma/upmix51 su Docker Hub.
+# Codice MIT (vedi LICENSE); l'immagine contiene anche FFmpeg, con licenza GPL v3: prima di ridistribuirla leggi THIRD_PARTY_NOTICES.md
 FROM python:3.14-slim AS ffmpeg
 ARG TARGETARCH
 RUN set -eu; apt-get update; apt-get install -y --no-install-recommends curl ca-certificates xz-utils; \
@@ -11,7 +11,11 @@ RUN set -eu; apt-get update; apt-get install -y --no-install-recommends curl ca-
     echo "$S  /tmp/f.tar.xz" | sha256sum -c -; mkdir /f; tar -xJf /tmp/f.tar.xz -C /f --strip-components=1; /f/bin/ffmpeg -version | head -1
 
 FROM python:3.14-slim
+ARG VERSIONE=1.11.1
 LABEL org.opencontainers.image.title="Upmix51" \
+      org.opencontainers.image.version="$VERSIONE" \
+      org.opencontainers.image.url="https://github.com/Pietrogramma/upmix51-webui" \
+      org.opencontainers.image.documentation="https://github.com/Pietrogramma/upmix51-webui#docker-en" \
       org.opencontainers.image.description="Stereo to Dolby Digital 5.1, H.265 video, chapters and photos, from the browser" \
       org.opencontainers.image.source="https://github.com/Pietrogramma/upmix51-webui" \
       org.opencontainers.image.licenses="MIT AND GPL-3.0-or-later AND CC-BY-4.0"
@@ -19,6 +23,7 @@ RUN pip install --no-cache-dir --root-user-action=ignore onnxruntime==1.32.0 num
 COPY --from=ffmpeg /f/bin/ffmpeg /f/bin/ffprobe /usr/local/bin/
 COPY --from=ffmpeg /f/LICENSE.txt /licenze/FFmpeg_GPLv3.txt
 COPY LICENSE /licenze/Upmix51_MIT.txt
+COPY THIRD_PARTY_NOTICES.md LEGAL.md /licenze/
 COPY app/ /app/
 ENV UPMIX51_DOCKER=1 UPMIX51_DATI=/config PORT=8765 PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 LANG=C.UTF-8 HOME=/tmp
 EXPOSE 8765
